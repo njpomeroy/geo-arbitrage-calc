@@ -2,7 +2,7 @@
 
 Shows how much living money a retirement income leaves each month, after taxes and housing, in any US county or state and in Puerto Rico.
 
-Site: https://njpomeroy.github.io/geo-arbitrage-app/ (GitHub Pages, from the public repo `geo-arbitrage-app`; works only while Pages is on there)
+Site: https://njpomeroy.github.io/geo-arbitrage-calc/ (GitHub Pages; works only while Pages is on for this repo)
 
 ## Files
 
@@ -31,13 +31,9 @@ The page loads its data over HTTP, so opening `index.html` directly does not wor
 
 ## Deploy
 
-This repo is private and holds everything. The site comes from a second repo, [geo-arbitrage-app](https://github.com/njpomeroy/geo-arbitrage-app), which holds only the app files. GitHub Free does not offer Pages for a private repo.
+GitHub Pages publishes the `main` branch from the root folder. In the repo, open Settings, then Pages, and choose "Deploy from a branch", `main`, `/ (root)`. After that, each push updates the site.
 
-1. Make and test the change here, then commit and push.
-2. Run `sh tools/copy_to_app.sh ../geo-arbitrage-app`, with a clone of that repo next to this one.
-3. Commit and push in `geo-arbitrage-app`. The site updates in a few minutes.
-
-First-time setup in `geo-arbitrage-app`: make the repo public. Then open Settings, Pages, and choose "Deploy from a branch", `main`, `/ (root)`.
+The repo and the site are public. If the repo becomes private again, Pages stops on a GitHub Free plan.
 
 ## Update the data
 
