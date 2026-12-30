@@ -5,7 +5,7 @@
    To update for a new year, edit those files. This script does not change.
 
    PART 1  Engine: tax and cost math. No page code. Runs in tests too.
-   PART 2  Page: inputs, charts, tables.
+   PART 2  Page: guided questions, results, charts, tables.
    ===================================================================== */
 
 /* =========================== PART 1: ENGINE =========================== */
@@ -316,7 +316,7 @@ if (typeof document !== 'undefined') (() => {
     propCounty: 'property_tax_by_county', propState: 'property_tax_statewide', hud: 'hud_2br_rent' };
   const STREAM_LABEL = { ss: 'Social Security', pension: 'Pension', ira: 'IRA / 401(k)', ltcg: 'Long-term gains', other: 'Other taxable', roth: 'Roth' };
   const NUM = ['age', 'retireYear', 'endAge', 'singleYear', 'ssKeep', 'homeValue', 'rent', 'spend'];
-  const SEL = ['status', 'holders', 'tenure'];
+  const SEL = ['holders'], RADIO = ['status', 'tenure'];
   const LINE = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17'];
   const REGIONS = {
     West: 'AK AZ CA CO HI ID MT NV NM OR UT WA WY', Midwest: 'IL IN IA KS MI MN MO NE ND OH SD WI',
@@ -326,82 +326,210 @@ if (typeof document !== 'undefined') (() => {
     OR:[0,3],NV:[1,3],WY:[2,3],SD:[3,3],IA:[4,3],IN:[5,3],OH:[6,3],PA:[7,3],NJ:[8,3],CT:[9,3],CA:[0,4],UT:[1,4],CO:[2,4],NE:[3,4],MO:[4,4],KY:[5,4],WV:[6,4],VA:[7,4],MD:[8,4],DE:[9,4],
     AZ:[1,5],NM:[2,5],KS:[3,5],AR:[4,5],TN:[5,5],NC:[6,5],SC:[7,5],DC:[8,5],OK:[3,6],LA:[4,6],MS:[5,6],AL:[6,6],GA:[7,6],HI:[0,7],TX:[3,7],FL:[8,7],PR:[10,7] };
 
-  let places = ['Cache County, UT', 'Washington County, UT', 'Clark County, NV'];   // the first is home
-  let focus = 1, shown = 50, last = null;
+  let places = ['Cache County, UT'];   // the first is home
+  let focus = null, shown = 50, last = null;
+  let view = 1, reached = 1, done = false;   // view: question 1 to 5, or 6 for the results
 
-  /* ---------- Read inputs ---------- */
+  /* ---------- Defaults or own values ----------
+     Each group is 'd' (use the default) or 'm' (use my own). mine keeps what the user typed when they switch back and forth. */
+  const now = new Date().getFullYear();
+  const STARTS = Engine.STREAMS.map(s => s + 'Start');
+  const GROUPS = { home: ['homeValue', 'rent'], plan: ['retireYear', 'endAge', 'singleYear', 'ssKeep', 'holders'], income: [...Engine.STREAMS, ...STARTS], spend: ['spend'], places: [] };
+  const EXAMPLE = { ss: 36000, ira: 30000, ltcg: 10000 };
+  const mode = { home: 'd', plan: 'd', income: 'd', spend: 'd', places: 'd' }, mine = {};
+  const radio = name => document.querySelector(`input[name="${name}"]:checked`).value;
+  const setRadio = (name, v) => { const el = [...document.getElementsByName(name)].find(x => x.value === v); if (el) el.checked = true; };
   const val = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+
+  function defaults(g) {
+    const h = Engine.find(places[0]), set = {};
+    if (g === 'home') Object.assign(set, { homeValue: h.home, rent: h.rent });
+    if (g === 'plan') Object.assign(set, { retireYear: now, endAge: Math.max(90, (val('age') || 65) + 5), singleYear: '', ssKeep: 100, holders: 2 });
+    if (g === 'income') { Engine.STREAMS.forEach(s => { set[s] = EXAMPLE[s] || ''; }); STARTS.forEach(s => { set[s] = now; }); }
+    if (g === 'spend') set.spend = '';
+    return set;
+  }
+  const fill = o => Object.entries(o).forEach(([k, v]) => { $(k).value = v; });
+  const applyDefaults = () => Object.keys(GROUPS).forEach(g => { if (mode[g] === 'd') fill(defaults(g)); });
+  const keep = g => { mine[g] = Object.fromEntries(GROUPS[g].map(i => [i, $(i).value])); };
+  function setMode(g, m) {
+    mode[g] = m; setRadio('m-' + g, m);
+    if (m === 'd' || g === 'places') return;
+    const blank = defaults(g);                      // money starts empty; years and shares start at the default
+    if (g === 'home') blank.homeValue = blank.rent = '';
+    if (g === 'income') Engine.STREAMS.forEach(s => { blank[s] = ''; });
+    fill(mine[g] || blank);
+  }
+
   function params() {
-    const p = { nowYear: new Date().getFullYear(), age: val('age') || 65, retireYear: val('retireYear'), endAge: val('endAge') || 90,
-      status: $('status').value, singleYear: val('singleYear'), ssKeep: $('ssKeep').value === '' ? 100 : Math.min(100, Math.max(0, val('ssKeep'))),
-      holders: +$('holders').value, tenure: $('tenure').value, scaleHousing: $('scaleHousing').checked,
+    const p = { nowYear: now, age: val('age') || 65, retireYear: val('retireYear'), endAge: val('endAge') || 90,
+      status: radio('status'), singleYear: val('singleYear'), ssKeep: $('ssKeep').value === '' ? 100 : Math.min(100, Math.max(0, val('ssKeep'))),
+      holders: +$('holders').value, tenure: radio('tenure'), scaleHousing: $('scaleHousing').checked,
       homeValue: Math.max(0, val('homeValue')), rent: Math.max(0, val('rent')) };
     Engine.STREAMS.forEach(s => { p[s] = { amount: Math.max(0, val(s)), start: val(s + 'Start') }; });
     return p;
   }
 
+  /* Suggested places: the county (100,000+ people) with the most living money, in the home state, in a neighboring state and in the country */
+  function suggest(p, home) {
+    const cache = {}, near = BORDER[home.st] || [], out = [];
+    const all = Engine.data.places.filter(x => x.level === 'county' && x.pop >= 100000 && x.id !== home.id && x.st !== 'PR')
+      .map(x => [x, Engine.evaluate(p, x, home, cache).real]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    for (const ok of [x => x.st === home.st, x => near.includes(x.st), () => true]) {
+      const x = all.find(x => ok(x) && !out.includes(x)); if (x) out.push(x);
+    }
+    return out.map(x => x.id);
+  }
+
   /* ---------- Scenario link ---------- */
-  function fieldIds() { return [...NUM, ...SEL, ...Engine.STREAMS, ...Engine.STREAMS.map(s => s + 'Start')]; }
+  function fieldIds() { return [...NUM, ...SEL, ...Engine.STREAMS, ...STARTS]; }
   function toHash() {
     const q = new URLSearchParams();
     fieldIds().forEach(i => q.set(i, $(i).value));
+    RADIO.forEach(i => q.set(i, radio(i)));
     q.set('scale', $('scaleHousing').checked ? 1 : 0);
+    q.set('own', Object.keys(mode).filter(g => mode[g] === 'm').join('.'));     // groups with the user's own values
+    if (view < 6) { q.set('step', view); q.set('reached', reached); if (done) q.set('done', 1); }
     places.forEach(x => q.append('at', x));
     return q.toString();
   }
   function fromHash() {
     if (location.hash.length < 5) return false;
-    const q = new URLSearchParams(location.hash.slice(1));
-    fieldIds().forEach(i => { if (q.has(i)) $(i).value = q.get(i); });
-    if (q.has('scale')) $('scaleHousing').checked = q.get('scale') === '1';
+    const q = new URLSearchParams(location.hash.slice(1)), has = q.has('own');
+    if (!q.has('ss')) return false;
     const at = q.getAll('at').map(Engine.find).filter(Boolean).map(x => x.id);
     if (at.length) places = [...new Set(at)].slice(0, 6);
+    // A link from the earlier version has no 'own': every value in it was visible to the user, so keep them all
+    const own = has ? q.get('own').split('.') : ['home', 'plan', 'income', 'places', ...(q.get('spend') ? ['spend'] : [])];
+    Object.keys(mode).forEach(g => setMode(g, own.includes(g) ? 'm' : 'd'));
+    fieldIds().forEach(i => { if (q.has(i)) $(i).value = q.get(i); });
+    RADIO.forEach(i => { if (q.has(i)) setRadio(i, q.get(i)); });
+    if (q.has('scale')) $('scaleHousing').checked = q.get('scale') === '1';
+    Object.keys(GROUPS).forEach(g => { if (mode[g] === 'm') keep(g); });
+    $('useYears').checked = STARTS.some(s => val(s) !== now);
+    $('moreIncome').open = ['roth', 'ltcg', 'other'].some(s => val(s)); $('widowBox').open = !!val('singleYear');
+    const step = Math.min(5, Math.max(0, parseInt(q.get('step'), 10) || 0));
+    view = step || 6; done = !step || q.get('done') === '1'; reached = done ? 5 : Math.max(view, Math.min(5, +q.get('reached') || 1));
     return true;
   }
 
-  /* ---------- Defaults from the home location ---------- */
-  function homeDefaults() {
-    const h = Engine.find(places[0]);
-    $('homeValue').value = h.home; $('rent').value = h.rent;
+  /* ---------- Questions ---------- */
+  const STEPS = ['Home', 'Household', 'Income', 'Living costs', 'Places'];
+
+  // The first problem in a question: [message, field to correct]
+  function problem(step) {
+    const p = params(), blank = id => !(val(id) > 0);
+    if (step === 1 && mode.home === 'm') {
+      if (p.tenure === 'owner' && blank('homeValue')) return ['Enter your home value, or use the typical amount.', 'homeValue'];
+      if (p.tenure === 'renter' && blank('rent')) return ['Enter your rent, or use the typical amount.', 'rent'];
+    }
+    if (step === 2) {
+      if (val('age') < 40 || val('age') > 105) return ['Enter an age from 40 to 105.', 'age'];
+      if (p.endAge <= p.age) return ['"Plan to age" must be higher than your age now.', 'endAge'];
+      if (!Engine.yearList(p).length) return ['The retirement year is after the end of the plan.', 'retireYear'];
+    }
+    if (step === 3 && !Engine.STREAMS.some(s => p[s].amount)) return ['Enter at least one income amount, or use the example.', 'ss'];
+    if (step === 4 && mode.spend === 'm' && blank('spend')) return ['Enter your living costs, or use a typical household.', 'spend'];
+    if (step === 5 && places.length < 2 && mode.places === 'm') return ['Add at least one place, or let the app suggest places.', 'addPlace'];
+    return null;
+  }
+  const showProblem = bad => { $('error').textContent = bad ? bad[0] : ''; if (bad) $(bad[1]).focus(); };
+
+  // Move to a question (1 to 5) or to the results (6). A question with a problem stops the move.
+  function go(to, record = true) {
+    if (to > view || to === 6) for (let s = to === 6 ? 1 : view; s < to; s++) {
+      const bad = problem(s);
+      if (bad) { if (s !== view) { view = s; render(); } showProblem(bad); return; }
+    }
+    showProblem(null);
+    view = to; reached = Math.max(reached, Math.min(5, to)); if (to === 6) { done = true; reached = 5; focus = null; tab('split'); }
+    if (record) try { history.pushState({ view }, ''); } catch { /* some frames block history */ }
+    render(); scrollTo(0, 0);
+    (view === 6 ? $('heroTitle') : document.querySelector(`[data-step="${view}"] h2`)).focus({ preventScroll: true });
   }
 
   /* ---------- Main update ---------- */
-  function update() {
-    const p = params(), msg = [];
-    if (p.endAge <= p.age) msg.push('"Plan to age" must be higher than "Your age now".');
-    else if (!Engine.yearList(p).length) msg.push('The retirement year is after the end of the plan.');
-    const gross = Engine.STREAMS.reduce((a, s) => a + p[s].amount, 0);
-    if (!gross) msg.push('Enter at least one income amount.');
-    $('ownerBox').hidden = p.tenure !== 'owner'; $('renterBox').hidden = p.tenure !== 'renter';
+  function render() {
+    applyDefaults();
+    $('wizard').hidden = view === 6; $('results').hidden = view !== 6;
+    if (view === 6) renderResults(); else renderStep();
+    try { history.replaceState({ view }, '', '#' + toHash()); } catch { /* some frames block history */ }
+  }
+
+  function renderStep() {
+    const p = params(), home = Engine.find(places[0]), own = p.tenure === 'owner', r = Engine.evaluate(p, home, home);
+    document.querySelectorAll('[data-step]').forEach(x => { x.hidden = +x.dataset.step !== view; });
+    document.querySelectorAll('[data-mine]').forEach(x => { x.hidden = mode[x.dataset.mine] !== 'm'; });
+    $('nav').innerHTML = STEPS.map((x, i) => `<li class="${i < reached ? 'done' : ''}"><button type="button" data-go="${i + 1}" ${i + 1 === view ? 'aria-current="step"' : ''} ${i + 1 > reached ? 'disabled' : ''}>${x}</button></li>`).join('');
+    $('navText').textContent = `Question ${view} of 5: ${STEPS[view - 1]}`;
+    $('back').hidden = view === 1; $('skip').hidden = done || view === 5;
+    $('go').textContent = done || view === 5 ? 'See my results' : 'Continue';
+    $('skip').textContent = view === 1 ? 'Skip to results with defaults' : 'Use defaults for the rest';
+
+    $('ownerBox').hidden = !own; $('renterBox').hidden = own;
+    $('homeQ').textContent = own ? 'What is your home worth?' : 'What is your rent?';
+    $('homeD').textContent = own ? `${money(home.home)}, the median home value in ${home.name}` : `${money(home.rent)} per month, the HUD fair market rent for two bedrooms in ${home.name}`;
     $('marriedBox').hidden = p.status !== 'married';
-    $('error').textContent = msg.join(' '); $('results').hidden = !!msg.length;
+    const d = defaults('plan');
+    $('planD').textContent = `Retired from ${d.retireYear}, planned to age ${d.endAge}` + (p.status === 'married' ? ', filing jointly the whole time.' : '.');
+    $('incomeD').textContent = `${money(EXAMPLE.ss + EXAMPLE.ira + EXAMPLE.ltcg)} a year: ${money(EXAMPLE.ss)} Social Security, ${money(EXAMPLE.ira)} from an IRA and ${money(EXAMPLE.ltcg)} in long-term gains. This is only an example.`;
+    document.querySelector('[data-mine=income]').classList.toggle('years', $('useYears').checked);
+    $('incomeSum').textContent = `Total: ${money(Engine.STREAMS.reduce((a, s) => a + p[s].amount, 0))} a year`;
+    $('spendD').textContent = `${money(r.typical)} per month in ${home.name}. National survey of households aged 65+ (BLS, 2022), adjusted to local prices.`;
+    if (view === 5) {
+      if (mode.places === 'd') places = [places[0], ...suggest(p, home)];
+      $('placesD').textContent = mode.places === 'd' ? places.slice(1).map(x => short(Engine.find(x))).join('; ') + '. The most living money in your state, in a neighboring state and nationwide, among counties with 100,000 people or more.' : 'The most living money in your state, in a neighboring state and nationwide, among counties with 100,000 people or more.';
+    }
     renderChips();
-    if (msg.length) return;
-    const cache = {}, home = Engine.find(places[0]);
+
+    // The month so far
+    const tax = r.fed + r.state, h = r.housing.total, sum = Math.max(1, tax + h + Math.max(0, r.left)), col = document.querySelectorAll('.col i');
+    [tax, h, Math.max(0, r.left)].forEach((x, i) => { col[i].style.flexGrow = x / sum; });
+    $('mIn').textContent = money(r.gross); $('mTax').textContent = '−' + money(tax); $('mHouse').textContent = '−' + money(h); $('mLeft').textContent = r.gross ? money(r.left) : '–';
+    if (!r.gross) { col.forEach(c => { c.style.flexGrow = 0; }); $('mNote').textContent = 'Enter an income to see what is left.'; return; }
+    const used = [['income', 'example income'], ['home', own ? 'typical home value' : 'typical rent'], ['plan', 'simple timeline']].filter(x => mode[x[0]] === 'd').map(x => x[1]);
+    $('mNote').textContent = `In ${home.name}.` + (used.length ? ` Uses the ${used.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : ' Uses your own numbers.');
+  }
+
+  function renderResults() {
+    const p = params(), cache = {}, home = Engine.find(places[0]);
+    if (mode.places === 'd') places = [places[0], ...suggest(p, home)];
     const res = places.map(x => Engine.evaluate(p, Engine.find(x), home, cache));
-    if (focus >= res.length) focus = res.length - 1;
+    if (focus === null || focus >= res.length) focus = res.reduce((b, r, i) => r.real > res[b].real ? i : b, 0);
     last = { p, home, res, cache };
     last.life = val('spend') ? 'your current lifestyle' : 'a typical 65+ lifestyle';
     last.spend = val('spend') || res[0].typical;
-    renderHero(); renderCards(); renderSplit(); renderDetail(); renderTimeline(); renderExplore();
-    history.replaceState(null, '', '#' + toHash());
+    renderHero(); renderAnswers(); renderCards(); renderSplit(); renderDetail(); renderTimeline(); renderExplore();
+  }
+
+  function renderAnswers() {
+    const { p, home, spend } = last, gross = Engine.STREAMS.reduce((a, s) => a + p[s].amount, 0);
+    const how = g => mode[g] === 'd' ? ' (default)' : '';
+    $('answers').innerHTML = [
+      `${home.name}, ${p.tenure === 'owner' ? `own, ${money(p.homeValue)}` : `rent, ${money(p.rent)}/mo`}${how('home')}`,
+      `Age ${p.age}, ${p.status}, ${p.retireYear > now ? `retire ${p.retireYear}, ` : ''}plan to ${p.endAge}`,
+      `${money(gross)} a year${mode.income === 'd' ? ' (example)' : ''}`, `${money(spend)} a month${how('spend')}`,
+      `${places.length - 1} compared${mode.places === 'd' ? ' (suggested)' : ''}`
+    ].map((x, i) => `<li><span>${STEPS[i]}</span><b>${esc(x)}</b><button type="button" class="link" data-go="${i + 1}" aria-label="Change ${STEPS[i].toLowerCase()}">Change</button></li>`).join('');
+  }
+
+  function tab(name) {
+    document.querySelectorAll('#tabs button').forEach(b => {
+      const on = b.id === 't-' + name; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $('p-' + b.id.slice(2)).hidden = !on;
+    });
   }
 
   function renderChips() {
     $('chips').innerHTML = places.slice(1).map((x, i) => `<li>${esc(Engine.find(x).name)}<button type="button" data-rm="${i + 1}" aria-label="Remove ${esc(x)}">×</button></li>`).join('');
     $('addPlace').disabled = places.length >= 6;
-    $('addPlace').placeholder = places.length >= 6 ? 'Six places is the limit' : 'Add a county or state';
+    $('addPlace').placeholder = places.length >= 6 ? 'Five places is the limit' : 'Type a county or state';
   }
 
   function renderHero() {
-    const { res } = last, h = res[0], best = res.slice(1).sort((a, b) => b.real - a.real)[0];
-    $('heroNow').textContent = money(h.left);
-    $('heroNowSub').textContent = `per month for food, healthcare, transport, goods and services in ${h.place.name}`;
-    if (!best) { $('heroBest').textContent = ''; $('heroBestSub').textContent = 'Add a place to compare it with home.'; return; }
-    const d = best.real - h.real;
-    $('heroBest').textContent = signed(d);
-    $('heroBest').className = 'big ' + (d >= 0 ? 'up' : 'down');
-    $('heroBestSub').textContent = d >= 0 ? `more living money per month in ${best.place.name}, your best alternative` : `per month in ${best.place.name}. Home beats every place on your list.`;
+    const { res } = last, h = res[0], best = res.slice(1).sort((a, b) => b.real - a.real)[0], d = best ? best.real - h.real : 0;
+    $('heroTitle').textContent = !best ? `You have ${money(h.left)} a month to live on` : d >= 1 ? `${best.place.name} would give you ${money(d)} more to live on each month` : 'Home beats every place on your list';
+    $('heroSay').textContent = `At home in ${h.place.name}, taxes and housing leave you ${money(h.left)} a month for food, healthcare, transport, goods and services.` +
+      (!best ? '' : d >= 1 ? ` In ${best.place.name}, you would have what ${money(best.real)} buys at home.` : ` The closest is ${best.place.name}, at ${money(-d)} less a month.`);
   }
 
   function renderCards() {
@@ -412,9 +540,9 @@ if (typeof document !== 'undefined') (() => {
       const spare = r.left - cost, price = r.index / h.index - 1;
       return `<button type="button" class="card ${i === focus ? 'on' : ''}" data-focus="${i}" aria-pressed="${i === focus}">
         <span class="card-top"><span class="rank">${rank + 1}</span><b>${esc(short(r.place))}</b>${i === 0 ? '<span class="tag">Home</span>' : ''}</span>
-        <span class="num">${money(r.left)}<small>/mo left to live on</small></span>
-        ${i === 0 ? '<span class="delta">Your baseline</span>' : `<span class="delta ${d >= 0 ? 'up' : 'down'}">${signed(d)} vs. home</span>`}
-        <span class="fine">${i === 0 ? 'Home prices' : `Prices ${Math.abs(price) < .005 ? 'match' : pct(Math.abs(price)) + (price < 0 ? ' below' : ' above')} home. Buys what ${money(r.real)} buys at home.`}</span>
+        ${i === 0 ? `<span class="num">${money(r.left)}<small>a month to live on</small></span>`
+          : `<span class="num ${d >= 0 ? 'up' : 'down'}">${signed(d)}<small>a month vs. home</small></span><span><b>${money(r.left)}</b> left to live on</span>`}
+        <span class="fine">${i === 0 ? 'The other places are compared with this.' : `Prices ${Math.abs(price) < .005 ? 'match' : pct(Math.abs(price)) + (price < 0 ? ' below' : ' above')} home. Buys what ${money(r.real)} buys at home.`}</span>
         <span class="fine">${spare >= 0 ? `Covers ${life} with ${money(spare)} to spare` : `${money(-spare)} short of ${life}`}</span>
       </button>`;
     }).join('');
@@ -535,7 +663,7 @@ if (typeof document !== 'undefined') (() => {
     $('hCost').textContent = p.tenure === 'owner' ? 'Median home' : '2-BR rent';
     $('rankBody').innerHTML = list.slice(0, shown).map(({ r, rank }) => {
       const d = r.real - base, on = places.includes(r.place.id);
-      return `<tr class="${r.place.id === home.id ? 'home' : ''}"><td>${rank}</td><th>${esc(r.place.name)}${D.price[r.place.st].note ? '*' : ''}</th><td class="${d >= 0 ? 'up' : 'down'}">${signed(d)}</td><td>${money(r.left)}</td><td>${money(p.tenure === 'owner' ? r.place.home : r.place.rent)}</td><td>${money(r.state)}</td><td>${pct(r.place.propRate, 2)}</td><td><button type="button" class="mini" data-add="${esc(r.place.id)}" ${on ? 'disabled' : ''}>${on ? 'Added' : 'Compare'}</button></td></tr>`;
+      return `<tr class="${r.place.id === home.id ? 'home' : ''}"><td>${rank}</td><th>${esc(r.place.name)}${D.price[r.place.st].note ? '*' : ''}</th><td class="${d >= 0 ? 'up' : 'down'}">${signed(d)}</td><td>${money(r.left)}</td><td>${money(p.tenure === 'owner' ? r.place.home : r.place.rent)}</td><td>${money(r.state)}</td><td>${pct(r.place.propRate, 2)}</td><td><button type="button" class="mini" data-add="${esc(r.place.id)}" ${on || places.length >= 6 ? 'disabled' : ''}>${on ? 'Added' : places.length >= 6 ? 'List full' : 'Compare'}</button></td></tr>`;
     }).join('') || '<tr><td colspan="8">No places match these filters.</td></tr>';
     $('more').hidden = list.length <= shown;
   }
@@ -579,12 +707,18 @@ if (typeof document !== 'undefined') (() => {
       else if (e.key === 'Escape') close();
       const el = list.children[at]; if (el) el.scrollIntoView({ block: 'nearest' });
     });
-    list.addEventListener('pointerdown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); choose(+li.dataset.i); } });
-    input.addEventListener('blur', () => { close(); if (input === $('home')) input.value = places[0]; });
+    list.addEventListener('pointerdown', e => e.preventDefault());           // keep the focus, so that a phone can scroll the list
+    list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) choose(+li.dataset.i); });
+    input.addEventListener('blur', () => { close(); input.value = input === $('home') ? places[0] : ''; });
   }
+  // Returns a message for the user
   function addPlace(id) {
-    if (places.includes(id) || places.length >= 6) return;
-    places.push(id); focus = places.length - 1; update();
+    const name = Engine.find(id).name;
+    if (id === places[0]) return `${name} is your home.`;
+    if (places.includes(id)) return `${name} is already on your list.`;
+    if (places.length >= 6) return 'Your list is full. Use "Change" next to Places to remove one.';
+    setMode('places', 'm'); places.push(id); focus = places.length - 1; render();
+    return `${name} is now on your list.`;
   }
 
   /* ---------- Start ---------- */
@@ -600,16 +734,30 @@ if (typeof document !== 'undefined') (() => {
       const b = await load('bordering').catch(() => ({})); if (!Array.isArray(b)) BORDER = b;
     } catch (e) { $('loading').textContent = e.message; $('loading').className = 'warn'; console.error(e); return; }
     $('loading').hidden = true;
-    const now = new Date().getFullYear();
-    $('retireYear').value = now; Engine.STREAMS.forEach(s => { $(s + 'Start').value = now; });
-    if (!fromHash()) homeDefaults();
+    if (!fromHash()) applyDefaults();
+    if (view === 6) for (let s = 1; s < 6; s++) if (problem(s)) { view = s; done = false; break; }
     $('home').value = places[0];
 
     let timer;
-    $('form').addEventListener('input', e => { if (['home', 'addPlace'].includes(e.target.id)) return; clearTimeout(timer); timer = setTimeout(update, 120); });
-    $('form').addEventListener('submit', e => e.preventDefault());
-    search($('home'), $('homeList'), id => { places = [id, ...places.slice(1).filter(x => x !== id)]; $('home').value = id; homeDefaults(); update(); });
-    search($('addPlace'), $('addList'), id => { $('addPlace').value = ''; addPlace(id); });
+    const form = $('form');
+    form.addEventListener('input', e => {
+      const t = e.target;
+      if (['home', 'addPlace'].includes(t.id)) return;
+      if (t.name && t.name.startsWith('m-')) {
+        const g = t.name.slice(2); setMode(g, t.value); showProblem(null); render();
+        if (t.value === 'm' && t.matches(':active, :focus')) document.querySelector(`[data-mine="${g}"]`).scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      if (t.id === 'useYears' && !t.checked) STARTS.forEach(s => { $(s).value = now; });
+      const g = Object.keys(GROUPS).find(g => GROUPS[g].includes(t.id) || (g === 'income' && t.id === 'useYears')); if (g) keep(g);
+      $('error').textContent = '';
+      clearTimeout(timer); timer = setTimeout(render, 120);
+    });
+    form.addEventListener('submit', e => { e.preventDefault(); clearTimeout(timer); go(done ? 6 : view + 1); });
+    $('back').addEventListener('click', () => go(view - 1));
+    $('skip').addEventListener('click', () => go(6));
+    search($('home'), $('homeList'), id => { places = [id, ...places.slice(1).filter(x => x !== id)]; $('home').value = id; render(); });
+    search($('addPlace'), $('addList'), id => { $('addPlace').value = ''; const m = addPlace(id); $('error').textContent = m.includes('now on') ? '' : m; });
     ['fLevel', 'fRegion', 'fPop', 'fNoTax', 'fPrice', 'fSearch'].forEach(i => $(i).addEventListener('input', () => { shown = 50; if (last) renderExplore(); }));
     $('more').addEventListener('click', () => { shown += 100; renderExplore(); });
     $('share').addEventListener('click', async () => {
@@ -617,13 +765,24 @@ if (typeof document !== 'undefined') (() => {
       catch { $('share').textContent = 'Copy the address bar'; }
       setTimeout(() => { $('share').textContent = 'Copy scenario link'; }, 2000);
     });
-    document.addEventListener('click', e => {
-      const rm = e.target.closest('[data-rm]'), f = e.target.closest('[data-focus]'), add = e.target.closest('[data-add]');
-      if (rm) { places.splice(+rm.dataset.rm, 1); update(); }
-      else if (f) { focus = +f.dataset.focus; renderCards(); renderDetail(); }
-      else if (add) { hideTip(); addPlace(add.dataset.add); }
+    $('tabs').addEventListener('click', e => { if (e.target.id.startsWith('t-')) tab(e.target.id.slice(2)); });
+    $('tabs').addEventListener('keydown', e => {
+      const b = [...$('tabs').querySelectorAll('button')], i = b.indexOf(e.target), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: b.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault(); const n = b[(to + b.length) % b.length]; tab(n.id.slice(2)); n.focus();
     });
-    update();
+    document.addEventListener('click', e => {
+      const at = k => e.target.closest(`[data-${k}]`), rm = at('rm'), f = at('focus'), add = at('add'), to = at('go');
+      if (to) go(+to.dataset.go);
+      else if (rm) { places.splice(+rm.dataset.rm, 1); render(); $('addPlace').focus(); }
+      else if (f) { focus = +f.dataset.focus; renderCards(); renderDetail(); tab('detail'); $('tabs').scrollIntoView({ block: 'start' }); $('t-detail').focus({ preventScroll: true }); }
+      else if (add) { hideTip(); $('mapMsg').textContent = addPlace(add.dataset.add); }
+    });
+    addEventListener('popstate', e => {
+      if (e.state && e.state.view) { showProblem(null); go(e.state.view, false); }
+      else location.reload();                        // the user pasted another scenario link
+    });
+    render();
   }
   start();
 })();

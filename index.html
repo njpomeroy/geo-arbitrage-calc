@@ -6,195 +6,316 @@
 <title>Retirement Geo-Arbitrage Calculator</title>
 <meta name="description" content="Compare how much living money your retirement income leaves you, after taxes and housing, in any US county or state.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1f1d2b;--mute:#5d5a6b;--line:#dedce6;--bg:#f6f5f9;--card:#fff;--brand:#312e81;--accent:#4f46e5;--up:#146c43;--down:#b3261e}
+:root{--ink:#17153b;--mute:#59566f;--line:#d9d8e6;--soft:#f1f1fa;--deep:#1d1a57;--deep2:#2c2878;--accent:#4338ca;--up:#146c43;--down:#b3261e;--tax:#6fb0ff;--house:#ff9a5c;--left:#4fd8ae}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;font:16px/1.5 'Source Sans 3',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-h1,h2{font-family:'Playfair Display',Georgia,serif;line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(1.7rem,4vw,2.5rem)}h2{font-size:1.35rem}h3{font-size:1rem;margin:0 0 8px}
-p{margin:0}
-header{background:var(--brand);color:#fff;padding:28px 20px}
-header>div{max-width:1280px;margin:auto}main{max-width:1320px;margin:auto}main>div{min-width:0}
-header p{color:#d5d3f3;margin-top:6px;max-width:62ch}
-main{display:grid;grid-template-columns:350px minmax(0,1fr);gap:24px;padding:24px 20px 56px;align-items:start}
-form,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-form{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
-fieldset{border:0;padding:0;margin:0 0 20px}
-legend{font-weight:700;font-size:1.05rem;padding:0;margin-bottom:8px}
-label{display:block;font-size:.88rem;color:var(--mute);margin-bottom:3px}
-input,select,button{font:inherit;color:inherit}
-input:not([type=checkbox]),select{width:100%;min-width:0;padding:8px 10px;border:1px solid #b9b6c6;border-radius:7px;background:#fff}
-:focus-visible{outline:3px solid #a5a0f5;outline-offset:1px}
-label.in{display:inline-block;margin-right:4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.f{margin-bottom:10px;position:relative}
-.stream{display:grid;grid-template-columns:minmax(0,1fr) 96px 76px;gap:8px;align-items:center;margin-bottom:6px;font-size:.93rem}
-.stream.head{color:var(--mute);font-size:.82rem;margin-bottom:2px}.stream label{margin:0;color:var(--ink);font-size:.95rem}
-.check{display:flex;gap:8px;align-items:flex-start;color:var(--ink)}.check input{margin-top:4px}
-details.help{display:inline}details.help summary{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#e4e2ef;font-size:.75rem;font-weight:700;cursor:pointer;list-style:none;vertical-align:middle}
-details.help summary::-webkit-details-marker{display:none}details.help p{background:#efeef8;border-radius:7px;padding:8px 10px;margin:5px 0;color:var(--ink)}
-.list{position:absolute;z-index:20;left:0;right:0;margin:2px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid #b9b6c6;border-radius:8px;max-height:230px;overflow:auto;box-shadow:0 8px 24px #1f1d2b22}
-.list li{padding:7px 9px;border-radius:5px;cursor:pointer}.list li:hover,.list li[aria-selected=true]{background:#e9e8fb}
-#chips{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px}
-#chips li{background:#eceaf6;border-radius:7px;padding:3px 4px 3px 10px;font-size:.92rem}
-#chips button{border:0;background:none;padding:2px 8px;cursor:pointer;font-size:1.05rem}
-.results{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;min-width:0}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.hero .label{font-weight:600}.big{font-size:clamp(2.2rem,5vw,3.3rem);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
-.up{color:var(--up)}.down{color:var(--down)}
-.sub,.note,.fine{color:var(--mute);font-size:.92rem}.note{margin-top:8px}
-.head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}.panel>.head{margin-bottom:4px}
-#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
-.card{display:flex;flex-direction:column;gap:5px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}
-.card:hover{border-color:#8a86c9}.card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.card-top{display:flex;gap:8px;align-items:center}.rank{font-weight:700;color:var(--mute)}.tag{background:#e4e2ef;border-radius:5px;padding:0 7px;font-size:.8rem}
-.num{font-size:1.7rem;font-weight:700;line-height:1.15}.num small{display:block;font-size:.85rem;font-weight:400;color:var(--mute)}.delta{font-weight:700}
-.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.92rem;margin:10px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.bar-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0}.bar-name{font-size:.93rem;text-align:right}
-.bar{display:flex;gap:2px;height:32px}.bar span{display:grid;place-items:center;color:#1f1d2b;font-size:.85rem;font-weight:600;min-width:2px;overflow:hidden}.bar span:first-child{color:#fff}.bar span:last-child{border-radius:0 4px 4px 0}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:28px;margin-top:14px}
-table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
-th,td{padding:6px 8px;text-align:right;border-bottom:1px solid #eceaf1}th:first-child,tbody th{text-align:left;font-weight:400}thead th{color:var(--mute);font-weight:600;vertical-align:bottom}
-.total>*{font-weight:700!important;border-top:2px solid var(--ink);border-bottom:0}.scroll{overflow:auto;max-height:620px}.scroll thead th{position:sticky;top:0;background:#fff}
-#next td:last-child{text-align:left}
-.warn{background:#fdf3d8;border-radius:8px;padding:9px 12px;margin-top:8px;font-size:.93rem}
-.lever{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(80px,1fr) 70px;gap:10px;align-items:center;font-size:.93rem;margin:7px 0}.lever b{text-align:right}
-.axis{position:relative;height:14px;background:linear-gradient(#8f8b9e,#8f8b9e) 50%/1px 100% no-repeat}.axis i{position:absolute;top:0;bottom:0}.axis .pos{left:50%;background:#2a78d6;border-radius:0 4px 4px 0}.axis .neg{right:50%;background:#d03b3b;border-radius:4px 0 0 4px}
-svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{font-size:12px;fill:var(--mute)}.grid{stroke:#e6e4ec}.mark{stroke:#8f8b9e;stroke-dasharray:3 3}
-#map{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:640px;margin:14px auto 8px}
-#map button{aspect-ratio:1;border:0;border-radius:5px;font-size:clamp(.6rem,1.6vw,.95rem);font-weight:600;cursor:pointer;padding:0}
-.scale{display:flex;gap:10px;align-items:center;justify-content:center;font-size:.88rem;color:var(--mute)}.scale i{width:200px;height:10px;border-radius:3px;background:linear-gradient(90deg,#d03b3b,#f0efec,#2a78d6)}
-.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:22px 0 8px}.filters>div{flex:1 1 140px}.filters .check{flex:0 1 auto;margin-bottom:9px}
-.mini,.btn{border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:7px;padding:3px 10px;cursor:pointer;font-weight:600}.btn{padding:8px 16px}.mini:disabled{border-color:var(--line);color:var(--mute);cursor:default}
-tr.home>*{background:#efeef8}
-#tip{position:fixed;z-index:50;pointer-events:none;background:#1f1d2b;color:#fff;padding:7px 10px;border-radius:7px;font-size:.88rem;max-width:280px}
-summary{cursor:pointer}.method li{margin-bottom:6px;max-width:80ch}
-#error{color:var(--down);font-weight:600}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.5 'Atkinson Hyperlegible Next',system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.12;letter-spacing:-.02em;text-wrap:balance;font-weight:750}
+h2:focus,h1:focus{outline:0}h3{font-size:1.05rem;margin-bottom:8px}
+input,select,button{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #8f86ff;outline-offset:2px}
+label{display:block}
+input:not([type=checkbox],[type=radio]),select{width:100%;min-width:0;min-height:48px;padding:9px 13px;border:1.5px solid #a9a6bf;border-radius:10px;background:#fff}
+input:not([type=checkbox],[type=radio]):hover,select:hover{border-color:var(--accent)}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:20px;height:20px;flex:none;margin:2px 0 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-footer{text-align:center;color:var(--mute);font-size:.9rem;padding:0 20px 40px}
-@media(max-width:920px){main{grid-template-columns:minmax(0,1fr);padding-inline:14px}form{position:static;max-height:none}}
-@media(max-width:560px){.hero{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr;gap:3px}.bar-name{text-align:left}.panel,form{padding:15px}svg text{font-size:19px}}
-@media(prefers-reduced-motion:no-preference){.bar span,.axis i{transition:all .2s}}
+.up{color:var(--up)}.down{color:var(--down)}
+.sub,.note,.fine{color:var(--mute);font-size:.94rem}.note{margin-top:8px}
+.btn,.go{border-radius:10px;min-height:48px;padding:10px 22px;font-weight:700;border:1.5px solid var(--accent);background:#fff;color:var(--accent)}
+.go{background:var(--accent);color:#fff}.go:hover{background:#352bb0}.btn:hover{background:var(--soft)}
+.link{border:0;background:none;padding:8px 0;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.warn{background:#fdf3d8;border-radius:8px;padding:9px 12px;margin-top:8px;font-size:.94rem}
+#loading{padding:20px}
+
+/* Questions */
+#wizard{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,34vw);min-height:100vh;min-height:100dvh}
+#form{display:flex;flex-direction:column;padding:26px clamp(20px,6vw,96px) 0;min-width:0}
+.name{font-weight:700;margin-bottom:18px}
+#nav{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 clamp(28px,6vh,64px);padding:0;max-width:680px}
+#nav button{width:100%;text-align:left;border:0;border-top:5px solid var(--line);background:none;padding:7px 0;font-size:.92rem;color:var(--mute)}
+#nav button:disabled{cursor:default}#nav .done button{border-color:#a5a0ec;color:var(--ink)}#nav [aria-current]{border-color:var(--accent)!important;color:var(--ink)!important;font-weight:700}
+#navText{display:none}
+.step{max-width:640px;width:100%;padding-bottom:28px}
+.step h1{font-size:clamp(2rem,4.2vw,3.1rem);margin-bottom:12px}
+.step h2{font-size:clamp(1.65rem,3vw,2.25rem);margin-bottom:8px}
+.step h1~h2{font-size:1.35rem;letter-spacing:-.01em;margin-top:30px}
+.lead{color:var(--mute);max-width:56ch;margin-bottom:22px}
+.f{margin-bottom:18px;position:relative}.f>label:first-child,.lab{font-weight:600;margin-bottom:5px;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}
+.usd{position:relative}.usd::before{content:"$";position:absolute;left:14px;top:12px;color:var(--mute)}.usd input{padding-left:30px!important}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #a9a6bf;border-radius:10px;overflow:hidden;padding:0;margin:0}
+.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
+.seg span{display:grid;place-items:center;min-height:46px;font-weight:600}.seg input:checked+span{background:var(--accent);color:#fff}.seg input:focus-visible+span{outline:3px solid #8f86ff;outline-offset:-4px}
+.pick{border:0;padding:0;margin:0 0 18px;display:grid;gap:10px;min-width:0}.pick legend{font-weight:600;padding:0;margin-bottom:8px}
+.opt{display:flex;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer}
+.opt:hover{border-color:#a5a0ec}.opt:has(:checked){border-color:var(--accent);background:var(--soft)}
+.opt b{display:block}.opt span span{color:var(--mute);font-size:.96rem;display:block}
+.mine{padding:6px 0 0 18px;margin:0 0 18px 25px;border-left:3px solid var(--accent)}
+.check{display:flex;gap:11px;align-items:flex-start}
+.more{margin-bottom:18px}.more>summary{font-weight:600;color:var(--accent);padding:8px 0}
+summary{cursor:pointer}
+.help{background:var(--soft);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.95rem}
+.stream{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;margin-bottom:10px}
+.stream>input{display:none}.years .stream{grid-template-columns:minmax(0,1fr) 130px 92px}.years .stream>input{display:block}
+.cap{display:none!important}.years .cap{display:grid!important;margin-bottom:4px;font-size:.9rem;color:var(--mute)}
+.stream label small{display:block;color:var(--mute);font-size:.88rem;line-height:1.3}
+.list{position:absolute;z-index:20;left:0;right:0;margin:4px 0 0;padding:5px;list-style:none;background:#fff;border:1.5px solid #a9a6bf;border-radius:10px;max-height:250px;overflow:auto;box-shadow:0 10px 28px #17153b2b}
+.list li{padding:9px 11px;border-radius:6px;cursor:pointer}.list li:hover,.list li[aria-selected=true]{background:#e4e2fb}
+#chips{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+#chips li{background:var(--soft);border-radius:8px;padding:2px 2px 2px 12px;display:flex;align-items:center}
+#chips button{border:0;background:none;min-width:40px;min-height:40px;font-size:1.2rem}
+#error{color:var(--down);font-weight:600;margin-bottom:10px}#error:empty{display:none}
+.acts{position:sticky;bottom:0;margin-top:auto;background:#fff;border-top:1px solid var(--line);padding:14px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:5}
+.acts .link{margin-left:auto}
+
+/* One month of income, carved up as you answer */
+#month{background:var(--deep);color:#fff}
+.month{position:sticky;top:0;height:100vh;max-height:860px;padding:34px 34px 30px;display:grid;grid-template-columns:clamp(84px,8vw,124px) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:22px 26px}
+.month>*{grid-column:1/-1}.month h2{font-size:1.35rem}
+.month .col{grid-column:1;display:flex;flex-direction:column;gap:3px;border-radius:12px;overflow:hidden;min-height:0}
+.col i{flex:0 0 0;min-height:0;min-width:0}.col .t{background:var(--tax)}.col .h{background:var(--house)}.col .l{background:var(--left)}
+.month dl{grid-column:2;margin:0;display:flex;flex-direction:column;gap:18px}
+.month dt{color:#cfcdf2}.month dt i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:9px;vertical-align:-1px}
+.month dd{margin:0;font-size:1.45rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.month .main{margin-top:auto}.month .main dd{font-size:clamp(2.6rem,4.6vw,3.9rem);letter-spacing:-.03em;line-height:1}
+.month p{color:#cfcdf2;font-size:.95rem}
+
+/* Answer */
+.answer{background:var(--deep);color:#fff;padding:24px clamp(18px,5vw,64px) 40px}
+.wrap{max-width:1240px;margin:auto}
+.answer .bar1{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(20px,5vh,48px);flex-wrap:wrap}
+.answer .btn{background:none;color:#fff;border-color:#8b86d6}.answer .btn:hover{background:var(--deep2)}
+.answer h1{font-size:clamp(2.1rem,5.2vw,4rem);max-width:23ch;letter-spacing:-.03em}
+.answer .say{color:#dcdaf7;font-size:1.12rem;margin-top:14px;max-width:62ch}
+.answers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.answers li{padding:14px 16px 14px 0;font-size:.95rem}.answers span{display:block;color:var(--mute);font-size:.88rem}.answers b{display:block;font-weight:600;line-height:1.3}
+.answers button{padding:6px 0;font-size:.92rem}
+.body{padding:0 clamp(18px,5vw,64px) 60px}
+.body h2{font-size:1.6rem}.head{margin-top:34px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;margin-top:16px}
+.card{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.card:hover{border-color:#a5a0ec}.card.on{border-color:var(--accent);background:var(--soft)}
+.card-top{display:flex;gap:8px;align-items:center}.rank{font-weight:700;color:var(--mute)}.tag{background:#dddbf6;border-radius:5px;padding:0 8px;font-size:.85rem}
+.num{font-size:2rem;font-weight:750;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.num small{display:block;font-size:.92rem;font-weight:400;letter-spacing:0;color:var(--mute);margin-top:3px}.delta{font-weight:700}
+.tabs{display:flex;gap:6px;margin:36px 0 24px;border-bottom:1.5px solid var(--line);scroll-margin-top:8px}
+.tabs button{border:0;background:none;padding:12px 16px;min-height:48px;font-weight:600;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-1.5px}
+.tabs button:hover{color:var(--ink)}.tabs [aria-selected=true]{color:var(--accent);border-color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.94rem;margin:12px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bar-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;margin:10px 0}.bar-name{font-size:.95rem;text-align:right}
+.bar{display:flex;gap:2px;height:44px;border-radius:8px;overflow:hidden}.bar span{display:grid;place-items:center;color:#17153b;font-size:.92rem;font-weight:600;min-width:2px;overflow:hidden}.bar span:first-child,.bar span:nth-child(3){color:#fff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:28px 44px;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px;text-align:right;border-bottom:1px solid #e8e7f1}th:first-child,tbody th{text-align:left;font-weight:400}thead th{color:var(--mute);font-weight:600;vertical-align:bottom}
+.total>*{font-weight:700!important;border-top:2px solid var(--ink);border-bottom:0}.scroll{overflow:auto;max-height:640px}.scroll thead th{position:sticky;top:0;background:#fff}
+#next td:last-child{text-align:left}
+.lever{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(80px,1fr) 72px;gap:10px;align-items:center;font-size:.95rem;margin:9px 0}.lever b{text-align:right}
+.axis{position:relative;height:18px;background:linear-gradient(#8f8b9e,#8f8b9e) 50%/1px 100% no-repeat}.axis i{position:absolute;top:0;bottom:0}.axis .pos{left:50%;background:#2a78d6;border-radius:0 5px 5px 0}.axis .neg{right:50%;background:#d03b3b;border-radius:5px 0 0 5px}
+.fold{border-top:1px solid var(--line)}.fold:last-of-type{border-bottom:1px solid var(--line)}.fold>summary{padding:15px 0;font-weight:600}.fold[open]{padding-bottom:18px}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{font-size:12px;fill:var(--mute)}.grid{stroke:#e4e3ee}.mark{stroke:#8f8b9e;stroke-dasharray:3 3}
+#map{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;max-width:680px;margin:18px auto 10px}
+#map button{aspect-ratio:1;border:0;border-radius:7px;font-size:clamp(.66rem,1.7vw,1rem);font-weight:600;padding:0}
+.scale{display:flex;gap:10px;align-items:center;justify-content:center;font-size:.92rem;color:var(--mute)}.scale i{width:200px;height:10px;border-radius:3px;background:linear-gradient(90deg,#d03b3b,#f0efec,#2a78d6)}
+#mapMsg{text-align:center;font-weight:600;min-height:1.5em;margin-top:8px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;align-items:end;margin:6px 0 10px}.filters label:not(.check){font-size:.92rem;margin-bottom:4px}.filters .check{margin-bottom:12px}
+.mini{border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;padding:6px 12px;font-weight:600}.mini:disabled{border-color:var(--line);color:var(--mute);cursor:default}
+tr.home>*{background:var(--soft)}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#17153b;color:#fff;padding:8px 11px;border-radius:8px;font-size:.92rem;max-width:280px}
+.method{margin-top:44px}.method li{margin-bottom:7px;max-width:80ch}
+footer{color:var(--mute);font-size:.94rem;margin-top:22px}
+
+@media(max-width:900px){
+#wizard{display:flex;flex-direction:column}
+#month{order:-1;position:sticky;top:0;z-index:10}
+.month{position:static;height:auto;max-height:none;display:block;padding:10px 18px 12px}
+.month h2,.month p,.month dl div:not(.main){display:none}
+.month .col{flex-direction:row;height:14px;border-radius:5px}
+.month .main{display:flex;justify-content:space-between;align-items:baseline;margin:0}.month .main dt i{display:none}.month .main dd{font-size:1.45rem;letter-spacing:-.01em}
+.month dl{margin-bottom:7px}
+#form{flex:1;padding-top:16px}
+.answers{grid-template-columns:1fr}.answers li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;padding:3px 0}.answers button{min-height:44px}
+}
+@media(max-width:560px){
+#nav{display:grid;gap:5px;margin-bottom:22px}#nav button{padding:0;height:18px;overflow:hidden;text-indent:200%;white-space:nowrap}#navText{display:block;color:var(--mute);font-size:.95rem;margin-bottom:6px}.name{display:none}
+.acts .btn,.acts .go{padding-inline:18px}.acts .link{margin:0;flex-basis:100%;text-align:left;padding:2px 0}
+.stream{grid-template-columns:minmax(0,1fr) 128px}.years .stream{grid-template-columns:minmax(0,1fr) 104px 74px;gap:6px}.years .stream input{padding-inline:8px}.years .usd input{padding-left:24px!important}.years .usd::before{left:9px}
+.mine{margin-left:4px;padding-left:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,auto);gap:0}.tabs button{padding:10px 4px;font-size:.93rem;line-height:1.2}
+.bar-row{grid-template-columns:1fr;gap:3px}.bar-name{text-align:left}svg text{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){.col i{transition:flex-grow .45s cubic-bezier(.2,.8,.2,1)}.bar span,.axis i{transition:all .2s}.mine:not([hidden]){animation:open .22s ease-out}}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}}
 </style>
 </head>
 <body>
-<header><div>
-  <h1>Where does your retirement income go furthest?</h1>
-  <p>Taxes and housing come first. This shows what is left each month to live on, at home and anywhere you might move.</p>
-</div></header>
+<p id="loading">Loading county and tax data…</p>
 
-<main>
-<form id="form" autocomplete="off">
-  <fieldset>
-    <legend>Your life now</legend>
-    <div class="f"><label for="home">Where you live</label><input id="home" role="combobox" aria-expanded="false" aria-controls="homeList"><ul id="homeList" class="list" role="listbox" hidden></ul></div>
-    <div class="f"><label for="tenure">Housing</label><select id="tenure"><option value="owner">I own</option><option value="renter">I rent</option></select></div>
-    <div class="f" id="ownerBox"><label for="homeValue">Home value ($)</label><input id="homeValue" type="number" min="0" step="5000"></div>
-    <div class="f" id="renterBox" hidden><label for="rent">Rent per month ($)</label><input id="rent" type="number" min="0" step="50"></div>
-    <div class="f"><label class="in" for="spend">Living costs per month ($)</label>
-      <details class="help"><summary aria-label="About living costs">?</summary><p>What you spend now on food, healthcare, transport, goods and services. Leave out taxes and housing. If this is blank, the app uses a typical household aged 65+ (BLS survey, 2022).</p></details>
-      <input id="spend" type="number" min="0" step="100" placeholder="Typical 65+ household"></div>
-  </fieldset>
+<div id="wizard" hidden>
+<form id="form" autocomplete="off" novalidate>
+  <p class="name">Retirement Geo-Arbitrage Calculator</p>
+  <p id="navText"></p>
+  <ol id="nav" aria-label="Questions"></ol>
 
-  <fieldset>
-    <legend>Places to compare</legend>
-    <ul id="chips"></ul>
-    <div class="f"><label class="sr" for="addPlace">Add a place</label><input id="addPlace" role="combobox" aria-expanded="false" aria-controls="addList"><ul id="addList" class="list" role="listbox" hidden></ul></div>
-    <label class="check"><input id="scaleHousing" type="checkbox" checked><span>Adjust my home or rent to local prices</span></label>
-  </fieldset>
+  <section class="step" data-step="1">
+    <h1>Where does your retirement income go furthest?</h1>
+    <p class="lead">Answer five short questions, or accept the defaults. You will see what taxes and housing leave you each month, at home and in other places.</p>
+    <h2 tabindex="-1">Where do you live now?</h2>
+    <div class="f"><label for="home">County or state</label><input id="home" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="homeList"><ul id="homeList" class="list" role="listbox" hidden></ul></div>
+    <div class="f"><span class="lab" id="tenureLab">Do you own or rent?</span><div class="seg" role="radiogroup" aria-labelledby="tenureLab"><label><input type="radio" name="tenure" value="owner" checked><span>I own</span></label><label><input type="radio" name="tenure" value="renter"><span>I rent</span></label></div></div>
+    <fieldset class="pick"><legend><span id="homeQ"></span></legend>
+      <label class="opt"><input type="radio" name="m-home" value="d" checked><span><b>Use the typical amount</b><span id="homeD"></span></span></label>
+      <label class="opt"><input type="radio" name="m-home" value="m"><span><b>Enter my own</b><span>If you know your home value or rent, this is more accurate.</span></span></label></fieldset>
+    <div class="mine" data-mine="home" hidden>
+      <div class="f" id="ownerBox"><label for="homeValue">Home value</label><div class="usd"><input id="homeValue" type="number" inputmode="numeric" min="0" step="5000"></div></div>
+      <div class="f" id="renterBox" hidden><label for="rent">Rent per month</label><div class="usd"><input id="rent" type="number" inputmode="numeric" min="0" step="50"></div></div>
+    </div>
+  </section>
 
-  <fieldset>
-    <legend>Household</legend>
+  <section class="step" data-step="2" hidden>
+    <h2 tabindex="-1">Who is retiring?</h2>
+    <p class="lead">Age and filing status set your tax brackets and deductions.</p>
     <div class="two">
-      <div class="f"><label for="age">Your age now</label><input id="age" type="number" value="65" min="40" max="105"></div>
-      <div class="f"><label for="endAge">Plan to age</label><input id="endAge" type="number" value="90" min="50" max="115"></div>
-      <div class="f"><label for="retireYear">Retirement year</label><input id="retireYear" type="number"></div>
-      <div class="f"><label for="status">Filing status</label><select id="status"><option value="married">Married, joint</option><option value="single">Single</option></select></div>
+      <div class="f"><label for="age">Your age now</label><input id="age" type="number" inputmode="numeric" value="65" min="40" max="105"></div>
+      <div class="f"><span class="lab" id="statusLab">Tax filing</span><div class="seg" role="radiogroup" aria-labelledby="statusLab"><label><input type="radio" name="status" value="married" checked><span>Married</span></label><label><input type="radio" name="status" value="single"><span>Single</span></label></div></div>
     </div>
-    <div id="marriedBox">
-      <details class="help" style="display:block;margin-bottom:6px"><summary aria-label="About the widow/er year" style="width:auto;padding:0 9px;border-radius:9px;height:22px">About the widow/er year</summary><p>The year you start to file as single. Until then, the app assumes you file jointly. After one spouse dies, the smaller Social Security benefit stops. Enter the share of your combined benefit that continues.</p></details>
+    <fieldset class="pick"><legend>Timeline</legend>
+      <label class="opt"><input type="radio" name="m-plan" value="d" checked><span><b>Use the simple timeline</b><span id="planD"></span></span></label>
+      <label class="opt"><input type="radio" name="m-plan" value="m"><span><b>Set my own timeline</b><span>Choose the retirement year and more.</span></span></label></fieldset>
+    <div class="mine" data-mine="plan" hidden>
       <div class="two">
-        <div class="f"><label for="singleYear">Widow/er year</label><input id="singleYear" type="number" placeholder="Never"></div>
-        <div class="f"><label for="ssKeep">Social Security kept (%)</label><input id="ssKeep" type="number" value="100" min="0" max="100"></div>
+        <div class="f"><label for="retireYear">Retirement year</label><input id="retireYear" type="number" inputmode="numeric"></div>
+        <div class="f"><label for="endAge">Plan to age</label><input id="endAge" type="number" inputmode="numeric" value="90" min="50" max="115"></div>
       </div>
-      <div class="f"><label for="holders">Pension and IRA income belongs to</label><select id="holders"><option value="2">Both spouses</option><option value="1">One spouse</option></select></div>
+      <div id="marriedBox">
+        <div class="f"><label for="holders">Pension and IRA income belongs to</label><select id="holders"><option value="2">Both spouses</option><option value="1">One spouse</option></select></div>
+        <details class="more" id="widowBox"><summary>Plan for the loss of a spouse</summary>
+          <p class="help">The widow/er year is the first year you file as single. Until then, the app assumes you file jointly. After one spouse dies, the smaller Social Security benefit stops. Enter the share of your combined benefit that continues.</p>
+          <div class="two">
+            <div class="f"><label for="singleYear">Widow/er year</label><input id="singleYear" type="number" inputmode="numeric" placeholder="Never"></div>
+            <div class="f"><label for="ssKeep">Social Security kept (%)</label><input id="ssKeep" type="number" inputmode="numeric" value="100" min="0" max="100"></div>
+          </div></details>
+      </div>
     </div>
-  </fieldset>
+  </section>
 
-  <fieldset>
-    <legend>Income per year</legend>
-    <div class="stream head"><span>Source</span><span>Amount ($)</span><span>From</span></div>
-    <div class="stream"><label for="ss">Social Security</label><input id="ss" type="number" value="36000" min="0" step="1000"><input id="ssStart" type="number" aria-label="Social Security start year"></div>
-    <div class="stream"><label for="ira">IRA / 401(k)</label><input id="ira" type="number" value="30000" min="0" step="1000"><input id="iraStart" type="number" aria-label="IRA start year"></div>
-    <div class="stream"><label for="ltcg">Long-term gains</label><input id="ltcg" type="number" value="10000" min="0" step="1000"><input id="ltcgStart" type="number" aria-label="Gains start year"></div>
-    <div class="stream"><label for="roth">Roth</label><input id="roth" type="number" value="0" min="0" step="1000"><input id="rothStart" type="number" aria-label="Roth start year"></div>
-    <div class="stream"><label for="pension">Pension</label><input id="pension" type="number" value="0" min="0" step="1000"><input id="pensionStart" type="number" aria-label="Pension start year"></div>
-    <div class="stream"><label for="other">Wages, rental, other</label><input id="other" type="number" value="0" min="0" step="1000"><input id="otherStart" type="number" aria-label="Other income start year"></div>
-  </fieldset>
-  <p id="error" role="alert"></p>
+  <section class="step" data-step="3" hidden>
+    <h2 tabindex="-1">What income will you have each year?</h2>
+    <p class="lead">Use amounts before tax. Each source is taxed in its own way, so the split matters as much as the total.</p>
+    <fieldset class="pick"><legend>Yearly income</legend>
+      <label class="opt"><input type="radio" name="m-income" value="d" checked><span><b>Use an example income</b><span id="incomeD"></span></span></label>
+      <label class="opt"><input type="radio" name="m-income" value="m"><span><b>Enter my income</b><span>Leave a source empty if you do not have it.</span></span></label></fieldset>
+    <div class="mine" data-mine="income" hidden>
+      <div class="stream cap" aria-hidden="true"><span></span><span>Per year</span><span>Starts in</span></div>
+      <div class="stream"><label for="ss">Social Security<small>Combined, if you are married</small></label><div class="usd"><input id="ss" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="ssStart" type="number" inputmode="numeric" aria-label="Social Security start year"></div>
+      <div class="stream"><label for="ira">IRA or 401(k)<small>Traditional withdrawals</small></label><div class="usd"><input id="ira" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="iraStart" type="number" inputmode="numeric" aria-label="IRA or 401(k) start year"></div>
+      <div class="stream"><label for="pension">Pension<small></small></label><div class="usd"><input id="pension" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="pensionStart" type="number" inputmode="numeric" aria-label="Pension start year"></div>
+      <details class="more" id="moreIncome"><summary>More sources: Roth, gains, wages, rental</summary>
+      <div class="stream"><label for="roth">Roth<small>Not taxed</small></label><div class="usd"><input id="roth" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="rothStart" type="number" inputmode="numeric" aria-label="Roth start year"></div>
+      <div class="stream"><label for="ltcg">Long-term gains<small>From a taxable account</small></label><div class="usd"><input id="ltcg" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="ltcgStart" type="number" inputmode="numeric" aria-label="Long-term gains start year"></div>
+      <div class="stream"><label for="other">Wages, rental, other<small>Taxed as regular income</small></label><div class="usd"><input id="other" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="otherStart" type="number" inputmode="numeric" aria-label="Wages, rental, other start year"></div></details>
+      <label class="check f"><input id="useYears" type="checkbox"><span>Some income starts in a later year</span></label>
+      <p id="incomeSum" class="lab"></p>
+    </div>
+  </section>
+
+  <section class="step" data-step="4" hidden>
+    <h2 tabindex="-1">What does your life cost now?</h2>
+    <p class="lead">This shows if each place can pay for the life you have. Count food, healthcare, transport, goods and services. Leave out taxes and housing.</p>
+    <fieldset class="pick"><legend>Living costs per month</legend>
+      <label class="opt"><input type="radio" name="m-spend" value="d" checked><span><b>Use a typical household</b><span id="spendD"></span></span></label>
+      <label class="opt"><input type="radio" name="m-spend" value="m"><span><b>Enter my own</b><span>A look at last month’s card and bank statements helps.</span></span></label></fieldset>
+    <div class="mine" data-mine="spend" hidden>
+      <div class="f"><label for="spend">Living costs per month</label><div class="usd"><input id="spend" type="number" inputmode="numeric" min="0" step="100"></div></div>
+    </div>
+  </section>
+
+  <section class="step" data-step="5" hidden>
+    <h2 tabindex="-1">Where might you move?</h2>
+    <p class="lead">Compare up to five places with home. You can add more from the map in the results.</p>
+    <fieldset class="pick"><legend>Places to compare</legend>
+      <label class="opt"><input type="radio" name="m-places" value="d" checked><span><b>Suggest places for me</b><span id="placesD"></span></span></label>
+      <label class="opt"><input type="radio" name="m-places" value="m"><span><b>Choose my own</b><span>Search for any county or state.</span></span></label></fieldset>
+    <div class="mine" data-mine="places" hidden>
+      <ul id="chips"></ul>
+      <div class="f"><label for="addPlace">Add a place</label><input id="addPlace" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addList"><ul id="addList" class="list" role="listbox" hidden></ul></div>
+    </div>
+    <label class="check"><input id="scaleHousing" type="checkbox" checked><span>Adjust my home or rent to local prices<small class="fine" style="display:block">Compares a similar home in each place. Clear this to keep the same price everywhere.</small></span></label>
+  </section>
+
+  <div class="acts"><p id="error" role="alert" style="flex-basis:100%"></p><button type="button" class="btn" id="back">Back</button><button type="submit" class="go" id="go">Continue</button><button type="button" class="link" id="skip">Skip to results with defaults</button></div>
 </form>
+<aside id="month" aria-label="Your month so far"><div class="month">
+  <h2>One month of your income</h2>
+  <div class="col" aria-hidden="true"><i class="t"></i><i class="h"></i><i class="l"></i></div>
+  <dl><div><dt>Income</dt><dd id="mIn"></dd></div><div><dt><i style="background:var(--tax)"></i>Income tax</dt><dd id="mTax"></dd></div><div><dt><i style="background:var(--house)"></i>Housing</dt><dd id="mHouse"></dd></div><div class="main"><dt><i style="background:var(--left)"></i>Left to live on</dt><dd id="mLeft"></dd></div></dl>
+  <p id="mNote"></p>
+</div></aside>
+</div>
 
-<div>
-  <p id="loading">Loading county and tax data…</p>
-  <div id="results" class="results" hidden>
-    <section class="panel hero" aria-live="polite">
-      <div><p class="label">Your living money now</p><p class="big" id="heroNow"></p><p class="sub" id="heroNowSub"></p></div>
-      <div><p class="label">If you moved</p><p class="big" id="heroBest"></p><p class="sub" id="heroBestSub"></p></div>
-    </section>
+<div id="results" hidden>
+  <header class="answer"><div class="wrap">
+    <div class="bar1"><b>Retirement Geo-Arbitrage Calculator</b><button type="button" class="btn" id="share">Copy scenario link</button></div>
+    <h1 id="heroTitle" tabindex="-1"></h1><p class="say" id="heroSay"></p>
+  </div></header>
+  <main class="body"><div class="wrap">
+    <ul class="answers" id="answers" aria-label="Your answers"></ul>
+    <div class="head"><h2>Your places, best first</h2><p class="sub">Select a place to see how its number is made.</p></div>
+    <div id="cards"></div>
 
-    <section class="panel">
-      <div class="head"><h2>Your places, best first</h2><button type="button" class="btn" id="share">Copy scenario link</button></div>
-      <p class="sub">Select a place to see its detail below.</p>
-      <div id="cards"></div>
-    </section>
+    <div class="tabs" role="tablist" aria-label="Details" id="tabs">
+      <button type="button" role="tab" id="t-split" aria-controls="p-split" aria-selected="true">Where it goes</button><button type="button" role="tab" id="t-detail" aria-controls="p-detail" aria-selected="false" tabindex="-1">Line by line</button><button type="button" role="tab" id="t-time" aria-controls="p-time" aria-selected="false" tabindex="-1">Over time</button><button type="button" role="tab" id="t-find" aria-controls="p-find" aria-selected="false" tabindex="-1">Find more places</button>
+    </div>
 
-    <section class="panel"><h2>Same income, different split</h2><div id="split"></div></section>
+    <section role="tabpanel" id="p-split" aria-labelledby="t-split"><h2>Same income, different split</h2><div id="split"></div></section>
 
-    <section class="panel">
+    <section role="tabpanel" id="p-detail" aria-labelledby="t-detail" hidden>
       <h2 id="detailTitle"></h2><p class="sub">Average per month over your retirement, in 2026 dollars.</p>
       <div class="cols"><div class="scroll" id="streams"></div><div id="ledger"></div></div>
-      <div class="cols">
-        <div><h3>What the next $1,000 costs you in income tax (<span id="nextYear"></span>)</h3>
-          <div class="scroll"><table><thead><tr><th>Take it from</th><th>Tax</th><th>You keep</th><th style="text-align:left">Why</th></tr></thead><tbody id="next"></tbody></table></div></div>
-        <div><h3>What changes this place most, per month</h3><div id="levers"></div></div>
-      </div>
-      <div style="margin-top:18px"><h3>State tax rules used</h3><div id="rules"></div></div>
-      <details style="margin-top:14px"><summary><b>Year-by-year table</b></summary><div class="scroll"><table><thead><tr><th>Year</th><th>Age</th><th>Filing</th><th>Income</th><th>Federal</th><th>State</th><th>Housing</th><th>Left</th><th>Sales tax in it</th></tr></thead><tbody id="yearBody"></tbody></table></div></details>
+      <div style="margin:22px 0"><h3>State tax rules used</h3><div id="rules"></div></div>
+      <details class="fold" open><summary>What would change this number most?</summary><div id="levers" style="max-width:680px"></div></details>
+      <details class="fold"><summary>What does the next $1,000 cost in income tax?</summary><p class="sub">For the year <span id="nextYear"></span></p>
+        <div class="scroll"><table><thead><tr><th>Take it from</th><th>Tax</th><th>You keep</th><th style="text-align:left">Why</th></tr></thead><tbody id="next"></tbody></table></div></details>
+      <details class="fold"><summary>Year-by-year table</summary><div class="scroll"><table><thead><tr><th>Year</th><th>Age</th><th>Filing</th><th>Income</th><th>Federal</th><th>State</th><th>Housing</th><th>Left</th><th>Sales tax in it</th></tr></thead><tbody id="yearBody"></tbody></table></div></details>
     </section>
 
-    <section class="panel"><h2>Living money over time</h2><p class="sub">Per month, adjusted to home prices so the lines compare directly. The scale does not start at zero.</p><div id="timeline"></div></section>
+    <section role="tabpanel" id="p-time" aria-labelledby="t-time" hidden><h2>Living money over time</h2><p class="sub">Per month, adjusted to home prices so the lines compare directly. The scale does not start at zero.</p><div id="timeline"></div></section>
 
-    <section class="panel">
+    <section role="tabpanel" id="p-find" aria-labelledby="t-find" hidden>
       <h2>Find somewhere better</h2><p class="sub">Living money per month compared with home. Select a state to add it to your places.</p>
       <div id="map"></div>
       <div class="scale"><span id="mapMin"></span><i></i><span id="mapMax"></span></div>
-      <div class="filters">
+      <p id="mapMsg" role="status"></p>
+      <h2 style="margin-top:20px">Ranked list</h2>
+      <p class="note" id="rankInfo"></p>
+      <details class="more"><summary>Filter the list</summary><div class="filters">
         <div><label for="fLevel">Rank</label><select id="fLevel"><option value="county">Counties</option><option value="state">States</option></select></div>
         <div><label for="fRegion">Region</label><select id="fRegion"><option value="">All</option><option value="border">Home state and neighbors</option><option>West</option><option>Midwest</option><option>South</option><option>Northeast</option><option value="Territory">Puerto Rico</option></select></div>
         <div><label for="fPop">County population</label><select id="fPop"><option value="50000">50,000 or more</option><option value="250000">250,000 or more</option><option value="10000">10,000 or more</option><option value="0">Any</option></select></div>
         <div><label for="fPrice">Max home price or rent</label><input id="fPrice" type="number" min="0" placeholder="Any"></div>
         <div><label for="fSearch">Name</label><input id="fSearch" placeholder="Any"></div>
         <label class="check"><input id="fNoTax" type="checkbox"><span>No state income tax</span></label>
-      </div>
-      <p class="note" id="rankInfo"></p>
+      </div></details>
       <div class="scroll"><table><thead><tr><th>Rank</th><th style="text-align:left">Place</th><th>vs. home /mo</th><th>Left /mo</th><th id="hCost"></th><th>State tax /mo</th><th>Property tax rate</th><th></th></tr></thead><tbody id="rankBody"></tbody></table></div>
-      <button type="button" class="btn" id="more" style="margin-top:12px">Show more</button>
+      <button type="button" class="btn" id="more" style="margin-top:14px">Show more</button>
       <p class="note">Counties use their own home prices, rents and property tax. Prices and insurance are state averages. * Different price source; see the place detail.</p>
     </section>
 
-    <section class="panel method"><details><summary><b>How the numbers are made</b></summary>
+    <div class="method"><details class="fold"><summary>How the numbers are made</summary>
       <ul>
         <li><b>Federal tax:</b> 2026 brackets, standard and age 65+ deductions, the $6,000 senior deduction through 2028, and capital gains stacked on top of other income. The taxable part of Social Security follows the IRS worksheet, so an IRA withdrawal or a gain can make more of it taxable.</li>
         <li><b>State tax:</b> 2026 brackets and each state's own rules for Social Security, pensions, IRA/401(k) withdrawals and gains. Rules that are not confirmed are listed with each place.</li>
         <li><b>Owning:</b> property tax, homeowner insurance, and maintenance at 1% of home value per year. Mortgage payments and home equity are not included.</li>
         <li><b>Renting:</b> rent and renter's insurance.</li>
         <li><b>Prices:</b> BEA price levels for goods, utilities and services, 2025. Puerto Rico uses the Cost of Living Index for metro San Juan, Q3 2026. These prices already include sales tax, so it is shown for information and is not subtracted again. "vs. home" converts local dollars to what they buy at home.</li>
+        <li><b>Defaults:</b> your home value or rent is the typical amount for your county. Living costs are for a typical household aged 65+ (BLS, 2022). The income is only an example, not an average. Suggested places have the most living money among counties with 100,000 people or more, in your state, in a neighboring state and nationwide. They do not consider jobs, safety, climate or healthcare.</li>
         <li><b>Not included:</b> Medicare premium surcharges, payroll tax on wages, local wage taxes, estate tax and future inflation. Both spouses are treated as the same age.</li>
-      </ul></details></section>
-  </div>
+      </ul>
+    </details></div>
+    <footer>Estimates for planning only. Talk to a tax professional before you move.</footer>
+  </div></main>
 </div>
-</main>
-<footer>Estimates for planning only. Talk to a tax professional before you move.</footer>
 <div id="tip" hidden></div>
 <script src="script.js"></script>
 </body>

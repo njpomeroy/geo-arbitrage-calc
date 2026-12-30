@@ -28,22 +28,43 @@ What the web app is meant to do, and why it is built this way.
 
 ## Page layout
 
-1. Input form (left on a wide screen, first on a phone). It recalculates as you type. There is no Calculate button.
-2. Two headline numbers: money left now, and the change in the best alternative.
-3. Place cards, best first. Up to six places. Select one to see its detail.
-4. Split bar: the same income, divided differently in each place.
-5. Detail: tax by source, housing, the next $1,000, what changes the result most, state rules, year table.
-6. Line chart by year, in home prices.
-7. State tile map and ranking table with filters.
-8. "How the numbers are made".
+The page has two views. `view` in `script.js` is 1 to 5 for a question, and 6 for the results.
+
+**Questions.** One question on the screen at a time, with a default already selected.
+
+| Question | Default | Own values |
+|---|---|---|
+| 1. Home | Median home value, or HUD 2-bedroom rent, for the place | Home value or rent |
+| 2. Household | Retired now, plan to age 90, joint filing the whole time | Retirement year, end age, income owner, loss of a spouse |
+| 3. Income | Example: $36,000 Social Security, $30,000 IRA, $10,000 gains | Amounts; more sources and start years open on request |
+| 4. Living costs | Typical household aged 65+ (BLS), at local prices | Monthly amount |
+| 5. Places | Three suggestions, see below | Any five counties or states |
+
+- Each question has two options: use the default, or enter your own. `mode` holds the choice per group, and `mine` keeps typed values if the user switches back and forth.
+- Own money fields start empty, so that example money does not stay in by mistake.
+- The page always says which defaults are in use, in the questions and in the results. The income is called an example because it has no source.
+- The user can skip to the results at any time. "Change" in the results opens one question and then returns.
+- **The month column** shows one month of income with tax and housing taken out. It changes with each answer. On a phone it is a thin bar at the top.
+- **Suggestions** are the counties with the most living money in the home state, in a neighboring state and in the country. The limit is 100,000 people, because a lower limit gave very small, very cheap counties. Every state has such a county. Puerto Rico is left out because its prices come from a different source.
+
+**Results.** The answer comes first, and detail opens on request.
+
+1. A sentence with the best alternative and the change per month.
+2. The five answers, each with "Change".
+3. Place cards, best first. The big number is the change from home, because the rank uses it. Up to six places with home. Select one to open its detail.
+4. Four tabs: **Where it goes** (split bar), **Line by line** (taxes, housing, state rules, what changes the result, next $1,000, year table), **Over time** (line chart), **Find more places** (tile map, ranked list with filters).
+5. "How the numbers are made".
+
+Unconfirmed state rules stay open in "Line by line". Do not fold them away.
 
 ## Visual and technical choices
 
 - **Plain files.** The owner uploads them to shared hosting, so there is no build step. All CSS is in `index.html`. The earlier Tailwind CDN link was removed because it is not for production use.
 - **Relative data paths**, so the app works in any folder.
-- **Fonts:** Playfair Display for headings and Source Sans 3 for text, from Google Fonts, with system fallbacks. They continue the look of the first version.
+- **Font:** Atkinson Hyperlegible Next, from Google Fonts, with a system fallback. It was designed for easy reading, which suits older users. Text is 17 px or close to it.
+- **Color:** white for questions, deep indigo for the month column and the answer. Blue is tax, orange is housing and green is money to live on, in every view.
 - **Chart colors** were checked for color blindness. A color stays with its place or cost type and does not change with rank. Every chart also has labels, a legend or a table.
 - **Map:** blue is better than home, red is worse, gray is the same.
 - **The line chart does not start at zero**, because the differences are small. The page says so.
-- **Scenario link:** all inputs are in the part of the address after `#`. They are not sent to the server. Nothing is stored.
+- **Scenario link:** all inputs are in the part of the address after `#`. `own` lists the groups with the user's own values. `step` is there only during the questions, so a reload keeps the place. Links from the earlier version have no `own`, and they still open. The browser Back button moves between questions. They are not sent to the server. Nothing is stored.
 - **`*`** marks a place whose prices come from a different source.

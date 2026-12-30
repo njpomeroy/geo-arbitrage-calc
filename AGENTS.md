@@ -18,7 +18,7 @@ A static web page that answers one question: **after taxes and housing, how much
 |---|---|
 | `index.html` | Page structure, all CSS, the "How the numbers are made" text |
 | `script.js`, Part 1 | `Engine`: tax, price and housing math. No page code. Runs in Node |
-| `script.js`, Part 2 | Page code: inputs, charts, tables, search, scenario link |
+| `script.js`, Part 2 | Page code: guided questions, defaults, results, charts, search, scenario link |
 | `data/*.json` | All tax rules, prices, rents and costs |
 | `tests/engine.test.js` | Hand-worked tax cases and range checks |
 | `tests/docs.test.js` | Fails when these docs no longer match the code or data |
