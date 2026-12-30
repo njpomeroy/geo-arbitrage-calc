@@ -1,0 +1,269 @@
+[
+ {
+  "State": "Alabama",
+  "Groceries / Unprepared Food Rate": "3%",
+  "Notes": "Reduced state rate (plus local in some areas)"
+ },
+ {
+  "State": "Alaska",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "No state sales tax; local varies but generally exempt"
+ },
+ {
+  "State": "Arizona",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Arkansas",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "State eliminated 2026; local taxes may apply in many jurisdictions"
+ },
+ {
+  "State": "California",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Colorado",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Connecticut",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Delaware",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "No sales tax"
+ },
+ {
+  "State": "Florida",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Georgia",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Hawaii",
+  "Groceries / Unprepared Food Rate": "4%",
+  "Notes": "Taxed (part of broad GET base)"
+ },
+ {
+  "State": "Idaho",
+  "Groceries / Unprepared Food Rate": "6%",
+  "Notes": "Taxed at full state rate"
+ },
+ {
+  "State": "Illinois",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "State eliminated 2026; many local jurisdictions still tax groceries"
+ },
+ {
+  "State": "Indiana",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Iowa",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Kansas",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt (recent reductions applied)"
+ },
+ {
+  "State": "Kentucky",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Louisiana",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Maine",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Maryland",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Massachusetts",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Michigan",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Minnesota",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Mississippi",
+  "Groceries / Unprepared Food Rate": "5%",
+  "Notes": "State rate, reduced from 7% in July 2025",
+  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+ },
+ {
+  "State": "Missouri",
+  "Groceries / Unprepared Food Rate": "1.225%",
+  "Notes": "State rate; local tax is extra",
+  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+ },
+ {
+  "State": "Montana",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "No sales tax"
+ },
+ {
+  "State": "Nebraska",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Nevada",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "New Hampshire",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "No sales tax"
+ },
+ {
+  "State": "New Jersey",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "New Mexico",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "New York",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "North Carolina",
+  "Groceries / Unprepared Food Rate": "2%",
+  "Notes": "Local rate; the state rate is zero",
+  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+ },
+ {
+  "State": "North Dakota",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Ohio",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Oklahoma",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Oregon",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "No sales tax"
+ },
+ {
+  "State": "Pennsylvania",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Rhode Island",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "South Carolina",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "South Dakota",
+  "Groceries / Unprepared Food Rate": "4.2%",
+  "Notes": "State rate; local tax is extra",
+  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+ },
+ {
+  "State": "Tennessee",
+  "Groceries / Unprepared Food Rate": "4%",
+  "Notes": "State rate; local tax is extra",
+  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+ },
+ {
+  "State": "Texas",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Utah",
+  "Groceries / Unprepared Food Rate": "3%",
+  "Notes": "Statewide combined grocery rate",
+  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+ },
+ {
+  "State": "Vermont",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Virginia",
+  "Groceries / Unprepared Food Rate": "1%",
+  "Notes": "Local rate; the state rate is zero",
+  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+ },
+ {
+  "State": "Washington",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "West Virginia",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Wisconsin",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Fully exempt"
+ },
+ {
+  "State": "Wyoming",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Exempt"
+ },
+ {
+  "State": "District of Columbia",
+  "Groceries / Unprepared Food Rate": "0%",
+  "Notes": "Exempt"
+ },
+ {
+  "State": "Puerto Rico",
+  "Groceries / Unprepared Food Rate": "1%",
+  "Notes": "Municipal rate; confirm"
+ }
+]

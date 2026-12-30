@@ -1,0 +1,629 @@
+/* =====================================================================
+   script.js - Retirement Geo-Arbitrage Calculator (2026 refresh)
+
+   All tax rules, prices, and costs come from the JSON files in data/.
+   To update for a new year, edit those files. This script does not change.
+
+   PART 1  Engine: tax and cost math. No page code. Runs in tests too.
+   PART 2  Page: inputs, charts, tables.
+   ===================================================================== */
+
+/* =========================== PART 1: ENGINE =========================== */
+const Engine = (() => {
+  const STATE_NAMES = {
+    AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',
+    DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',
+    IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',
+    MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',
+    NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',
+    OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',
+    SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',
+    WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',PR:'Puerto Rico'
+  };
+  const ABBR = Object.fromEntries(Object.entries(STATE_NAMES).map(([a, n]) => [n, a]));
+  const STREAMS = ['ss', 'pension', 'ira', 'ltcg', 'other', 'roth'];
+  const D = {};                       // parsed data
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const pctNum = s => (parseFloat(String(s).replace(/[^0-9.]/g, '')) || 0) / 100;
+
+  /* rows = [[threshold, rate], ...]; each rate applies above its threshold */
+  function bracketTax(income, rows) {
+    let tax = 0;
+    for (let i = 0; i < rows.length; i++) {
+      const [from, rate] = rows[i];
+      if (income <= from) break;
+      const to = i + 1 < rows.length ? rows[i + 1][0] : Infinity;
+      tax += (Math.min(income, to) - from) * rate;
+    }
+    return tax;
+  }
+  /* Tax on "amount" that sits on top of "base" in the bracket table */
+  const stackedTax = (base, amount, rows) => bracketTax(base + amount, rows) - bracketTax(base, rows);
+
+  /* ---------- Load raw JSON into lookup tables ---------- */
+  function init(raw) {
+    D.fed = raw.federal; D.st = raw.stateTax.states; D.price = raw.prices.states;
+    D.housing = raw.housing; D.profile = raw.spending.categories;
+    D.goods = {}; D.groc = {};
+    raw.salesGoods.forEach(r => { D.goods[ABBR[r.State]] = pctNum(r['Statewide Average Combined Rate']); });
+    raw.salesGroc.forEach(r => { D.groc[ABBR[r.State]] = pctNum(r['Groceries / Unprepared Food Rate']); });
+
+    const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[.\s]/g, '');
+    // Rent: population-weighted average, because New England towns have separate rows
+    const rent = {}, rentSt = {}, pop = {};
+    const add = (o, k, v, w) => { (o[k] = o[k] || [0, 0]); o[k][0] += v * w; o[k][1] += w; };
+    raw.hud.forEach(r => {
+      if (!r.fmr_2br) return;
+      const w = r.pop2023 || 1, pk = r.state_code + '|' + norm(r.county);
+      pop[pk] = (pop[pk] || 0) + (r.pop2023 || 0);
+      add(rent, r.state_code + '|' + norm(r.county), r.fmr_2br, w); add(rentSt, r.state_code, r.fmr_2br, w);
+    });
+    const avg = a => a ? Math.round(a[0] / a[1]) : null;
+
+    // US average sales tax, weighted by population. Used only to convert price data that excludes sales tax.
+    const usAvg = t => { let a = 0, b = 0; for (const s in rentSt) if (t[s] != null && s !== 'PR') { a += t[s] * rentSt[s][1]; b += rentSt[s][1]; } return a / b; };
+    D.usGoods = usAvg(D.goods); D.usGroc = usAvg(D.groc);
+
+    D.places = []; D.byId = {};
+    const put = p => { D.places.push(p); D.byId[p.id.toLowerCase()] = p; };
+    const SK = 'Property Taxes by State and County, 2025 | Tax Foundation Maps';
+    const stProp = {};
+    raw.propState.filter(r => r.Location_Type === 'Statewide').forEach(r => {
+      stProp[ABBR[r.State]] = { rate: pctNum(r['Effective Rate (%)']), home: parseFloat(r['Median Home Value ($)']) };
+    });
+    const counties = raw.propCounty.filter(r => ABBR[r[SK]]);
+    if (!stProp.DC) {
+      const dc = counties.find(r => ABBR[r[SK]] === 'DC');
+      if (dc) stProp.DC = { rate: dc['Unnamed: 4'], home: dc['Unnamed: 2'] };
+    }
+    Object.keys(STATE_NAMES).forEach(s => {
+      if (!stProp[s]) return;
+      put({ id: STATE_NAMES[s] + ' (statewide)', name: STATE_NAMES[s], st: s, level: 'state',
+        propRate: stProp[s].rate, home: stProp[s].home, rent: avg(rentSt[s]), flags: [] });
+    });
+    counties.forEach(r => {
+      const s = ABBR[r[SK]], name = String(r['Unnamed: 1']).trim(), flags = [];
+      const home = parseFloat(r['Unnamed: 2']);
+      if (!home) return;                       // no home value: cannot be compared
+      let rate = r['Unnamed: 4'];
+      if (rate == null) { rate = stProp[s].rate; flags.push('No county property tax rate; the state average is used.'); }
+      let rt = avg(rent[s + '|' + norm(name)]);
+      if (!rt) { rt = avg(rentSt[s]); flags.push('No county rent; the state average is used.'); }
+      put({ id: name + ', ' + s, name: name + ', ' + s, st: s, level: 'county', pop: pop[s + '|' + norm(name)] || 0, propRate: +rate, home, rent: rt, flags });
+    });
+    return D;
+  }
+  const find = id => D.byId[String(id || '').trim().toLowerCase()] || null;
+
+  /* ---------- Federal tax for one year ---------- */
+  function federalTax(inc, filing, age, persons, year) {
+    const F = D.fed, S = F.social_security;
+    const nonSS = inc.pension + inc.ira + inc.ltcg + inc.other;      // Roth is never counted
+    // Taxable part of Social Security (IRS Pub. 915 worksheet)
+    const prov = nonSS + inc.ss / 2, b1 = S.base[filing], b2 = S.second[filing];
+    let taxSS = 0;
+    if (prov > b2) taxSS = Math.min(.85 * inc.ss, .85 * (prov - b2) + Math.min(.5 * inc.ss, .5 * (b2 - b1)));
+    else if (prov > b1) taxSS = Math.min(.5 * inc.ss, .5 * (prov - b1));
+    const agi = nonSS + taxSS;
+
+    const old = age >= 65 ? persons : 0;
+    let ded = F.standard_deduction[filing] + old * F.extra_deduction_65_per_person[filing];
+    const sd = F.senior_deduction;
+    let senior = 0;
+    if (old && year >= sd.first_year && year <= sd.last_year)
+      senior = old * Math.max(0, sd.per_person - sd.phaseout_rate * Math.max(0, agi - sd.phaseout_start[filing]));
+    const taxable = Math.max(0, agi - ded - senior);
+    const gains = Math.min(inc.ltcg, taxable);          // the deduction uses up ordinary income first
+    const ordinary = taxable - gains;
+    const ordTax = bracketTax(ordinary, F.brackets[filing]);
+    const gainTax = stackedTax(ordinary, gains, F.capital_gains[filing]);
+    const niit = F.niit.rate * Math.min(inc.ltcg, Math.max(0, agi - F.niit.threshold[filing]));
+
+    // Share the ordinary tax among the streams in proportion to their taxable amounts
+    const base = { ss: taxSS, pension: inc.pension, ira: inc.ira, other: inc.other };
+    const sum = base.ss + base.pension + base.ira + base.other, by = { roth: 0, ltcg: gainTax + niit };
+    for (const k in base) by[k] = sum ? ordTax * base[k] / sum : 0;
+    return { tax: ordTax + gainTax + niit, by, agi, taxSS, ded, filing };
+  }
+
+  /* ---------- State (and average local) income tax for one year ---------- */
+  function stateSS(rule, inc, fed, f, age) {
+    if (!rule) return 0;
+    const t = fed.taxSS, agi = fed.agi;
+    if (rule.taxed || rule.credit) return t;
+    if (rule.exempt_age && age >= rule.exempt_age) return 0;
+    if (rule.agi_fade) { const [a, b] = rule.agi_fade[f]; return t * clamp((agi - a) / (b - a), 0, 1); }
+    if (rule.min_age && age < rule.min_age) return t;
+    if (agi <= rule.agi_max[f]) return 0;
+    if (rule.max_share_above) return Math.min(t, rule.max_share_above * inc.ss);
+    if (rule.step_fade) return t * clamp(Math.ceil((agi - rule.agi_max[f]) / rule.step_fade.per) * rule.step_fade.share, 0, 1);
+    if (rule.exempt_age) return Math.max(0, t - 20000);              // Colorado, age 55-64
+    return t;
+  }
+
+  function stateTax(st, inc, fed, age, persons, holders) {
+    const R = D.st[st], f = fed.filing, by = { ss: 0, pension: 0, ira: 0, ltcg: 0, other: 0, roth: 0 };
+    if (!R || !R.rates) {
+      const g = R && R.capital_gains_only;
+      if (g) by.ltcg = Math.max(0, inc.ltcg - g.exempt) * g.rate;
+      return { tax: by.ltcg, by };
+    }
+    const old = age >= 65 ? persons : 0, who = Math.min(persons, holders);
+    const amt = { ss: stateSS(R.social_security, inc, fed, f, age), pension: inc.pension, ira: inc.ira, ltcg: inc.ltcg, other: inc.other };
+    if (R.gain_exclusion) amt.ltcg *= 1 - R.gain_exclusion;
+    if (R.gain_flat_exclusion) amt.ltcg = Math.max(0, amt.ltcg - R.gain_flat_exclusion);
+
+    // Pension / IRA exclusions
+    (R.retirement || []).forEach(x => {
+      const c = x.caps.filter(c => age >= c[0]).pop();
+      if (!c) return;
+      let room = c[1] == null ? Infinity : c[1] * who;
+      if (x.household_cap) room = Math.min(room, x.household_cap[f]);
+      if (x.reduce_by === 'ss') room -= inc.ss;
+      if (x.reduce_by === 'taxable_ss') room -= fed.taxSS;
+      let k = 1;
+      if (x.agi_max && fed.agi > x.agi_max[f]) k = 0;
+      if (x.agi_fade) { const [a, b] = x.agi_fade[f]; k = clamp(1 - (fed.agi - a) / (b - a), 0, 1); }
+      if (x.tiers) { const t = x.tiers[f].find(t => fed.agi - fed.taxSS <= t[0]); k = t ? t[1] : 0; }
+      if (x.dollar_fade) room -= Math.max(0, fed.agi - fed.taxSS - x.dollar_fade[f]);
+      room = Math.max(0, room);
+      // A tier percentage limits the share of income that is excluded; the cap limits the dollars
+      x.streams.forEach(s => { const cut = Math.min(amt[s] * k, room); amt[s] -= cut; room -= cut; });
+    });
+
+    // Deductions and exemptions
+    let ded = R.deduction[f];
+    if (R.deduction_fade) {
+      const z = R.deduction_fade;
+      ded = Math.max(z.floor[f], ded - z.rate[f] * Math.max(0, fed.agi - z.start[f]));
+    }
+    let ex = R.exemption[f];
+    if (R.exemption_fade) ex = Math.max(0, ex - Math.max(0, fed.agi - R.exemption_fade.start[f]));
+    ded += ex;
+    if (R.federal_aged) ded += old * D.fed.extra_deduction_65_per_person[f];
+    if (R.aged) {
+      let k = 1;
+      if (R.aged_fade) { const [a, b] = R.aged_fade[f]; k = clamp(1 - (fed.agi - a) / (b - a), 0, 1); }
+      ded += old * R.aged * k;
+    }
+    if (R.age_deduction && age >= R.age_deduction.min_age)
+      ded += Math.max(0, R.age_deduction.per_person * persons - Math.max(0, fed.agi - fed.taxSS - R.age_deduction.dollar_fade[f]));
+    if (R.federal_tax_deduction) ded += Math.min(fed.tax, R.federal_tax_deduction.cap ?? Infinity);
+
+    // Tax
+    const ord = amt.ss + amt.pension + amt.ira + amt.other;
+    let ordTax, gainTax;
+    if (R.gain_rates) {
+      const ordTaxable = Math.max(0, ord - ded), g = Math.max(0, amt.ltcg - Math.max(0, ded - ord));
+      ordTax = bracketTax(ordTaxable, R.rates[f]);
+      gainTax = stackedTax(R.puerto_rico ? 0 : ordTaxable, g, R.gain_rates[f]);
+    } else {
+      const taxable = Math.max(0, ord + amt.ltcg - ded), g = Math.min(amt.ltcg, taxable);
+      ordTax = bracketTax(taxable - g, R.rates[f]);
+      gainTax = stackedTax(taxable - g, g, R.rates[f]);
+      if (R.gain_max_rate) gainTax = Math.min(gainTax, g * R.gain_max_rate);
+    }
+    let credit = R.credit[f] + old * (R.aged_credit || 0);
+    if (R.utah_credit) {
+      const u = R.utah_credit;
+      credit += Math.max(0, u.rate * fed.ded - u.fade_rate * Math.max(0, fed.agi - u.fade_start[f]));
+    }
+    const sr = R.social_security;
+    if (sr && sr.credit) credit += Math.max(0, fed.taxSS * R.rates[f][0][1] - sr.fade_rate * Math.max(0, fed.agi - sr.fade_start[f]));
+    // Puerto Rico: local credit for federal tax on the same income
+    if (R.puerto_rico && fed.agi > 0) credit += Math.min(ordTax, fed.tax * (inc.pension + inc.ira + inc.other) / fed.agi);
+
+    const before = ordTax + gainTax, keep = before > 0 ? Math.max(0, before - credit) / before : 0;
+    const local = (R.local_rate || 0) * Math.max(0, ord + amt.ltcg - ded);
+    for (const k of ['ss', 'pension', 'ira', 'other'])
+      by[k] = ord ? (ordTax * keep) * amt[k] / ord : 0;
+    by.ltcg = gainTax * keep;
+    const tot = ord + amt.ltcg;
+    if (local) for (const k of ['ss', 'pension', 'ira', 'other', 'ltcg']) by[k] += local * amt[k] / tot;
+    return { tax: before * keep + local, by };
+  }
+
+  function incomeTax(st, inc, filing, age, persons, holders, year) {
+    // Gains of a Puerto Rico resident are local income, not federal income
+    const pr = D.st[st] && D.st[st].puerto_rico;
+    const fed = federalTax(pr ? { ...inc, ltcg: 0 } : inc, filing, age, persons, year);
+    const state = stateTax(st, inc, fed, age, persons, holders);
+    return { fed, state, tax: fed.tax + state.tax };
+  }
+
+  /* ---------- All retirement years for one state ---------- */
+  function yearList(p) {
+    const out = [], first = Math.max(p.retireYear, p.nowYear), last = p.nowYear + (p.endAge - p.age);
+    for (let y = first; y <= last; y++) {
+      const single = p.status === 'single' || (p.singleYear && y >= p.singleYear);
+      const inc = {};
+      STREAMS.forEach(s => { inc[s] = y >= p[s].start ? p[s].amount : 0; });
+      if (single && p.status !== 'single') inc.ss *= p.ssKeep / 100;
+      out.push({ year: y, age: p.age + y - p.nowYear, filing: single ? 'single' : 'married', persons: single ? 1 : 2, inc });
+    }
+    return out;
+  }
+  function stateYears(p, st) {
+    return yearList(p).map(y => {
+      const t = incomeTax(st, y.inc, y.filing, y.age, y.persons, p.holders, y.year);
+      const gross = STREAMS.reduce((a, s) => a + y.inc[s], 0);
+      return { ...y, gross, fed: t.fed.tax, state: t.state.tax, taxSS: t.fed.taxSS, fedBy: t.fed.by, stBy: t.state.by };
+    });
+  }
+
+  /* ---------- Prices and sales tax ----------
+     BEA price levels use CPI prices, which already include sales tax. So sales tax is
+     never subtracted a second time. salesShare only shows how much of the spending is tax. */
+  function living(st) {
+    const P = D.price[st], sum = D.profile.reduce((a, c) => a + c.annual, 0);
+    let local = 0, tax = 0;
+    D.profile.forEach(c => {
+      const rate = c.tax === 'goods' ? D.goods[st] : c.tax === 'grocery' ? D.groc[st] : 0;
+      let level = P.by_category ? P.by_category[c.name] : P[c.price];
+      if (P.add_sales_tax && c.tax !== 'none')
+        level *= (1 + rate * c.taxable_share) / (1 + (c.tax === 'goods' ? D.usGoods : D.usGroc) * c.taxable_share);
+      const cost = c.annual * level / 100;
+      local += cost; tax += cost * c.taxable_share * (rate || 0) / (1 + (rate || 0));
+    });
+    return { index: local / sum, salesShare: tax / local, typical: local / 12 };
+  }
+
+  /* ---------- Housing: only money that leaves each month. No equity. ---------- */
+  function housing(p, place, home) {
+    const H = D.housing, ins = H.insurance[place.st], same = place.id === home.id || !p.scaleHousing;
+    if (p.tenure === 'renter') {
+      const rent = Math.round(same ? p.rent : p.rent * place.rent / home.rent);
+      const memo = rent * 12 / H.rental_yield * H.property_tax_share_in_rent * place.propRate / 12;
+      return { value: rent, total: rent + ins.renter / 12, items: [['Rent', rent], ["Renter's insurance", ins.renter / 12]], memo };
+    }
+    const v = Math.round(same ? p.homeValue : p.homeValue * place.home / home.home);
+    const items = [['Property tax', v * place.propRate / 12], ['Homeowner insurance', ins.homeowner / 12], ['Maintenance', v * H.maintenance_rate / 12]];
+    return { value: v, total: items.reduce((a, i) => a + i[1], 0), items, memo: null };
+  }
+
+  /* ---------- Result for one place. All values are dollars per month. ---------- */
+  function evaluate(p, place, home, cache = {}) {
+    const ys = cache[place.st] || (cache[place.st] = stateYears(p, place.st));
+    const n = ys.length || 1, mean = f => ys.reduce((a, y) => a + f(y), 0) / n / 12;
+    const h = housing(p, place, home), L = living(place.st), LH = living(home.st);
+    const finish = afterTax => {
+      const left = afterTax - h.total;
+      return { left, sales: Math.max(0, left) * L.salesShare, real: left * LH.index / L.index };
+    };
+    const gross = mean(y => y.gross), fed = mean(y => y.fed), state = mean(y => y.state);
+    const m = finish(gross - fed - state);
+    return { place, gross, fed, state, housing: h, ...m, index: L.index, salesShare: L.salesShare, typical: L.typical,
+      taxRate: gross ? (fed + state + m.sales + (h.memo == null ? h.items[0][1] : 0)) / gross : 0,
+      years: () => ys.map(y => ({ ...y, ...finish((y.gross - y.fed - y.state) / 12), housing: h.total })) };
+  }
+
+  return { init, find, data: D, STATE_NAMES, STREAMS, bracketTax, federalTax, stateTax, incomeTax, yearList, stateYears, living, housing, evaluate };
+})();
+if (typeof module !== 'undefined') module.exports = Engine;
+
+/* ============================ PART 2: PAGE ============================ */
+if (typeof document !== 'undefined') (() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = n => (n < -0.5 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
+  const signed = n => Math.abs(n) < 0.5 ? '$0' : (n > 0 ? '+$' : '−$') + Math.abs(Math.round(n)).toLocaleString('en-US');
+  const pct = (n, d = 1) => (n * 100).toFixed(d) + '%';
+  const short = p => p.level === 'state' ? p.name : p.name.replace(/ (County|Parish|Municipio|Borough|Census Area),/, ',');
+
+  const FILES = { federal: 'federal_tax', stateTax: 'state_income_tax', prices: 'price_levels', housing: 'housing_costs',
+    spending: 'spending_profile', salesGoods: 'sales_tax_goods', salesGroc: 'sales_tax_groceries',
+    propCounty: 'property_tax_by_county', propState: 'property_tax_statewide', hud: 'hud_2br_rent_2026' };
+  const STREAM_LABEL = { ss: 'Social Security', pension: 'Pension', ira: 'IRA / 401(k)', ltcg: 'Long-term gains', other: 'Other taxable', roth: 'Roth' };
+  const NUM = ['age', 'retireYear', 'endAge', 'singleYear', 'ssKeep', 'homeValue', 'rent', 'spend'];
+  const SEL = ['status', 'holders', 'tenure'];
+  const LINE = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17'];
+  const REGIONS = {
+    West: 'AK AZ CA CO HI ID MT NV NM OR UT WA WY', Midwest: 'IL IN IA KS MI MN MO NE ND OH SD WI',
+    South: 'AL AR DE DC FL GA KY LA MD MS NC OK SC TN TX VA WV', Northeast: 'CT ME MA NH NJ NY PA RI VT', Territory: 'PR' };
+  // Tile map positions: [column, row]
+  const GRID = { AK:[0,0],ME:[10,0],VT:[9,1],NH:[10,1],WA:[0,2],ID:[1,2],MT:[2,2],ND:[3,2],MN:[4,2],IL:[5,2],WI:[6,2],MI:[7,2],NY:[8,2],RI:[9,2],MA:[10,2],
+    OR:[0,3],NV:[1,3],WY:[2,3],SD:[3,3],IA:[4,3],IN:[5,3],OH:[6,3],PA:[7,3],NJ:[8,3],CT:[9,3],CA:[0,4],UT:[1,4],CO:[2,4],NE:[3,4],MO:[4,4],KY:[5,4],WV:[6,4],VA:[7,4],MD:[8,4],DE:[9,4],
+    AZ:[1,5],NM:[2,5],KS:[3,5],AR:[4,5],TN:[5,5],NC:[6,5],SC:[7,5],DC:[8,5],OK:[3,6],LA:[4,6],MS:[5,6],AL:[6,6],GA:[7,6],HI:[0,7],TX:[3,7],FL:[8,7],PR:[10,7] };
+
+  let places = ['Cache County, UT', 'Washington County, UT', 'Clark County, NV'];   // the first is home
+  let focus = 1, shown = 50, last = null;
+
+  /* ---------- Read inputs ---------- */
+  const val = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+  function params() {
+    const p = { nowYear: new Date().getFullYear(), age: val('age') || 65, retireYear: val('retireYear'), endAge: val('endAge') || 90,
+      status: $('status').value, singleYear: val('singleYear'), ssKeep: $('ssKeep').value === '' ? 100 : Math.min(100, Math.max(0, val('ssKeep'))),
+      holders: +$('holders').value, tenure: $('tenure').value, scaleHousing: $('scaleHousing').checked,
+      homeValue: Math.max(0, val('homeValue')), rent: Math.max(0, val('rent')) };
+    Engine.STREAMS.forEach(s => { p[s] = { amount: Math.max(0, val(s)), start: val(s + 'Start') }; });
+    return p;
+  }
+
+  /* ---------- Scenario link ---------- */
+  function fieldIds() { return [...NUM, ...SEL, ...Engine.STREAMS, ...Engine.STREAMS.map(s => s + 'Start')]; }
+  function toHash() {
+    const q = new URLSearchParams();
+    fieldIds().forEach(i => q.set(i, $(i).value));
+    q.set('scale', $('scaleHousing').checked ? 1 : 0);
+    places.forEach(x => q.append('at', x));
+    return q.toString();
+  }
+  function fromHash() {
+    if (location.hash.length < 5) return false;
+    const q = new URLSearchParams(location.hash.slice(1));
+    fieldIds().forEach(i => { if (q.has(i)) $(i).value = q.get(i); });
+    if (q.has('scale')) $('scaleHousing').checked = q.get('scale') === '1';
+    const at = q.getAll('at').map(Engine.find).filter(Boolean).map(x => x.id);
+    if (at.length) places = [...new Set(at)].slice(0, 6);
+    return true;
+  }
+
+  /* ---------- Defaults from the home location ---------- */
+  function homeDefaults() {
+    const h = Engine.find(places[0]);
+    $('homeValue').value = h.home; $('rent').value = h.rent;
+  }
+
+  /* ---------- Main update ---------- */
+  function update() {
+    const p = params(), msg = [];
+    if (p.endAge <= p.age) msg.push('"Plan to age" must be higher than "Your age now".');
+    else if (!Engine.yearList(p).length) msg.push('The retirement year is after the end of the plan.');
+    const gross = Engine.STREAMS.reduce((a, s) => a + p[s].amount, 0);
+    if (!gross) msg.push('Enter at least one income amount.');
+    $('ownerBox').hidden = p.tenure !== 'owner'; $('renterBox').hidden = p.tenure !== 'renter';
+    $('marriedBox').hidden = p.status !== 'married';
+    $('error').textContent = msg.join(' '); $('results').hidden = !!msg.length;
+    renderChips();
+    if (msg.length) return;
+    const cache = {}, home = Engine.find(places[0]);
+    const res = places.map(x => Engine.evaluate(p, Engine.find(x), home, cache));
+    if (focus >= res.length) focus = res.length - 1;
+    last = { p, home, res, cache };
+    last.life = val('spend') ? 'your current lifestyle' : 'a typical 65+ lifestyle';
+    last.spend = val('spend') || res[0].typical;
+    renderHero(); renderCards(); renderSplit(); renderDetail(); renderTimeline(); renderExplore();
+    history.replaceState(null, '', '#' + toHash());
+  }
+
+  function renderChips() {
+    $('chips').innerHTML = places.slice(1).map((x, i) => `<li>${esc(Engine.find(x).name)}<button type="button" data-rm="${i + 1}" aria-label="Remove ${esc(x)}">×</button></li>`).join('');
+    $('addPlace').disabled = places.length >= 6;
+    $('addPlace').placeholder = places.length >= 6 ? 'Six places is the limit' : 'Add a county or state';
+  }
+
+  function renderHero() {
+    const { res } = last, h = res[0], best = res.slice(1).sort((a, b) => b.real - a.real)[0];
+    $('heroNow').textContent = money(h.left);
+    $('heroNowSub').textContent = `per month for food, healthcare, transport, goods and services in ${h.place.name}`;
+    if (!best) { $('heroBest').textContent = ''; $('heroBestSub').textContent = 'Add a place to compare it with home.'; return; }
+    const d = best.real - h.real;
+    $('heroBest').textContent = signed(d);
+    $('heroBest').className = 'big ' + (d >= 0 ? 'up' : 'down');
+    $('heroBestSub').textContent = d >= 0 ? `more living money per month in ${best.place.name}, your best alternative` : `per month in ${best.place.name}. Home beats every place on your list.`;
+  }
+
+  function renderCards() {
+    const { res, spend, life } = last, h = res[0];
+    const order = res.map((r, i) => i).sort((a, b) => res[b].real - res[a].real);
+    $('cards').innerHTML = order.map((i, rank) => {
+      const r = res[i], d = r.real - h.real, cost = spend * r.index / h.index;
+      const spare = r.left - cost, price = r.index / h.index - 1;
+      return `<button type="button" class="card ${i === focus ? 'on' : ''}" data-focus="${i}" aria-pressed="${i === focus}">
+        <span class="card-top"><span class="rank">${rank + 1}</span><b>${esc(short(r.place))}</b>${i === 0 ? '<span class="tag">Home</span>' : ''}</span>
+        <span class="num">${money(r.left)}<small>/mo left to live on</small></span>
+        ${i === 0 ? '<span class="delta">Your baseline</span>' : `<span class="delta ${d >= 0 ? 'up' : 'down'}">${signed(d)} vs. home</span>`}
+        <span class="fine">${i === 0 ? 'Home prices' : `Prices ${Math.abs(price) < .005 ? 'match' : pct(Math.abs(price)) + (price < 0 ? ' below' : ' above')} home. Buys what ${money(r.real)} buys at home.`}</span>
+        <span class="fine">${spare >= 0 ? `Covers ${life} with ${money(spare)} to spare` : `${money(-spare)} short of ${life}`}</span>
+      </button>`;
+    }).join('');
+  }
+
+  /* ---------- Chart: where each month's income goes ---------- */
+  const PARTS = [['Income tax', '#257de0', r => r.fed + r.state], ['Housing', '#f47230', r => r.housing.total], ['Sales tax in what you buy', '#6a4ce2', r => r.sales], ['Everything else you buy', '#00b894', r => r.left - r.sales]];
+  function renderSplit() {
+    const { res } = last;
+    $('split').innerHTML = `<div class="legend">${PARTS.map(p => `<span><i style="background:${p[1]}"></i>${p[0]}</span>`).join('')}</div>` + res.map(r => {
+      const v = PARTS.map(p => Math.max(0, p[2](r))), sum = v.reduce((a, b) => a + b, 0) || 1;
+      return `<div class="bar-row"><span class="bar-name">${esc(short(r.place))}</span><div class="bar" role="img" aria-label="${esc(PARTS.map((p, i) => p[0] + ' ' + money(p[2](r))).join(', '))}">${v.map((x, i) =>
+        `<span style="flex:${x / sum} 0 0;background:${PARTS[i][1]}" data-tip="${PARTS[i][0]}: ${money(PARTS[i][2](r))}/mo (${pct(x / (r.gross || 1), 0)} of income)">${x / sum > .1 ? money(x) : ''}</span>`).join('')}</div></div>`;
+    }).join('') + `<p class="note">Every bar is the same income: ${money(res[0].gross)} per month, averaged over your retirement years.</p>`;
+  }
+
+  /* ---------- Detail for the selected place ---------- */
+  function renderDetail() {
+    const { p, res, home } = last, r = res[focus], st = r.place.st, ys = r.years(), n = ys.length;
+    const avg = f => ys.reduce((a, y) => a + f(y), 0) / n / 12;
+    $('detailTitle').textContent = `${short(r.place)}, line by line`;
+    const rows = Engine.STREAMS.map(s => [s, avg(y => y.inc[s]), avg(y => y.fedBy[s]), avg(y => y.stBy[s])]).filter(x => x[1] > 0);
+    const taxed = avg(y => y.taxSS), ss = avg(y => y.inc.ss);
+    $('streams').innerHTML = `<table><caption class="sr">Tax by income source, per month</caption><thead><tr><th>Income source</th><th>Amount</th><th>Federal tax</th><th>State tax</th><th>You keep</th></tr></thead><tbody>${rows.map(x =>
+      `<tr><th>${STREAM_LABEL[x[0]]}</th><td>${money(x[1])}</td><td>${money(x[2])}</td><td>${money(x[3])}</td><td>${money(x[1] - x[2] - x[3])}</td></tr>`).join('')}
+      <tr class="total"><th>Total</th><td>${money(r.gross)}</td><td>${money(r.fed)}</td><td>${money(r.state)}</td><td>${money(r.gross - r.fed - r.state)}</td></tr></tbody></table>
+      ${ss ? `<p class="note">${pct(taxed / ss, 0)} of your Social Security is taxable on the federal return. The limit is 85%.</p>` : ''}`;
+    const h = r.housing;
+    $('ledger').innerHTML = `<table><caption class="sr">Housing and sales tax, per month</caption><tbody>
+      <tr><th>Income after income tax</th><td>${money(r.gross - r.fed - r.state)}</td></tr>
+      ${h.items.map(i => `<tr><th>${esc(i[0])}</th><td>−${money(i[1])}</td></tr>`).join('')}
+      <tr class="total"><th>Left to live on</th><td>${money(r.left)}</td></tr>
+      <tr><th>Sales tax inside that amount</th><td>${money(r.sales)}</td></tr></tbody></table>
+      <p class="note">${p.tenure === 'owner' ? `Home value used: ${money(h.value)}. Property tax rate: ${pct(r.place.propRate, 2)}.` : `Rent used: ${money(h.value)}. About ${money(h.memo)} of it covers the landlord's property tax.`} ${r.place.flags.map(esc).join(' ')}</p>`;
+
+    // Next $1,000: shows how income sources interact. Uses the first year in which all chosen streams have started.
+    const y = ys.find(y => Engine.STREAMS.every(s => !p[s].amount || y.year >= p[s].start)) || ys[ys.length - 1];
+    const taxAt = inc => Engine.incomeTax(st, inc, y.filing, y.age, y.persons, p.holders, y.year);
+    const base = taxAt(y.inc);
+    $('nextYear').textContent = y.year;
+    $('next').innerHTML = ['ira', 'pension', 'ltcg', 'roth'].map(s => {
+      const t = taxAt({ ...y.inc, [s]: y.inc[s] + 1000 }), cost = t.tax - base.tax, ssUp = t.fed.taxSS - base.fed.taxSS;
+      return `<tr><th>${STREAM_LABEL[s]}</th><td>${money(cost)}</td><td>${money(1000 - cost)}</td><td>${s === 'roth' ? 'Not counted' : ssUp > 1 ? `Makes ${money(ssUp)} more Social Security taxable` : 'No effect on Social Security'}</td></tr>`;
+    }).join('');
+
+    const R = Engine.data.st[st], notes = R.notes || [], check = R.check || [], priceNote = Engine.data.price[st].note;
+    $('rules').innerHTML = `<p>${notes.map(esc).join(' ')}</p>${priceNote ? `<p class="warn"><b>Different price source.</b> ${esc(priceNote)}</p>` : ''}${check.length ? `<p class="warn"><b>Not yet confirmed against a state source:</b> ${check.map(esc).join('; ')}.</p>` : ''}`;
+
+    // What changes the number most
+    const tests = [
+      ['Take $10,000 more from the IRA', q => { q.ira.amount += 10000; }], ['Take $10,000 more from Roth', q => { q.roth.amount += 10000; }],
+      ['Realize $10,000 more in gains', q => { q.ltcg.amount += 10000; }],
+      p.tenure === 'owner' ? ['Buy a home that costs 25% less', q => { q.homeValue *= .75; }] : ['Find rent that is 25% lower', q => { q.rent *= .75; }],
+      [p.tenure === 'owner' ? 'Rent instead of own' : 'Own instead of rent', q => { q.tenure = p.tenure === 'owner' ? 'renter' : 'owner'; }]];
+    if (p.status === 'married') tests.push(['File as single from the start', q => { q.status = 'single'; }]);
+    const t = tests.map(([name, f]) => { const q = JSON.parse(JSON.stringify(p)); f(q); return [name, Engine.evaluate(q, r.place, home).left - r.left]; }).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+    const max = Math.max(1, ...t.map(x => Math.abs(x[1])));
+    $('levers').innerHTML = t.map(([name, d]) => `<div class="lever"><span>${name}</span><div class="axis"><i class="${d < 0 ? 'neg' : 'pos'}" style="width:${Math.abs(d) / max * 50}%"></i></div><b>${signed(d)}</b></div>`).join('');
+
+    $('yearBody').innerHTML = ys.map(y => `<tr><th>${y.year}</th><td>${y.age}</td><td>${y.filing === 'single' ? 'Single' : 'Joint'}</td><td>${money(y.gross)}</td><td>${money(y.fed)}</td><td>${money(y.state)}</td><td>${money(y.housing * 12)}</td><td>${money(y.left * 12)}</td><td>${money(y.sales * 12)}</td></tr>`).join('');
+  }
+
+  /* ---------- Chart: year by year ---------- */
+  function renderTimeline() {
+    const { res, p } = last, W = 760, H = 270, L = 58, R = 16, T = 24, B = 30;
+    const S = res.map(r => r.years()), n = S[0].length, all = S.flat().map(y => y.real);
+    let lo = Math.min(...all), hi = Math.max(...all);
+    if (hi - lo < 200) { const c = (hi + lo) / 2; lo = c - 100; hi = c + 100; }
+    const raw = (hi - lo) / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find(s => s * mag >= raw) * mag;
+    lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+    const x = i => L + (n > 1 ? i / (n - 1) : .5) * (W - L - R), yy = v => T + (hi - v) / (hi - lo) * (H - T - B);
+    let g = '';
+    for (let v = lo; v <= hi + 1; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${yy(v)}" y2="${yy(v)}" class="grid"/><text x="${L - 8}" y="${yy(v) + 4}" text-anchor="end">${money(v)}</text>`;
+    const every = Math.max(1, Math.ceil(n / 8));
+    S[0].forEach((y, i) => { if (i % every === 0) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${y.year}</text>`; });
+    const si = S[0].findIndex((y, i) => i && y.filing !== S[0][i - 1].filing);
+    if (si > 0) g += `<line x1="${x(si)}" x2="${x(si)}" y1="${T}" y2="${H - B}" class="mark"/><text x="${x(si) + (si > n * .7 ? -5 : 5)}" y="${T - 8}" text-anchor="${si > n * .7 ? 'end' : 'start'}">Files as single</text>`;
+    const lines = S.map((s, k) => `<path d="${s.map((y, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + yy(y.real).toFixed(1)).join('')}" fill="none" stroke="${LINE[k]}" stroke-width="2" ${k === 0 ? 'stroke-dasharray="6 4"' : ''}/>${n === 1 ? `<circle cx="${x(0)}" cy="${yy(s[0].real)}" r="4" fill="${LINE[k]}"/>` : ''}`).join('');
+    $('timeline').innerHTML = `<div class="legend">${res.map((r, k) => `<span><i style="background:${LINE[k]}"></i>${esc(short(r.place))}${k === 0 ? ' (home, dashed)' : ''}</span>`).join('')}</div>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly living money by year, in home prices">${g}${lines}<line id="cross" class="mark" y1="${T}" y2="${H - B}" x1="-9" x2="-9"/></svg>`;
+    const svg = $('timeline').querySelector('svg'), cross = $('cross');
+    svg.onpointermove = e => {
+      const b = svg.getBoundingClientRect(), i = Math.min(n - 1, Math.max(0, Math.round(((e.clientX - b.left) / b.width * W - L) / (W - L - R) * (n - 1))));
+      cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i));
+      tip(e, `<b>${S[0][i].year}, age ${S[0][i].age}</b>` + res.map((r, k) => `<br>${esc(short(r.place))}: ${money(S[k][i].real)}/mo`).join(''));
+    };
+    svg.onpointerleave = () => { cross.setAttribute('x1', -9); cross.setAttribute('x2', -9); hideTip(); };
+  }
+
+  /* ---------- Explore: map and ranking ---------- */
+  function shade(d, max) {                       // blue = more than home, red = less, gray = same
+    const k = Math.min(1, Math.abs(d) / max), a = [240, 239, 236], b = d >= 0 ? [42, 120, 214] : [208, 59, 59];
+    return { bg: `rgb(${a.map((c, i) => Math.round(c + (b[i] - c) * k)).join(',')})`, fg: k > .62 ? '#fff' : '#1f1d2b' };
+  }
+  function renderExplore() {
+    const { p, home, cache, res } = last, base = res[0].real, D = Engine.data;
+    const states = D.places.filter(x => x.level === 'state').map(x => Engine.evaluate(p, x, home, cache));
+    const max = Math.max(100, ...states.map(r => Math.abs(r.real - base)));
+    $('map').innerHTML = states.map(r => {
+      const [c, w] = GRID[r.place.st], d = r.real - base, s = shade(d, max), nd = D.price[r.place.st].note;
+      return `<button type="button" style="grid-area:${w + 1}/${c + 1};background:${s.bg};color:${s.fg}" data-add="${esc(r.place.id)}" data-tip="<b>${r.place.name}</b><br>${signed(d)}/mo vs. home${nd ? '<br>Different price source' : ''}" aria-label="${r.place.name}, ${signed(d)} per month versus home">${r.place.st}${nd ? '*' : ''}</button>`;
+    }).join('');
+    $('mapMin').textContent = '−$' + Math.round(max).toLocaleString('en-US'); $('mapMax').textContent = '+$' + Math.round(max).toLocaleString('en-US');
+
+    const level = $('fLevel').value, reg = $('fRegion').value, noTax = $('fNoTax').checked, cap = val('fPrice'), minPop = +$('fPop').value, q = $('fSearch').value.trim().toLowerCase();
+    let list = level === 'state' ? states : D.places.filter(x => x.level === 'county').map(x => Engine.evaluate(p, x, home, cache));
+    if (level === 'county') list = list.filter(r => r.place.pop >= minPop);
+    list.sort((a, b) => b.real - a.real);
+    list = list.map((r, i) => ({ r, rank: i + 1 }));
+    const total = list.length;
+    list = list.filter(({ r }) => {
+      const x = r.place, R = D.st[x.st];
+      if (reg === 'border') { if (!BORDER[home.st] || !(BORDER[home.st].includes(x.st) || x.st === home.st)) return false; }
+      else if (reg && !REGIONS[reg].split(' ').includes(x.st)) return false;
+      return !(noTax && R.rates) && !(cap && (p.tenure === 'owner' ? x.home : x.rent) > cap) && !(q && !x.name.toLowerCase().includes(q) && !Engine.STATE_NAMES[x.st].toLowerCase().includes(q));
+    });
+    $('rankInfo').textContent = `${list.length.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} places match.`;
+    $('hCost').textContent = p.tenure === 'owner' ? 'Median home' : '2-BR rent';
+    $('rankBody').innerHTML = list.slice(0, shown).map(({ r, rank }) => {
+      const d = r.real - base, on = places.includes(r.place.id);
+      return `<tr class="${r.place.id === home.id ? 'home' : ''}"><td>${rank}</td><th>${esc(r.place.name)}${D.price[r.place.st].note ? '*' : ''}</th><td class="${d >= 0 ? 'up' : 'down'}">${signed(d)}</td><td>${money(r.left)}</td><td>${money(p.tenure === 'owner' ? r.place.home : r.place.rent)}</td><td>${money(r.state)}</td><td>${pct(r.place.propRate, 2)}</td><td><button type="button" class="mini" data-add="${esc(r.place.id)}" ${on ? 'disabled' : ''}>${on ? 'Added' : 'Compare'}</button></td></tr>`;
+    }).join('') || '<tr><td colspan="8">No places match these filters.</td></tr>';
+    $('more').hidden = list.length <= shown;
+  }
+  let BORDER = {};
+
+  /* ---------- Tooltip ---------- */
+  const tipEl = $('tip');
+  function tip(e, html) {
+    tipEl.innerHTML = html; tipEl.hidden = false;
+    const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+    tipEl.style.left = Math.max(8, Math.min(innerWidth - w - 8, e.clientX + 14)) + 'px';
+    tipEl.style.top = (e.clientY + h + 24 > innerHeight ? e.clientY - h - 12 : e.clientY + 16) + 'px';
+  }
+  const hideTip = () => { tipEl.hidden = true; };
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest && e.target.closest('[data-tip]');
+    if (t) tip(e, t.dataset.tip); else if (!(e.target.closest && e.target.closest('#timeline svg'))) hideTip();
+  });
+
+  /* ---------- Place search ---------- */
+  function search(input, list, pick) {
+    let items = [], at = -1;
+    const close = () => { list.hidden = true; items = []; at = -1; input.setAttribute('aria-expanded', 'false'); };
+    const draw = () => {
+      list.innerHTML = items.map((x, i) => `<li role="option" data-i="${i}" aria-selected="${i === at}">${esc(x.id)}</li>`).join('');
+      list.hidden = !items.length; input.setAttribute('aria-expanded', String(!!items.length));
+    };
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 2) return close();
+      const m = Engine.data.places.filter(x => x.id.toLowerCase().includes(q));
+      m.sort((a, b) => b.id.toLowerCase().startsWith(q) - a.id.toLowerCase().startsWith(q));
+      items = m.slice(0, 40); at = -1; draw();
+    });
+    const choose = i => { const x = items[i]; close(); if (x) pick(x.id); };
+    input.addEventListener('keydown', e => {
+      if (!items.length) return;
+      if (e.key === 'ArrowDown') { at = Math.min(at + 1, items.length - 1); draw(); e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { at = Math.max(at - 1, 0); draw(); e.preventDefault(); }
+      else if (e.key === 'Enter') { choose(Math.max(0, at)); e.preventDefault(); }
+      else if (e.key === 'Escape') close();
+      const el = list.children[at]; if (el) el.scrollIntoView({ block: 'nearest' });
+    });
+    list.addEventListener('pointerdown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); choose(+li.dataset.i); } });
+    input.addEventListener('blur', () => { close(); if (input === $('home')) input.value = places[0]; });
+  }
+  function addPlace(id) {
+    if (places.includes(id) || places.length >= 6) return;
+    places.push(id); focus = places.length - 1; update();
+  }
+
+  /* ---------- Start ---------- */
+  async function start() {
+    const load = async n => {
+      const r = await fetch(`data/${n}.json?t=${Date.now()}`);
+      if (!r.ok) throw new Error(`data/${n}.json is missing (error ${r.status}). Upload it to the data folder.`);
+      try { return await r.json(); } catch { throw new Error(`data/${n}.json is not valid JSON.`); }
+    };
+    try {
+      const keys = Object.keys(FILES), got = await Promise.all(keys.map(k => load(FILES[k])));
+      Engine.init(Object.fromEntries(keys.map((k, i) => [k, got[i]])));
+      const b = await load('bordering').catch(() => ({})); if (!Array.isArray(b)) BORDER = b;
+    } catch (e) { $('loading').textContent = e.message; $('loading').className = 'warn'; console.error(e); return; }
+    $('loading').hidden = true;
+    const now = new Date().getFullYear();
+    $('retireYear').value = now; Engine.STREAMS.forEach(s => { $(s + 'Start').value = now; });
+    if (!fromHash()) homeDefaults();
+    $('home').value = places[0];
+
+    let timer;
+    $('form').addEventListener('input', e => { if (['home', 'addPlace'].includes(e.target.id)) return; clearTimeout(timer); timer = setTimeout(update, 120); });
+    $('form').addEventListener('submit', e => e.preventDefault());
+    search($('home'), $('homeList'), id => { places = [id, ...places.slice(1).filter(x => x !== id)]; $('home').value = id; homeDefaults(); update(); });
+    search($('addPlace'), $('addList'), id => { $('addPlace').value = ''; addPlace(id); });
+    ['fLevel', 'fRegion', 'fPop', 'fNoTax', 'fPrice', 'fSearch'].forEach(i => $(i).addEventListener('input', () => { shown = 50; if (last) renderExplore(); }));
+    $('more').addEventListener('click', () => { shown += 100; renderExplore(); });
+    $('share').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); $('share').textContent = 'Link copied'; }
+      catch { $('share').textContent = 'Copy the address bar'; }
+      setTimeout(() => { $('share').textContent = 'Copy scenario link'; }, 2000);
+    });
+    document.addEventListener('click', e => {
+      const rm = e.target.closest('[data-rm]'), f = e.target.closest('[data-focus]'), add = e.target.closest('[data-add]');
+      if (rm) { places.splice(+rm.dataset.rm, 1); update(); }
+      else if (f) { focus = +f.dataset.focus; renderCards(); renderDetail(); }
+      else if (add) { hideTip(); addPlace(add.dataset.add); }
+    });
+    update();
+  }
+  start();
+})();

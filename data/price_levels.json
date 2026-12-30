@@ -1,0 +1,275 @@
+{
+ "_source": "BEA SARPP, 2024 (released 2026-02-19). US = about 100. Housing rents are excluded on purpose: the app models housing separately. Prices include sales and excise tax (BLS CPI definition).",
+ "_year": 2024,
+ "states": {
+  "AL": {
+   "goods": 96.399,
+   "utilities": 84.643,
+   "services": 96.711
+  },
+  "AK": {
+   "goods": 106.319,
+   "utilities": 119.021,
+   "services": 102.208
+  },
+  "AZ": {
+   "goods": 95.361,
+   "utilities": 92.317,
+   "services": 102.808
+  },
+  "AR": {
+   "goods": 93.597,
+   "utilities": 74.731,
+   "services": 95.312
+  },
+  "CA": {
+   "goods": 106.098,
+   "utilities": 158.899,
+   "services": 102.591
+  },
+  "CO": {
+   "goods": 98.727,
+   "utilities": 84.971,
+   "services": 99.613
+  },
+  "CT": {
+   "goods": 97.33,
+   "utilities": 146.495,
+   "services": 102.658
+  },
+  "DE": {
+   "goods": 96.155,
+   "utilities": 103.81,
+   "services": 101.235
+  },
+  "DC": {
+   "goods": 106.502,
+   "utilities": 112.821,
+   "services": 102.964
+  },
+  "FL": {
+   "goods": 98.059,
+   "utilities": 90.074,
+   "services": 101.324
+  },
+  "GA": {
+   "goods": 98.929,
+   "utilities": 92.814,
+   "services": 97.343
+  },
+  "HI": {
+   "goods": 111.562,
+   "utilities": 190.178,
+   "services": 102.898
+  },
+  "ID": {
+   "goods": 96.311,
+   "utilities": 70.444,
+   "services": 99.015
+  },
+  "IL": {
+   "goods": 103.832,
+   "utilities": 84.952,
+   "services": 100.156
+  },
+  "IN": {
+   "goods": 95.509,
+   "utilities": 85.545,
+   "services": 99.145
+  },
+  "IA": {
+   "goods": 93.73,
+   "utilities": 83.274,
+   "services": 92.927
+  },
+  "KS": {
+   "goods": 94.027,
+   "utilities": 88.438,
+   "services": 93.816
+  },
+  "KY": {
+   "goods": 95.967,
+   "utilities": 75.313,
+   "services": 97.25
+  },
+  "LA": {
+   "goods": 93.7,
+   "utilities": 71.463,
+   "services": 95.706
+  },
+  "ME": {
+   "goods": 97.171,
+   "utilities": 135.189,
+   "services": 103.191
+  },
+  "MD": {
+   "goods": 102.524,
+   "utilities": 110.86,
+   "services": 101.596
+  },
+  "MA": {
+   "goods": 98.82,
+   "utilities": 152.07,
+   "services": 102.852
+  },
+  "MI": {
+   "goods": 95.993,
+   "utilities": 100.15,
+   "services": 100.933
+  },
+  "MN": {
+   "goods": 100.519,
+   "utilities": 90.836,
+   "services": 100.213
+  },
+  "MS": {
+   "goods": 96.219,
+   "utilities": 78.415,
+   "services": 96.09
+  },
+  "MO": {
+   "goods": 96.299,
+   "utilities": 79.406,
+   "services": 95.169
+  },
+  "MT": {
+   "goods": 96.006,
+   "utilities": 72.254,
+   "services": 98.715
+  },
+  "NE": {
+   "goods": 94.101,
+   "utilities": 75.604,
+   "services": 92.98
+  },
+  "NV": {
+   "goods": 96.271,
+   "utilities": 90.51,
+   "services": 98.744
+  },
+  "NH": {
+   "goods": 98.578,
+   "utilities": 133.663,
+   "services": 103.879
+  },
+  "NJ": {
+   "goods": 107.066,
+   "utilities": 114.187,
+   "services": 103.529
+  },
+  "NM": {
+   "goods": 96.144,
+   "utilities": 77.895,
+   "services": 98.54
+  },
+  "NY": {
+   "goods": 107.254,
+   "utilities": 134.37,
+   "services": 104.067
+  },
+  "NC": {
+   "goods": 96.621,
+   "utilities": 88.619,
+   "services": 98.186
+  },
+  "ND": {
+   "goods": 95.701,
+   "utilities": 73.669,
+   "services": 91.158
+  },
+  "OH": {
+   "goods": 93.67,
+   "utilities": 95.823,
+   "services": 98.947
+  },
+  "OK": {
+   "goods": 93.778,
+   "utilities": 73.882,
+   "services": 95.458
+  },
+  "OR": {
+   "goods": 105.261,
+   "utilities": 107.046,
+   "services": 100.298
+  },
+  "PA": {
+   "goods": 99.357,
+   "utilities": 109.321,
+   "services": 99.762
+  },
+  "RI": {
+   "goods": 97.165,
+   "utilities": 146.653,
+   "services": 102.84
+  },
+  "SC": {
+   "goods": 96.339,
+   "utilities": 88.303,
+   "services": 98.284
+  },
+  "SD": {
+   "goods": 95.473,
+   "utilities": 79.651,
+   "services": 91.899
+  },
+  "TN": {
+   "goods": 96.247,
+   "utilities": 72.137,
+   "services": 95.142
+  },
+  "TX": {
+   "goods": 98.083,
+   "utilities": 87.512,
+   "services": 97.081
+  },
+  "UT": {
+   "goods": 96.446,
+   "utilities": 78.739,
+   "services": 98.959
+  },
+  "VT": {
+   "goods": 97.274,
+   "utilities": 125.833,
+   "services": 101.586
+  },
+  "VA": {
+   "goods": 100.368,
+   "utilities": 92.185,
+   "services": 100.233
+  },
+  "WA": {
+   "goods": 104.359,
+   "utilities": 92.86,
+   "services": 103.873
+  },
+  "WV": {
+   "goods": 96.539,
+   "utilities": 92.242,
+   "services": 99.94
+  },
+  "WI": {
+   "goods": 94.31,
+   "utilities": 89.906,
+   "services": 99.501
+  },
+  "WY": {
+   "goods": 95.368,
+   "utilities": 78.422,
+   "services": 100.428
+  },
+  "PR": {
+   "by_category": {
+    "Groceries": 107.9,
+    "Dining out and alcohol": 92.2,
+    "Healthcare": 68.7,
+    "Transport": 92.2,
+    "Utilities": 162.3,
+    "Household goods and clothing": 92.2,
+    "Services, leisure and other": 92.2
+   },
+   "add_sales_tax": true,
+   "note": "Prices come from the Cost of Living Index for metro San Juan, Q3 2026, not from BEA. They are applied to all of Puerto Rico, with local sales tax added. Areas outside the metro can differ. The healthcare value (68.7) prices medical visits and medicines, not insurance premiums, so the real saving can be smaller."
+  }
+ },
+ "_puerto_rico": "C2ER Cost of Living Index for San Juan-Bayamon-Caguas, Q3 2026, published by the Puerto Rico Institute of Statistics (values as reported by NotiCel, 2026-11-18). COLI: grocery 107.9, utilities 162.3, transportation 92.2, health 68.7, miscellaneous 92.2. COLI excludes sales tax, so add_sales_tax converts it to the BEA basis. To update, change by_category; the names must match spending_profile.json."
+}

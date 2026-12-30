@@ -1,0 +1,218 @@
+{
+ "_source": "Insurance: NAIC Homeowners Insurance Report, data for 2023 (HO-3 and HO-4 average premiums), via americandefault.org. Puerto Rico is not in the report; US averages are used.",
+ "_note": "maintenance_rate is a common planning rule of thumb, not a measured value. rental_yield and property_tax_share_in_rent only drive the memo line for renters.",
+ "maintenance_rate": 0.01,
+ "rental_yield": 0.07,
+ "property_tax_share_in_rent": 0.5,
+ "insurance": {
+  "LA": {
+   "homeowner": 3027,
+   "renter": 250
+  },
+  "TX": {
+   "homeowner": 2864,
+   "renter": 201
+  },
+  "FL": {
+   "homeowner": 2779,
+   "renter": 186
+  },
+  "CO": {
+   "homeowner": 2492,
+   "renter": 166
+  },
+  "OK": {
+   "homeowner": 2486,
+   "renter": 220
+  },
+  "RI": {
+   "homeowner": 2396,
+   "renter": 184
+  },
+  "NE": {
+   "homeowner": 2142,
+   "renter": 146
+  },
+  "MA": {
+   "homeowner": 2134,
+   "renter": 180
+  },
+  "CT": {
+   "homeowner": 2036,
+   "renter": 177
+  },
+  "MS": {
+   "homeowner": 2029,
+   "renter": 263
+  },
+  "MN": {
+   "homeowner": 1988,
+   "renter": 137
+  },
+  "AL": {
+   "homeowner": 1906,
+   "renter": 219
+  },
+  "AR": {
+   "homeowner": 1870,
+   "renter": 208
+  },
+  "WY": {
+   "homeowner": 1853,
+   "renter": 141
+  },
+  "NC": {
+   "homeowner": 1852,
+   "renter": 174
+  },
+  "GA": {
+   "homeowner": 1828,
+   "renter": 206
+  },
+  "NY": {
+   "homeowner": 1801,
+   "renter": 176
+  },
+  "MT": {
+   "homeowner": 1768,
+   "renter": 163
+  },
+  "SC": {
+   "homeowner": 1753,
+   "renter": 187
+  },
+  "KS": {
+   "homeowner": 1733,
+   "renter": 163
+  },
+  "CA": {
+   "homeowner": 1655,
+   "renter": 171
+  },
+  "TN": {
+   "homeowner": 1649,
+   "renter": 189
+  },
+  "SD": {
+   "homeowner": 1614,
+   "renter": 125
+  },
+  "MO": {
+   "homeowner": 1589,
+   "renter": 173
+  },
+  "MD": {
+   "homeowner": 1578,
+   "renter": 162
+  },
+  "NJ": {
+   "homeowner": 1551,
+   "renter": 151
+  },
+  "HI": {
+   "homeowner": 1549,
+   "renter": 178
+  },
+  "DC": {
+   "homeowner": 1545,
+   "renter": 155
+  },
+  "VA": {
+   "homeowner": 1537,
+   "renter": 158
+  },
+  "KY": {
+   "homeowner": 1525,
+   "renter": 160
+  },
+  "NM": {
+   "homeowner": 1490,
+   "renter": 177
+  },
+  "IL": {
+   "homeowner": 1480,
+   "renter": 155
+  },
+  "ND": {
+   "homeowner": 1414,
+   "renter": 127
+  },
+  "IA": {
+   "homeowner": 1342,
+   "renter": 142
+  },
+  "NH": {
+   "homeowner": 1300,
+   "renter": 153
+  },
+  "IN": {
+   "homeowner": 1259,
+   "renter": 167
+  },
+  "WA": {
+   "homeowner": 1232,
+   "renter": 165
+  },
+  "PA": {
+   "homeowner": 1217,
+   "renter": 153
+  },
+  "AK": {
+   "homeowner": 1216,
+   "renter": 193
+  },
+  "VT": {
+   "homeowner": 1215,
+   "renter": 155
+  },
+  "DE": {
+   "homeowner": 1196,
+   "renter": 146
+  },
+  "AZ": {
+   "homeowner": 1194,
+   "renter": 166
+  },
+  "WV": {
+   "homeowner": 1179,
+   "renter": 172
+  },
+  "ME": {
+   "homeowner": 1150,
+   "renter": 146
+  },
+  "ID": {
+   "homeowner": 1135,
+   "renter": 152
+  },
+  "OH": {
+   "homeowner": 1116,
+   "renter": 163
+  },
+  "MI": {
+   "homeowner": 1110,
+   "renter": 178
+  },
+  "UT": {
+   "homeowner": 1107,
+   "renter": 148
+  },
+  "NV": {
+   "homeowner": 1013,
+   "renter": 174
+  },
+  "OR": {
+   "homeowner": 1003,
+   "renter": 160
+  },
+  "WI": {
+   "homeowner": 923,
+   "renter": 133
+  },
+  "PR": {
+   "homeowner": 1737,
+   "renter": 173,
+   "noData": true
+  }
+ }
+}

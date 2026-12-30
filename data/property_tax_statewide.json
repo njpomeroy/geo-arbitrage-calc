@@ -1,0 +1,713 @@
+[
+  {
+    "State": "Alabama",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.38%",
+    "Median Home Value ($)": "209900",
+    "Median Annual Tax ($)": "788",
+    "Notes on Exemptions & Variations": "Homestead exemption up to $4,000 assessed value; senior/disabled/veteran relief common"
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Autauga County",
+    "Effective Rate (%)": "0.2850%",
+    "Median Home Value ($)": "197900",
+    "Median Annual Tax ($)": "564",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Baldwin County",
+    "Effective Rate (%)": "0.3070%",
+    "Median Home Value ($)": "287000",
+    "Median Annual Tax ($)": "881",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Barbour County",
+    "Effective Rate (%)": "0.3776%",
+    "Median Home Value ($)": "109900",
+    "Median Annual Tax ($)": "415",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Bibb County",
+    "Effective Rate (%)": "0.2044%",
+    "Median Home Value ($)": "132600",
+    "Median Annual Tax ($)": "271",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Blount County",
+    "Effective Rate (%)": "0.2994%",
+    "Median Home Value ($)": "169700",
+    "Median Annual Tax ($)": "508",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Bullock County",
+    "Effective Rate (%)": "0.3892%",
+    "Median Home Value ($)": "79400",
+    "Median Annual Tax ($)": "309",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Butler County",
+    "Effective Rate (%)": "0.3430%",
+    "Median Home Value ($)": "99700",
+    "Median Annual Tax ($)": "342",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Calhoun County",
+    "Effective Rate (%)": "0.4080%",
+    "Median Home Value ($)": "149500",
+    "Median Annual Tax ($)": "610",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Chambers County",
+    "Effective Rate (%)": "0.3824%",
+    "Median Home Value ($)": "129700",
+    "Median Annual Tax ($)": "496",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Cherokee County",
+    "Effective Rate (%)": "0.3876%",
+    "Median Home Value ($)": "165900",
+    "Median Annual Tax ($)": "643",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Chilton County",
+    "Effective Rate (%)": "0.3359%",
+    "Median Home Value ($)": "142300",
+    "Median Annual Tax ($)": "478",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Choctaw County",
+    "Effective Rate (%)": "0.1780%",
+    "Median Home Value ($)": "111800",
+    "Median Annual Tax ($)": "199",
+    "Notes on Exemptions & Variations": "One of the lowest in U.S."
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Clarke County",
+    "Effective Rate (%)": "0.3070%",
+    "Median Home Value ($)": "126400",
+    "Median Annual Tax ($)": "388",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Clay County",
+    "Effective Rate (%)": "0.2253%",
+    "Median Home Value ($)": "144700",
+    "Median Annual Tax ($)": "326",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Cleburne County",
+    "Effective Rate (%)": "0.2892%",
+    "Median Home Value ($)": "144200",
+    "Median Annual Tax ($)": "417",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Coffee County",
+    "Effective Rate (%)": "0.3411%",
+    "Median Home Value ($)": "180300",
+    "Median Annual Tax ($)": "615",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Colbert County",
+    "Effective Rate (%)": "0.3738%",
+    "Median Home Value ($)": "161600",
+    "Median Annual Tax ($)": "604",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Conecuh County",
+    "Effective Rate (%)": "0.3238%",
+    "Median Home Value ($)": "101300",
+    "Median Annual Tax ($)": "328",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Coosa County",
+    "Effective Rate (%)": "0.2710%",
+    "Median Home Value ($)": "111800",
+    "Median Annual Tax ($)": "303",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Covington County",
+    "Effective Rate (%)": "0.2512%",
+    "Median Home Value ($)": "142500",
+    "Median Annual Tax ($)": "358",
+    "Notes on Exemptions & Variations": ""
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Cullman County",
+    "Effective Rate (%)": "0.217%",
+    "Median Home Value ($)": "",
+    "Median Annual Tax ($)": "",
+    "Notes on Exemptions & Variations": "Low-rate county"
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "DeKalb County",
+    "Effective Rate (%)": "0.275%",
+    "Median Home Value ($)": "",
+    "Median Annual Tax ($)": "",
+    "Notes on Exemptions & Variations": "Low-rate county"
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Elmore County",
+    "Effective Rate (%)": "0.292%",
+    "Median Home Value ($)": "",
+    "Median Annual Tax ($)": "",
+    "Notes on Exemptions & Variations": "Low-rate county"
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Marshall County",
+    "Effective Rate (%)": "0.270%",
+    "Median Home Value ($)": "",
+    "Median Annual Tax ($)": "",
+    "Notes on Exemptions & Variations": "Low-rate county"
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Morgan County",
+    "Effective Rate (%)": "0.284%",
+    "Median Home Value ($)": "",
+    "Median Annual Tax ($)": "",
+    "Notes on Exemptions & Variations": "Low-rate county"
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Talladega County",
+    "Effective Rate (%)": "0.294%",
+    "Median Home Value ($)": "",
+    "Median Annual Tax ($)": "",
+    "Notes on Exemptions & Variations": "Low-rate county"
+  },
+  {
+    "State": "Alabama",
+    "Location_Type": "County",
+    "Location_Name": "Walker County",
+    "Effective Rate (%)": "0.188%",
+    "Median Home Value ($)": "",
+    "Median Annual Tax ($)": "",
+    "Notes on Exemptions & Variations": "One of the lowest in U.S."
+  },
+  {
+    "State": "Alaska",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.11%",
+    "Median Home Value ($)": "352900",
+    "Median Annual Tax ($)": "3901",
+    "Notes on Exemptions & Variations": "Limited homestead; senior exemptions vary by borough"
+  },
+  {
+    "State": "Arizona",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.48%",
+    "Median Home Value ($)": "394500",
+    "Median Annual Tax ($)": "1879",
+    "Notes on Exemptions & Variations": "Limited homestead; senior freeze. Apache County (lowest in U.S. at 0.156%)"
+  },
+  {
+    "State": "Arizona",
+    "Location_Type": "County",
+    "Location_Name": "Apache County",
+    "Effective Rate (%)": "0.156%",
+    "Median Home Value ($)": "",
+    "Median Annual Tax ($)": "",
+    "Notes on Exemptions & Variations": "Lowest effective rate in U.S."
+  },
+  {
+    "State": "Arkansas",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.55%",
+    "Median Home Value ($)": "188000",
+    "Median Annual Tax ($)": "1040",
+    "Notes on Exemptions & Variations": "Homestead credit up to $375; senior/disabled relief"
+  },
+  {
+    "State": "California",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.70%",
+    "Median Home Value ($)": "734700",
+    "Median Annual Tax ($)": "5124",
+    "Notes on Exemptions & Variations": "Proposition 13 caps increases; $7,000 homeowner exemption"
+  },
+  {
+    "State": "Colorado",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.48%",
+    "Median Home Value ($)": "539400",
+    "Median Annual Tax ($)": "2602",
+    "Notes on Exemptions & Variations": "Senior exemption/work-off programs"
+  },
+  {
+    "State": "Connecticut",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.81%",
+    "Median Home Value ($)": "366900",
+    "Median Annual Tax ($)": "6643",
+    "Notes on Exemptions & Variations": "No broad homestead; elderly/disabled circuit breaker; varies widely by town"
+  },
+  {
+    "State": "Delaware",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.50%",
+    "Median Home Value ($)": "352000",
+    "Median Annual Tax ($)": "1768",
+    "Notes on Exemptions & Variations": "No general homestead; senior reduction. Sussex County 0.296%"
+  },
+  {
+    "State": "Florida",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.76%",
+    "Median Home Value ($)": "359000",
+    "Median Annual Tax ($)": "2730",
+    "Notes on Exemptions & Variations": "Homestead $50k exemption + 3% annual cap (Save Our Homes)"
+  },
+  {
+    "State": "Georgia",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.77%",
+    "Median Home Value ($)": "303300",
+    "Median Annual Tax ($)": "2341",
+    "Notes on Exemptions & Variations": "Homestead exemption $2k–$10k+; senior freeze"
+  },
+  {
+    "State": "Hawaii",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.27%",
+    "Median Home Value ($)": "839100",
+    "Median Annual Tax ($)": "2239",
+    "Notes on Exemptions & Variations": "Homeowner exemption up to $200k+ on Oahu; senior/disabled. Kauai County 0.222%; Maui County 0.255%"
+  },
+  {
+    "State": "Idaho",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.49%",
+    "Median Home Value ($)": "418600",
+    "Median Annual Tax ($)": "2038",
+    "Notes on Exemptions & Variations": "Homeowner exemption $100k; senior circuit breaker"
+  },
+  {
+    "State": "Illinois",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "2.01%",
+    "Median Home Value ($)": "263300",
+    "Median Annual Tax ($)": "5298",
+    "Notes on Exemptions & Variations": "Homestead $10k+; senior freeze. Many high-rate counties: Peoria 2.169%, Kendall 2.138%, Winnebago 2.102%, DeKalb 2.091%, McHenry 2.034%, Kankakee 2.022%, Lake 2.020%"
+  },
+  {
+    "State": "Indiana",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.74%",
+    "Median Home Value ($)": "218200",
+    "Median Annual Tax ($)": "1614",
+    "Notes on Exemptions & Variations": "Homestead deduction; senior circuit breaker"
+  },
+  {
+    "State": "Iowa",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.39%",
+    "Median Home Value ($)": "208000",
+    "Median Annual Tax ($)": "2897",
+    "Notes on Exemptions & Variations": "Homestead credit; military/senior relief"
+  },
+  {
+    "State": "Kansas",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.29%",
+    "Median Home Value ($)": "217200",
+    "Median Annual Tax ($)": "2798",
+    "Notes on Exemptions & Variations": "Homestead exemption; senior relief"
+  },
+  {
+    "State": "Kentucky",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.75%",
+    "Median Home Value ($)": "205600",
+    "Median Annual Tax ($)": "1544",
+    "Notes on Exemptions & Variations": "Homestead exemption $46,350 (2026); senior/disabled"
+  },
+  {
+    "State": "Louisiana",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.55%",
+    "Median Home Value ($)": "216500",
+    "Median Annual Tax ($)": "1180",
+    "Notes on Exemptions & Variations": "Homestead $7,500 assessed; senior freeze. St. Landry Parish 0.260%"
+  },
+  {
+    "State": "Maine",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.02%",
+    "Median Home Value ($)": "296600",
+    "Median Annual Tax ($)": "3036",
+    "Notes on Exemptions & Variations": "Homestead $25k+; circuit breaker for elderly"
+  },
+  {
+    "State": "Maryland",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.97%",
+    "Median Home Value ($)": "419900",
+    "Median Annual Tax ($)": "4093",
+    "Notes on Exemptions & Variations": "Homestead tax credit (caps increases); senior relief"
+  },
+  {
+    "State": "Massachusetts",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.07%",
+    "Median Home Value ($)": "562100",
+    "Median Annual Tax ($)": "5992",
+    "Notes on Exemptions & Variations": "Residential exemption varies by city; senior/disabled"
+  },
+  {
+    "State": "Michigan",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.25%",
+    "Median Home Value ($)": "231600",
+    "Median Annual Tax ($)": "2904",
+    "Notes on Exemptions & Variations": "Principal residence exemption (full on homestead); senior deferral"
+  },
+  {
+    "State": "Minnesota",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.02%",
+    "Median Home Value ($)": "329300",
+    "Median Annual Tax ($)": "3357",
+    "Notes on Exemptions & Variations": "Homestead classification reduction; senior deferral"
+  },
+  {
+    "State": "Mississippi",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.72%",
+    "Median Home Value ($)": "169800",
+    "Median Annual Tax ($)": "1215",
+    "Notes on Exemptions & Variations": "Homestead $7,500 assessed; elderly/disabled"
+  },
+  {
+    "State": "Missouri",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.85%",
+    "Median Home Value ($)": "230300",
+    "Median Annual Tax ($)": "1948",
+    "Notes on Exemptions & Variations": "Homestead exemption/credit; senior freeze"
+  },
+  {
+    "State": "Montana",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.72%",
+    "Median Home Value ($)": "375800",
+    "Median Annual Tax ($)": "2693",
+    "Notes on Exemptions & Variations": "No general homestead; senior reduction"
+  },
+  {
+    "State": "Nebraska",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.49%",
+    "Median Home Value ($)": "238600",
+    "Median Annual Tax ($)": "3549",
+    "Notes on Exemptions & Variations": "Homestead exemption; senior relief"
+  },
+  {
+    "State": "Nevada",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.47%",
+    "Median Home Value ($)": "435400",
+    "Median Annual Tax ($)": "2027",
+    "Notes on Exemptions & Variations": "No general homestead; senior/abatement programs"
+  },
+  {
+    "State": "New Hampshire",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.66%",
+    "Median Home Value ($)": "402500",
+    "Median Annual Tax ($)": "6667",
+    "Notes on Exemptions & Variations": "No general homestead; elderly exemption"
+  },
+  {
+    "State": "New Jersey",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "2.11%",
+    "Median Home Value ($)": "454400",
+    "Median Annual Tax ($)": "9590",
+    "Notes on Exemptions & Variations": "Homestead rebate/credit; senior freeze. Highest-rate counties: Salem 2.315%, Camden 2.199%, Passaic 2.066%"
+  },
+  {
+    "State": "New Mexico",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.70%",
+    "Median Home Value ($)": "248100",
+    "Median Annual Tax ($)": "1731",
+    "Notes on Exemptions & Variations": "Head-of-family exemption; veteran/senior relief"
+  },
+  {
+    "State": "New York",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.55%",
+    "Median Home Value ($)": "423800",
+    "Median Annual Tax ($)": "6582",
+    "Notes on Exemptions & Variations": "STAR school-tax relief; veteran/senior. High-rate counties: Monroe 2.159%, Broome 2.056%, Oswego 2.034%, Putnam 2.033%, Wayne 2.023%"
+  },
+  {
+    "State": "North Carolina",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.66%",
+    "Median Home Value ($)": "288900",
+    "Median Annual Tax ($)": "1896",
+    "Notes on Exemptions & Variations": "Homestead exclusion $25k+; elderly/disabled circuit breaker"
+  },
+  {
+    "State": "North Dakota",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.99%",
+    "Median Home Value ($)": "249900",
+    "Median Annual Tax ($)": "2468",
+    "Notes on Exemptions & Variations": "Homestead credit; senior freeze"
+  },
+  {
+    "State": "Ohio",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.31%",
+    "Median Home Value ($)": "214800",
+    "Median Annual Tax ($)": "2822",
+    "Notes on Exemptions & Variations": "Homestead $25k+; senior reduction"
+  },
+  {
+    "State": "Oklahoma",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.80%",
+    "Median Home Value ($)": "199800",
+    "Median Annual Tax ($)": "1599",
+    "Notes on Exemptions & Variations": "Homestead $1k assessed; senior/veteran"
+  },
+  {
+    "State": "Oregon",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.81%",
+    "Median Home Value ($)": "477600",
+    "Median Annual Tax ($)": "3876",
+    "Notes on Exemptions & Variations": "No general homestead; senior deferral"
+  },
+  {
+    "State": "Pennsylvania",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.30%",
+    "Median Home Value ($)": "254500",
+    "Median Annual Tax ($)": "3311",
+    "Notes on Exemptions & Variations": "No statewide homestead; local senior rebates"
+  },
+  {
+    "State": "Rhode Island",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.21%",
+    "Median Home Value ($)": "404200",
+    "Median Annual Tax ($)": "4900",
+    "Notes on Exemptions & Variations": "Homestead varies by city; senior relief"
+  },
+  {
+    "State": "South Carolina",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.48%",
+    "Median Home Value ($)": "259000",
+    "Median Annual Tax ($)": "1251",
+    "Notes on Exemptions & Variations": "Homestead $50k+; senior freeze"
+  },
+  {
+    "State": "South Dakota",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.06%",
+    "Median Home Value ($)": "257400",
+    "Median Annual Tax ($)": "2724",
+    "Notes on Exemptions & Variations": "No general homestead; senior reduction"
+  },
+  {
+    "State": "Tennessee",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.50%",
+    "Median Home Value ($)": "286700",
+    "Median Annual Tax ($)": "1442",
+    "Notes on Exemptions & Variations": "No general homestead; relief for elderly/disabled. Cumberland County 0.232%; Sevier County 0.294%"
+  },
+  {
+    "State": "Texas",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.49%",
+    "Median Home Value ($)": "283800",
+    "Median Annual Tax ($)": "4232",
+    "Notes on Exemptions & Variations": "Homestead exemption + 3% appraisal cap (school); over-65 freeze"
+  },
+  {
+    "State": "Utah",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.52%",
+    "Median Home Value ($)": "489400",
+    "Median Annual Tax ($)": "2525",
+    "Notes on Exemptions & Variations": "Primary residence exemption; senior deferral"
+  },
+  {
+    "State": "Vermont",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.59%",
+    "Median Home Value ($)": "316600",
+    "Median Annual Tax ($)": "5039",
+    "Notes on Exemptions & Variations": "Homestead exemption; income-sensitive adjustment"
+  },
+  {
+    "State": "Virginia",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.73%",
+    "Median Home Value ($)": "383700",
+    "Median Annual Tax ($)": "2790",
+    "Notes on Exemptions & Variations": "No general homestead; local relief programs"
+  },
+  {
+    "State": "Washington",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.81%",
+    "Median Home Value ($)": "564600",
+    "Median Annual Tax ($)": "4556",
+    "Notes on Exemptions & Variations": "No general homestead; senior/disabled relief"
+  },
+  {
+    "State": "West Virginia",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.53%",
+    "Median Home Value ($)": "162600",
+    "Median Annual Tax ($)": "865",
+    "Notes on Exemptions & Variations": "Homestead $20k; senior circuit breaker"
+  },
+  {
+    "State": "Wisconsin",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "1.42%",
+    "Median Home Value ($)": "266500",
+    "Median Annual Tax ($)": "3792",
+    "Notes on Exemptions & Variations": "Homestead credit; senior deferral"
+  },
+  {
+    "State": "Wyoming",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.57%",
+    "Median Home Value ($)": "309700",
+    "Median Annual Tax ($)": "1767",
+    "Notes on Exemptions & Variations": "No general homestead; senior exemption"
+  },
+  {
+    "State": "Puerto Rico",
+    "Location_Type": "Statewide",
+    "Location_Name": "Statewide Average",
+    "Effective Rate (%)": "0.10%",
+    "Median Home Value ($)": "176731",
+    "Median Annual Tax ($)": "177",
+    "Notes on Exemptions & Variations": "Very low effective rate; minimal variation; personal property tax exemptions expanded 2025"
+  }
+]

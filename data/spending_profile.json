@@ -1,0 +1,63 @@
+{
+ "_source": "BLS Consumer Expenditure Survey 2022, table 1300, reference person 65 and older. Annual dollars per household. Shelter, cash gifts, and insurance/pension contributions are excluded.",
+ "_note": "price = which BEA index applies. taxable_share = my working assumption for how much of the category is subject to sales tax; edit as needed.",
+ "year": 2022,
+ "categories": [
+  {
+   "group": "Food",
+   "name": "Groceries",
+   "annual": 4797,
+   "price": "goods",
+   "tax": "grocery",
+   "taxable_share": 1
+  },
+  {
+   "group": "Food",
+   "name": "Dining out and alcohol",
+   "annual": 2978,
+   "price": "services",
+   "tax": "goods",
+   "taxable_share": 1
+  },
+  {
+   "group": "Healthcare",
+   "name": "Healthcare",
+   "annual": 7540,
+   "price": "services",
+   "tax": "none",
+   "taxable_share": 0
+  },
+  {
+   "group": "Transport",
+   "name": "Transport",
+   "annual": 8172,
+   "price": "goods",
+   "tax": "goods",
+   "taxable_share": 0.5
+  },
+  {
+   "group": "Goods and services",
+   "name": "Utilities",
+   "annual": 4236,
+   "price": "utilities",
+   "tax": "none",
+   "taxable_share": 0
+  },
+  {
+   "group": "Goods and services",
+   "name": "Household goods and clothing",
+   "annual": 3987,
+   "price": "goods",
+   "tax": "goods",
+   "taxable_share": 1
+  },
+  {
+   "group": "Goods and services",
+   "name": "Services, leisure and other",
+   "annual": 6685,
+   "price": "services",
+   "tax": "goods",
+   "taxable_share": 0.4
+  }
+ ]
+}
