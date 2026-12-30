@@ -12,6 +12,7 @@ Live site: https://www.latebutfire.com/geo-arbitrage-calc/
 | `script.js` | Part 1: tax and cost engine. Part 2: page code |
 | `data/` | All tax rules, prices and costs (JSON) |
 | `tests/` | Tax engine tests, and a test that the docs are up to date |
+| `tools/` | Data conversion scripts |
 | `AGENTS.md`, `docs/agents/` | Map of the project for AI agents: data sources, schemas, engine, design |
 
 There is no build step and no back end.
@@ -26,7 +27,7 @@ The page loads its data over HTTP, so opening `index.html` directly does not wor
 ## Test
 
 - `node tests/engine.test.js` must print `failures: 0`.
-- `node tests/docs.test.js` must print `docs match`.
+- `node tests/docs.test.js` must print `docs match`. It also prints `CHECK DUE` when it is time to look for newer data.
 
 ## Deploy
 

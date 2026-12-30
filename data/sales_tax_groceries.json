@@ -1,8 +1,8 @@
 [
  {
   "State": "Alabama",
-  "Groceries / Unprepared Food Rate": "3%",
-  "Notes": "Reduced state rate (plus local in some areas)"
+  "Groceries / Unprepared Food Rate": "2%",
+  "Notes": "Reduced state rate; local tax is extra"
  },
  {
   "State": "Alaska",
@@ -117,14 +117,12 @@
  {
   "State": "Mississippi",
   "Groceries / Unprepared Food Rate": "5%",
-  "Notes": "State rate, reduced from 7% in July 2025",
-  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+  "Notes": "State rate, reduced from 7% in July 2025"
  },
  {
   "State": "Missouri",
   "Groceries / Unprepared Food Rate": "1.225%",
-  "Notes": "State rate; local tax is extra",
-  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+  "Notes": "State rate; local tax is extra"
  },
  {
   "State": "Montana",
@@ -165,7 +163,7 @@
   "State": "North Carolina",
   "Groceries / Unprepared Food Rate": "2%",
   "Notes": "Local rate; the state rate is zero",
-  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+  "Unconfirmed": "The state rate of zero is confirmed. The 2% local rate is not."
  },
  {
   "State": "North Dakota",
@@ -205,14 +203,12 @@
  {
   "State": "South Dakota",
   "Groceries / Unprepared Food Rate": "4.2%",
-  "Notes": "State rate; local tax is extra",
-  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+  "Notes": "State rate; local tax is extra"
  },
  {
   "State": "Tennessee",
   "Groceries / Unprepared Food Rate": "4%",
-  "Notes": "State rate; local tax is extra",
-  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+  "Notes": "State rate; local tax is extra"
  },
  {
   "State": "Texas",
@@ -222,8 +218,7 @@
  {
   "State": "Utah",
   "Groceries / Unprepared Food Rate": "3%",
-  "Notes": "Statewide combined grocery rate",
-  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+  "Notes": "Statewide combined grocery rate"
  },
  {
   "State": "Vermont",
@@ -233,8 +228,7 @@
  {
   "State": "Virginia",
   "Groceries / Unprepared Food Rate": "1%",
-  "Notes": "Local rate; the state rate is zero",
-  "Corrected": "Source file said 0%. Confirm with the state revenue department."
+  "Notes": "Mandatory 1% local tax; the state rate is zero"
  },
  {
   "State": "Washington",
@@ -264,6 +258,7 @@
  {
   "State": "Puerto Rico",
   "Groceries / Unprepared Food Rate": "1%",
-  "Notes": "Municipal rate; confirm"
+  "Notes": "Municipal rate",
+  "Unconfirmed": "Confirm the 1% municipal rate."
  }
 ]

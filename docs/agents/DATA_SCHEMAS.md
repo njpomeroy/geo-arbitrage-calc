@@ -117,7 +117,7 @@ One row per county, or per town in New England. The engine reads `state_code`, `
 ## sales_tax_goods.json and sales_tax_groceries.json
 
 - Goods: `State`, `Statewide Average Combined Rate`.
-- Groceries: `State`, `Groceries / Unprepared Food Rate`, `Notes`, and `Corrected` where we changed the supplied value.
+- Groceries: `State`, `Groceries / Unprepared Food Rate`, `Notes`, and `Unconfirmed` where a rate still needs a source.
 
 ## bordering.json
 

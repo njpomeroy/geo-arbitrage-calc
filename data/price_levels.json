@@ -1,261 +1,261 @@
 {
- "_source": "BEA SARPP, 2024 (released 2026-02-19). US = about 100. Housing rents are excluded on purpose: the app models housing separately. Prices include sales and excise tax (BLS CPI definition).",
- "_year": 2024,
+ "_source": "BEA SARPP, 2025 (released 2026-12-10). US = about 100. Housing rents are excluded on purpose: the app models housing separately. Prices include sales and excise tax (BLS CPI definition).",
+ "_year": 2025,
  "states": {
   "AL": {
-   "goods": 96.399,
-   "utilities": 84.643,
-   "services": 96.711
+   "goods": 95.991,
+   "utilities": 89.684,
+   "services": 99.173
   },
   "AK": {
-   "goods": 106.319,
-   "utilities": 119.021,
-   "services": 102.208
+   "goods": 111.862,
+   "utilities": 114.594,
+   "services": 102.655
   },
   "AZ": {
-   "goods": 95.361,
-   "utilities": 92.317,
-   "services": 102.808
+   "goods": 95.672,
+   "utilities": 88.482,
+   "services": 104.328
   },
   "AR": {
-   "goods": 93.597,
-   "utilities": 74.731,
-   "services": 95.312
+   "goods": 91.77,
+   "utilities": 78.281,
+   "services": 94.739
   },
   "CA": {
-   "goods": 106.098,
-   "utilities": 158.899,
-   "services": 102.591
+   "goods": 104.619,
+   "utilities": 158.557,
+   "services": 104.445
   },
   "CO": {
-   "goods": 98.727,
-   "utilities": 84.971,
-   "services": 99.613
+   "goods": 100.787,
+   "utilities": 80.511,
+   "services": 99.368
   },
   "CT": {
-   "goods": 97.33,
-   "utilities": 146.495,
-   "services": 102.658
+   "goods": 100.401,
+   "utilities": 141.105,
+   "services": 101.382
   },
   "DE": {
-   "goods": 96.155,
-   "utilities": 103.81,
-   "services": 101.235
+   "goods": 96.617,
+   "utilities": 102.891,
+   "services": 97.898
   },
   "DC": {
-   "goods": 106.502,
-   "utilities": 112.821,
-   "services": 102.964
+   "goods": 106.909,
+   "utilities": 131.271,
+   "services": 100.631
   },
   "FL": {
-   "goods": 98.059,
-   "utilities": 90.074,
-   "services": 101.324
+   "goods": 97.736,
+   "utilities": 89.934,
+   "services": 98.804
   },
   "GA": {
-   "goods": 98.929,
-   "utilities": 92.814,
-   "services": 97.343
+   "goods": 96.478,
+   "utilities": 91.037,
+   "services": 97.35
   },
   "HI": {
-   "goods": 111.562,
-   "utilities": 190.178,
-   "services": 102.898
+   "goods": 113.685,
+   "utilities": 170.649,
+   "services": 102.359
   },
   "ID": {
-   "goods": 96.311,
-   "utilities": 70.444,
-   "services": 99.015
+   "goods": 99.405,
+   "utilities": 66.143,
+   "services": 101.562
   },
   "IL": {
-   "goods": 103.832,
-   "utilities": 84.952,
-   "services": 100.156
+   "goods": 104.672,
+   "utilities": 84.165,
+   "services": 99.454
   },
   "IN": {
-   "goods": 95.509,
-   "utilities": 85.545,
-   "services": 99.145
+   "goods": 96.241,
+   "utilities": 85.834,
+   "services": 96.894
   },
   "IA": {
-   "goods": 93.73,
-   "utilities": 83.274,
-   "services": 92.927
+   "goods": 93.345,
+   "utilities": 81.199,
+   "services": 96.856
   },
   "KS": {
-   "goods": 94.027,
-   "utilities": 88.438,
-   "services": 93.816
+   "goods": 93.635,
+   "utilities": 89.188,
+   "services": 97.383
   },
   "KY": {
-   "goods": 95.967,
-   "utilities": 75.313,
-   "services": 97.25
+   "goods": 96.02,
+   "utilities": 77.866,
+   "services": 98.364
   },
   "LA": {
-   "goods": 93.7,
-   "utilities": 71.463,
-   "services": 95.706
+   "goods": 92.326,
+   "utilities": 74.837,
+   "services": 95.01
   },
   "ME": {
-   "goods": 97.171,
-   "utilities": 135.189,
-   "services": 103.191
+   "goods": 98.863,
+   "utilities": 143.781,
+   "services": 101.673
   },
   "MD": {
-   "goods": 102.524,
-   "utilities": 110.86,
-   "services": 101.596
+   "goods": 102.624,
+   "utilities": 114.314,
+   "services": 99.51
   },
   "MA": {
-   "goods": 98.82,
-   "utilities": 152.07,
-   "services": 102.852
+   "goods": 101.684,
+   "utilities": 157.339,
+   "services": 103.025
   },
   "MI": {
-   "goods": 95.993,
-   "utilities": 100.15,
-   "services": 100.933
+   "goods": 96.367,
+   "utilities": 98.785,
+   "services": 98.513
   },
   "MN": {
-   "goods": 100.519,
-   "utilities": 90.836,
-   "services": 100.213
+   "goods": 103.618,
+   "utilities": 85.576,
+   "services": 100.496
   },
   "MS": {
-   "goods": 96.219,
-   "utilities": 78.415,
-   "services": 96.09
+   "goods": 95.954,
+   "utilities": 82.585,
+   "services": 98.891
   },
   "MO": {
-   "goods": 96.299,
-   "utilities": 79.406,
-   "services": 95.169
+   "goods": 96.783,
+   "utilities": 77.324,
+   "services": 95.839
   },
   "MT": {
-   "goods": 96.006,
-   "utilities": 72.254,
-   "services": 98.715
+   "goods": 98.587,
+   "utilities": 70.058,
+   "services": 101.677
   },
   "NE": {
-   "goods": 94.101,
-   "utilities": 75.604,
-   "services": 92.98
+   "goods": 94.041,
+   "utilities": 76.0,
+   "services": 97.213
   },
   "NV": {
-   "goods": 96.271,
-   "utilities": 90.51,
-   "services": 98.744
+   "goods": 98.202,
+   "utilities": 77.186,
+   "services": 101.459
   },
   "NH": {
-   "goods": 98.578,
-   "utilities": 133.663,
-   "services": 103.879
+   "goods": 100.665,
+   "utilities": 131.113,
+   "services": 102.92
   },
   "NJ": {
-   "goods": 107.066,
-   "utilities": 114.187,
-   "services": 103.529
+   "goods": 108.463,
+   "utilities": 117.818,
+   "services": 104.578
   },
   "NM": {
-   "goods": 96.144,
-   "utilities": 77.895,
-   "services": 98.54
+   "goods": 97.486,
+   "utilities": 76.058,
+   "services": 100.818
   },
   "NY": {
-   "goods": 107.254,
-   "utilities": 134.37,
-   "services": 104.067
+   "goods": 108.142,
+   "utilities": 133.946,
+   "services": 105.306
   },
   "NC": {
-   "goods": 96.621,
-   "utilities": 88.619,
-   "services": 98.186
+   "goods": 94.84,
+   "utilities": 87.839,
+   "services": 94.914
   },
   "ND": {
-   "goods": 95.701,
-   "utilities": 73.669,
-   "services": 91.158
+   "goods": 95.146,
+   "utilities": 73.1,
+   "services": 96.349
   },
   "OH": {
-   "goods": 93.67,
-   "utilities": 95.823,
-   "services": 98.947
+   "goods": 95.108,
+   "utilities": 92.599,
+   "services": 96.684
   },
   "OK": {
-   "goods": 93.778,
-   "utilities": 73.882,
-   "services": 95.458
+   "goods": 91.807,
+   "utilities": 77.701,
+   "services": 94.855
   },
   "OR": {
-   "goods": 105.261,
-   "utilities": 107.046,
-   "services": 100.298
+   "goods": 105.966,
+   "utilities": 102.912,
+   "services": 103.869
   },
   "PA": {
-   "goods": 99.357,
-   "utilities": 109.321,
-   "services": 99.762
+   "goods": 100.656,
+   "utilities": 110.072,
+   "services": 99.3
   },
   "RI": {
-   "goods": 97.165,
-   "utilities": 146.653,
-   "services": 102.84
+   "goods": 100.16,
+   "utilities": 142.196,
+   "services": 100.777
   },
   "SC": {
-   "goods": 96.339,
-   "utilities": 88.303,
-   "services": 98.284
+   "goods": 94.403,
+   "utilities": 90.84,
+   "services": 95.346
   },
   "SD": {
-   "goods": 95.473,
-   "utilities": 79.651,
-   "services": 91.899
+   "goods": 94.067,
+   "utilities": 78.296,
+   "services": 97.676
   },
   "TN": {
-   "goods": 96.247,
-   "utilities": 72.137,
-   "services": 95.142
+   "goods": 95.742,
+   "utilities": 75.994,
+   "services": 98.075
   },
   "TX": {
-   "goods": 98.083,
-   "utilities": 87.512,
-   "services": 97.081
+   "goods": 96.197,
+   "utilities": 89.626,
+   "services": 97.539
   },
   "UT": {
-   "goods": 96.446,
-   "utilities": 78.739,
-   "services": 98.959
+   "goods": 101.335,
+   "utilities": 72.293,
+   "services": 101.929
   },
   "VT": {
-   "goods": 97.274,
-   "utilities": 125.833,
-   "services": 101.586
+   "goods": 98.659,
+   "utilities": 123.206,
+   "services": 100.391
   },
   "VA": {
-   "goods": 100.368,
-   "utilities": 92.185,
-   "services": 100.233
+   "goods": 99.319,
+   "utilities": 95.894,
+   "services": 97.256
   },
   "WA": {
-   "goods": 104.359,
-   "utilities": 92.86,
-   "services": 103.873
+   "goods": 106.279,
+   "utilities": 95.383,
+   "services": 105.323
   },
   "WV": {
-   "goods": 96.539,
-   "utilities": 92.242,
-   "services": 99.94
+   "goods": 94.786,
+   "utilities": 90.623,
+   "services": 95.712
   },
   "WI": {
-   "goods": 94.31,
-   "utilities": 89.906,
-   "services": 99.501
+   "goods": 96.003,
+   "utilities": 90.596,
+   "services": 97.057
   },
   "WY": {
-   "goods": 95.368,
-   "utilities": 78.422,
-   "services": 100.428
+   "goods": 97.109,
+   "utilities": 75.923,
+   "services": 102.845
   },
   "PR": {
    "by_category": {

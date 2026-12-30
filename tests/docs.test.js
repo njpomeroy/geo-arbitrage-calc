@@ -33,8 +33,17 @@ const row = f => sources.split('\n').find(l => l.startsWith('| `' + f + '`')) ||
 for (const [f, k] of [['federal_tax.json', 'tax_year'], ['state_income_tax.json', 'tax_year'], ['price_levels.json', '_year'], ['spending_profile.json', 'year']])
   need(row(f).includes(String(JSON.parse(read('data/' + f))[k])), `DATA_SOURCES.md has the wrong data year for ${f}`);
 
+// Data freshness: every data file has an entry; a passed date is a reminder, not a failure
+const fresh = JSON.parse(read(D + 'freshness.json')).sources, today = process.env.TODAY || new Date().toISOString().slice(0, 10);
+files.filter(f => f !== 'bordering.json').forEach(f => need(fresh.some(x => x.file === f), `freshness.json has no entry for ${f}`));
+const isDate = d => /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(Date.parse(d));
+fresh.forEach(x => need(isDate(x.checked) && isDate(x.check_after), `freshness.json: ${x.file} has a wrong date`));
+need((fresh.find(x => x.file === 'price_levels.json') || { have: '' }).have.includes(String(JSON.parse(read('data/price_levels.json'))._year)), 'freshness.json has the wrong year for price_levels.json');
+fresh.filter(x => x.check_after < today).forEach(x => console.log(`CHECK DUE    ${x.file}: have ${x.have}. See ${x.look_at}`));
+
 // The map lists every agent doc and every test, and local links work
 fs.readdirSync(path.join(root, D)).forEach(f => need(map.includes(D + f), `AGENTS.md does not link ${f}`));
+fs.readdirSync(path.join(root, 'tools')).forEach(f => need(map.includes('tools/' + f), `AGENTS.md does not list tools/${f}`));
 fs.readdirSync(__dirname).forEach(f => need(map.includes('tests/' + f), `AGENTS.md does not list tests/${f}`));
 ['AGENTS.md', 'README.md', ...fs.readdirSync(path.join(root, D)).map(f => D + f)].forEach(f =>
   [...read(f).matchAll(/\]\((?!https?:)([^)#]+)/g)].forEach(m => need(fs.existsSync(path.join(root, path.dirname(f), m[1])), `${f} has a broken link: ${m[1]}`)));

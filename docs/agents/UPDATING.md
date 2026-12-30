@@ -2,16 +2,28 @@
 
 Links and current data years are in [DATA_SOURCES.md](DATA_SOURCES.md).
 
-## When
+## Yearly check
 
-| Time of year | Update |
+Do this at least once a year, and each time `node tests/docs.test.js` prints `CHECK DUE`.
+
+1. Read [freshness.json](freshness.json). Start with the entries where `check_after` is in the past.
+2. Open `look_at`. Compare the newest year there with `have`. Look at the official page, not at a search summary.
+3. If there is newer data, tell the owner and do the update steps below.
+4. If there is nothing newer, change nothing in `data/`.
+5. In both cases, set `checked` to today and `check_after` to the next expected release. Use the date that the source announces. If it announces none, add one year.
+6. Commit `freshness.json`, also when no data changed. The next agent then knows that the check was done.
+
+If you cannot open a source from your session, do not take the numbers from a secondary site only. Ask the owner to download the file, and leave `check_after` as it is.
+
+| Source | Usual release |
 |---|---|
-| October to November | `federal_tax.json` (new IRS revenue procedure) |
-| August to October | HUD rents for the new fiscal year |
-| December | BEA price levels |
-| January to March | State income tax, sales tax, county property tax |
-| Three times a year | Puerto Rico COLI values |
-| When released | BLS spending, NAIC insurance |
+| HUD rents | About September 1, in effect October 1 |
+| Federal tax | October to November, for the next tax year |
+| BEA price levels | December (next: December 15, 2027) |
+| State income tax, sales tax | January to February |
+| County property tax | First quarter |
+| Puerto Rico COLI | Three times a year |
+| BLS spending, NAIC insurance | Varies |
 
 Also check for state rate cuts during the year. In 2026, several states made them with effect from January 1.
 
@@ -30,29 +42,29 @@ Also check for state rate cuts during the year. In 2026, several states made the
 
 ### BEA price levels
 
-Export table SARPP for all states with lines 2, 4 and 5. The columns are GeoFIPS, GeoName, LineCode, Description, and the year. Header rows come first.
-
-```python
-# pip install openpyxl. Run from the repo root: python3 convert.py SARPP.xlsx
-import json, sys, openpyxl
-path = 'data/price_levels.json'
-out = json.load(open(path))
-names = {}   # fill with {'Alabama': 'AL', ...}; copy STATE_NAMES from script.js
-key = {'2': 'goods', '4': 'utilities', '5': 'services'}
-new = {}
-for r in openpyxl.load_workbook(sys.argv[1]).active.iter_rows(values_only=True):
-    if r[1] in names and str(r[2]) in key:
-        new.setdefault(names[r[1]], {})[key[str(r[2])]] = r[4]
-assert len(new) == 51 and all(len(v) == 3 for v in new.values())
-out['states'].update(new)            # Puerto Rico stays as it is
-json.dump(out, open(path, 'w'), indent=1, ensure_ascii=False)
-```
-
-Then change `_source` and `_year`.
+1. Download https://apps.bea.gov/regional/zip/SARPP.zip and extract `SARPP_STATE_2008_<year>.csv`.
+2. Read the "Last updated" line at the end of the file. It gives the release date.
+3. Run `python3 tools/convert_bea.py <file> <release date>`. It takes the newest year, checks that there are 51 places, and leaves Puerto Rico as it is.
+4. Change the year in DATA_SOURCES.md, `freshness.json` and the "How the numbers are made" text in `index.html`.
 
 ### HUD rents
 
-Use the county-level Excel file. Keep one JSON object per row with `state_code`, `state`, `hud_area_code`, `county`, `town_name`, `metro`, `hud_area_name`, `fips`, `pop2023`, `fmr_2br`. Check the column names in the new file; HUD can change them. If you rename the JSON file, change `FILES` in `script.js`, both tests and the docs.
+Use the county-level Excel file. HUD changes the column names, so check them first:
+
+| JSON field | FY 2027 column |
+|---|---|
+| `state_code` | `stusps` |
+| `state` | `state` |
+| `hud_area_code`, `hud_area_name` | same names |
+| `county` | `countyname` |
+| `town_name` | `county_town_name` (blank = `null`) |
+| `metro`, `fips` | same names |
+| `pop2023` | `pop2024` |
+| `fmr_2br` | `fmr_2` |
+
+The FY 2027 file has 4,764 rows, the same number as FY 2026. States and counties are in the same order. Cache County, UT must show $1,265 and Clark County, NV $1,686.
+
+If you rename the JSON file or the population field, change `FILES` and `Engine.init` in `script.js`, both tests and the docs.
 
 ### Puerto Rico prices
 

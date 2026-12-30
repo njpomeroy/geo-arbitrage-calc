@@ -22,7 +22,9 @@ A static web page that answers one question: **after taxes and housing, how much
 | `data/*.json` | All tax rules, prices, rents and costs |
 | `tests/engine.test.js` | Hand-worked tax cases and range checks |
 | `tests/docs.test.js` | Fails when these docs no longer match the code or data |
+| `tools/convert_bea.py` | Converts the BEA download into `data/price_levels.json` |
 | `docs/agents/` | The detail behind this map |
+| `docs/agents/freshness.json` | What data we have and when to look for newer data |
 
 ## Which document to read
 
@@ -32,14 +34,14 @@ A static web page that answers one question: **after taxes and housing, how much
 | Edit a data file or add a state rule | [DATA_SCHEMAS.md](docs/agents/DATA_SCHEMAS.md) |
 | Change the math | [ENGINE.md](docs/agents/ENGINE.md) |
 | Change the page, or ask "why is it like this?" | [DESIGN.md](docs/agents/DESIGN.md) |
-| Do the yearly update | [UPDATING.md](docs/agents/UPDATING.md) |
+| Check for newer data, or do the yearly update | [UPDATING.md](docs/agents/UPDATING.md) |
 | See known gaps and unconfirmed rules | [OPEN_ITEMS.md](docs/agents/OPEN_ITEMS.md) |
 
 ## Commands
 
 ```
 node tests/engine.test.js        # must print "failures: 0" and exit 0
-node tests/docs.test.js          # must print "docs match" and exit 0
+node tests/docs.test.js          # must print "docs match" and exit 0; also prints CHECK DUE reminders
 python3 -m http.server 8000      # then open http://localhost:8000
 ```
 
@@ -53,13 +55,17 @@ python3 -m http.server 8000      # then open http://localhost:8000
 6. **Test the behavior, not only the syntax.** After a page change, load the page in a browser, change an input, and look at the console.
 7. **Escape data before you put it into HTML.** Use `esc()` in `script.js`.
 
+## Check for newer data every year
+
+At the start of a work session, run `node tests/docs.test.js`. If it prints `CHECK DUE`, tell the owner which sources are due. If the owner agrees, follow "Yearly check" in [UPDATING.md](docs/agents/UPDATING.md). The dates are in [freshness.json](docs/agents/freshness.json).
+
 ## Keep this map up to date
 
 A change is not complete until the docs match it. Update them **in the same commit**.
 
 | If you change | Update |
 |---|---|
-| A value or source in `data/` | DATA_SOURCES.md (year, link, how we got it) and the file's `_source` field, if it has one |
+| A value or source in `data/` | DATA_SOURCES.md (year, link, how we got it), freshness.json, and the file's `_source` field, if it has one |
 | A field, a file or a state-rule key in `data/` | DATA_SCHEMAS.md |
 | An `Engine` function, or the order of the calculation | ENGINE.md |
 | A layout, chart, metric or default | DESIGN.md, and the "How the numbers are made" text in `index.html` |

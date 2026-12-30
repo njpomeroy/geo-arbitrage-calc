@@ -708,9 +708,6 @@
     "married": 0
    },
    "federal_aged": true,
-   "check": [
-    "Sales tax rate"
-   ],
    "notes": [
     "Pensions and IRA/401(k) are taxed."
    ]

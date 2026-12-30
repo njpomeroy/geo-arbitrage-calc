@@ -11,20 +11,19 @@ Where each data file came from, how sure we are, and where to get newer data. Fi
 |---|---|---|---|---|
 | `federal_tax.json` | Brackets, deductions, gains, Social Security thresholds | Tax year 2026 | IRS Rev. Proc. 2025-32 | Recorded |
 | `state_income_tax.json` | State brackets and retirement rules | Tax year 2026 | Tax Foundation, Kiplinger, others | Recorded, with unconfirmed items |
-| `price_levels.json` | Price level by state | 2024; Puerto Rico Q3 2026 | BEA table SARPP; COLI for Puerto Rico | Recorded |
+| `price_levels.json` | Price level by state | 2025; Puerto Rico Q3 2026 | BEA table SARPP; COLI for Puerto Rico | Recorded |
 | `spending_profile.json` | Typical spending, age 65+ | 2022 | BLS Consumer Expenditure Survey | Recorded |
 | `housing_costs.json` | Insurance, maintenance | Insurance 2023 | NAIC, through a secondary site | Recorded |
 | `property_tax_by_county.json` | County tax rate and home value | 2023 | Tax Foundation | Named in the file |
 | `property_tax_statewide.json` | State tax rate and home value | Probably 2024 | PropertyShark 2026 report | Matched |
 | `hud_2br_rent_2026.json` | County 2-bedroom rent | FY 2026, original release | HUD Fair Market Rents | Matched |
 | `sales_tax_goods.json` | Combined sales tax rate | January 2026 | Tax Foundation | Matched |
-| `sales_tax_groceries.json` | Grocery tax rate | Unknown | Unknown; 7 rows corrected by hand | Weak |
+| `sales_tax_groceries.json` | Grocery tax rate | January 2026 | Tax Foundation, Facts and Figures 2026, table 31 | Recorded, except the NC local rate and PR |
 | `bordering.json` | Neighbor states | Not applicable | Written by hand | Not applicable |
 
 ## Newer data already available (checked 2026-12-30)
 
-- **BEA:** 2025 price levels were released on December 10, 2026. The app uses 2024. Next release: December 15, 2027.
-- **HUD:** FY 2027 rents and a revised FY 2026 file exist. The app uses the original FY 2026 file.
+- **HUD:** FY 2027 rents are in effect since October 1, 2026. The app still uses the original FY 2026 file. The FY 2027 file could not be brought into the agent session, so the owner must supply it.
 - **Tax Foundation:** sales tax rates for July 2026 exist. The app uses January 2026.
 - **BLS:** 2024 spending data exists. We could not open the 2024 table, so the app uses 2022.
 
@@ -48,7 +47,8 @@ Where each data file came from, how sure we are, and where to get newer data. Fi
 
 ### Price levels
 
-- [BEA regional price parities](https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area). In the [BEA interactive tables](https://apps.bea.gov/itable/iTable.cfm?ReqID=70&step=1), open table **SARPP**. The owner exported it as an Excel file.
+- [BEA regional price parities](https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area). Download [SARPP.zip](https://apps.bea.gov/regional/zip/SARPP.zip); it holds `SARPP_STATE_2008_<year>.csv`. The 2025 values were released on December 10, 2026. We read them from this file and compared all 153 with two other published copies ([FRED](https://fred.stlouisfed.org/release/tables?eid=233639&rid=403) for goods and services, [costoflivingbystate.com](https://costoflivingbystate.com/) and Visual Capitalist for utilities). There were no differences.
+- BEA also revises earlier years with each release. Do not compare a new file with old values from this repo.
 - We use three lines: **2** Goods, **4** Services: Utilities, **5** Services: Other. We leave out all items and rents on purpose.
 - Prices include sales tax. BLS states that the CPI, which BEA uses, [includes sales and excise taxes](https://www.bls.gov/cpi/questions-and-answers.htm).
 - **Puerto Rico is not in the BEA data.** We use the Cost of Living Index (COLI) for San Juan-Bayamón-Caguas, Q3 2026. The [Puerto Rico Institute of Statistics](https://www.estadisticas.pr.gov/en-us/encuestas/indice-de-costo-de-vida) publishes it three times a year. We read the values in [NotiCel, 2026-11-18](https://noticel.com/en/ultima-hora/20261118/articulos-de-supermercado-en-la-zona-metro-son-7-9-mas-caros-que-en-otras-areas-comparables/).
@@ -75,6 +75,7 @@ Where each data file came from, how sure we are, and where to get newer data. Fi
 ### Rent
 
 - [HUD Fair Market Rents](https://www.huduser.gov/portal/datasets/fmr.html), county-level file. Direct links: [FY 2026 original](https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY26_FMRs.xlsx), [FY 2026 revised](https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY26_FMRs_revised.xlsx), [FY 2027](https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx).
+- FY 2027 took effect on [October 1, 2026](https://public-inspection.federalregister.gov/2026-17891.pdf). Some areas keep their FY 2026 rents while HUD reviews them; HUD lists them on the same page.
 - These are 40th-percentile rents that include basic utilities, not median rents. See OPEN_ITEMS.md.
 - The file also supplies county population (`pop2023`), which the ranking filter uses.
 
@@ -82,5 +83,6 @@ Where each data file came from, how sure we are, and where to get newer data. Fi
 
 - [Tax Foundation, state and local sales tax rates](https://taxfoundation.org/data/all/state/sales-tax-rates/) (January 2026) and [midyear 2026](https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/).
 - DC and Puerto Rico were added by hand.
-- **Groceries:** the supplied file showed 0% for seven states that tax groceries (MS, MO, NC, SD, TN, UT, VA). We corrected them from general knowledge. Each has a `Corrected` field. Confirm them with the state revenue department.
+- **Groceries:** [Tax Foundation, Facts and Figures 2026 (PDF)](https://taxfoundation.org/wp-content/uploads/2026/05/TaxFoundation_FactsFigures26-5-28.pdf), table 31, as of January 1, 2026. We compared every state on 2026-12-30. The file that the owner first supplied came from a web search and had errors in eight states.
+- The table shows state rates and mandatory statewide local rates. Other local grocery taxes are not included, except a 2% local rate for North Carolina, which is not confirmed. Virginia's 1% is a [mandatory local tax](https://stripe.com/resources/more/what-is-each-us-states-grocery-tax).
 - These rates do **not** affect the ranking, except the Puerto Rico price conversion.

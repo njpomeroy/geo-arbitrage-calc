@@ -1,0 +1,16 @@
+{
+  "_how": "One entry per data source. 'have' is what the app uses. When today is past 'check_after', follow 'Yearly check' in UPDATING.md, then set 'checked' and the next 'check_after'. tests/docs.test.js prints a reminder for each entry that is due.",
+  "sources": [
+    { "file": "price_levels.json", "have": "BEA 2025", "checked": "2026-12-30", "check_after": "2027-12-15", "look_at": "https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area", "note": "BEA announced December 15, 2027 for the 2026 data." },
+    { "file": "price_levels.json (Puerto Rico)", "have": "COLI Q3 2026", "checked": "2026-12-30", "check_after": "2027-06-20", "look_at": "https://www.estadisticas.pr.gov/en-us/encuestas/indice-de-costo-de-vida", "note": "New values three times a year." },
+    { "file": "hud_2br_rent_2026.json", "have": "HUD FY 2026, original release", "checked": "2026-12-30", "check_after": "2026-10-01", "look_at": "https://www.huduser.gov/portal/datasets/fmr.html", "note": "DUE NOW: FY 2027 is available but not yet installed. HUD releases each fiscal year around September 1." },
+    { "file": "federal_tax.json", "have": "Tax year 2026", "checked": "2026-12-25", "check_after": "2026-11-01", "look_at": "https://www.irs.gov/newsroom", "note": "Look for the tax year 2027 revenue procedure. Not yet checked." },
+    { "file": "state_income_tax.json", "have": "Tax year 2026", "checked": "2026-12-25", "check_after": "2027-02-15", "look_at": "https://taxfoundation.org/data/all/state/", "note": "Also look for rate cuts made during the year." },
+    { "file": "sales_tax_goods.json", "have": "January 2026", "checked": "2026-12-30", "check_after": "2027-02-01", "look_at": "https://taxfoundation.org/data/all/state/sales-tax-rates/", "note": "Skip the July 2026 table; wait for January 2027." },
+    { "file": "sales_tax_groceries.json", "have": "January 2026", "checked": "2026-12-30", "check_after": "2027-06-01", "look_at": "https://taxfoundation.org/data/all/state/", "note": "Tax Foundation 'Facts and Figures', table 'Sales Tax Treatment of Groceries'." },
+    { "file": "property_tax_by_county.json", "have": "2023", "checked": "2026-12-30", "check_after": "2027-03-01", "look_at": "https://taxfoundation.org/data/all/state/", "note": "Update the statewide file at the same time." },
+    { "file": "property_tax_statewide.json", "have": "PropertyShark 2026 report", "checked": "2026-12-30", "check_after": "2027-03-01", "look_at": "https://www.propertyshark.com/mason/info/Property-Taxes/FL/", "note": "" },
+    { "file": "housing_costs.json", "have": "NAIC 2023", "checked": "2026-12-25", "check_after": "2027-06-01", "look_at": "https://content.naic.org", "note": "" },
+    { "file": "spending_profile.json", "have": "BLS 2022", "checked": "2026-12-30", "check_after": "2027-01-15", "look_at": "https://www.bls.gov/cex/", "note": "2024 data exists. The table could not be opened from the agent session." }
+  ]
+}
