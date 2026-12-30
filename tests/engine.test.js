@@ -1,5 +1,5 @@
 const E=require('../script.js'),fs=require('fs');const j=n=>JSON.parse(fs.readFileSync(__dirname+'/../data/'+n+'.json'));
-E.init({federal:j('federal_tax'),stateTax:j('state_income_tax'),prices:j('price_levels'),housing:j('housing_costs'),spending:j('spending_profile'),salesGoods:j('sales_tax_goods'),salesGroc:j('sales_tax_groceries'),propCounty:j('property_tax_by_county'),propState:j('property_tax_statewide'),hud:j('hud_2br_rent_2026')});
+E.init({federal:j('federal_tax'),stateTax:j('state_income_tax'),prices:j('price_levels'),housing:j('housing_costs'),spending:j('spending_profile'),salesGoods:j('sales_tax_goods'),salesGroc:j('sales_tax_groceries'),propCounty:j('property_tax_by_county'),propState:j('property_tax_statewide'),hud:j('hud_2br_rent')});
 let bad=0;const ok=(n,a,b,t=1)=>{const p=Math.abs(a-b)<=t;if(!p)bad++;console.log(p?'ok  ':'FAIL',n,a.toFixed(2),b)};
 const I=o=>({ss:0,pension:0,ira:0,ltcg:0,other:0,roth:0,...o});
 const f=(o,fl,age,n,y=2026)=>E.federalTax(I(o),fl,age,n,y);

@@ -110,9 +110,9 @@ If a new export has a different title, change `SK` in `Engine.init`. A county wi
 
 The engine reads only the rows with `Location_Type: "Statewide"`: `State`, `Effective Rate (%)`, `Median Home Value ($)`. It takes DC from the county file.
 
-## hud_2br_rent_2026.json
+## hud_2br_rent.json
 
-One row per county, or per town in New England. The engine reads `state_code`, `county`, `fmr_2br` and `pop2023`. It combines towns into a county average, weighted by population. It matches county names after it removes accents, spaces and periods. It ignores AS, GU, MP and VI.
+One row per county, or per town in New England. The engine reads `state_code`, `county`, `fmr_2br` and `pop`. It combines towns into a county average, weighted by population. It matches county names after it removes accents, spaces and periods. It ignores AS, GU, MP and VI.
 
 ## sales_tax_goods.json and sales_tax_groceries.json
 

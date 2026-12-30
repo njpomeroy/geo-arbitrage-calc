@@ -23,6 +23,7 @@ A static web page that answers one question: **after taxes and housing, how much
 | `tests/engine.test.js` | Hand-worked tax cases and range checks |
 | `tests/docs.test.js` | Fails when these docs no longer match the code or data |
 | `tools/convert_bea.py` | Converts the BEA download into `data/price_levels.json` |
+| `tools/convert_hud.py` | Converts the HUD Excel file into `data/hud_2br_rent.json` |
 | `docs/agents/` | The detail behind this map |
 | `docs/agents/freshness.json` | What data we have and when to look for newer data |
 

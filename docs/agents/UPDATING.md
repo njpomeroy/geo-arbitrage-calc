@@ -49,22 +49,12 @@ Also check for state rate cuts during the year. In 2026, several states made the
 
 ### HUD rents
 
-Use the county-level Excel file. HUD changes the column names, so check them first:
+1. Download "County Level Data" for the new fiscal year from https://www.huduser.gov/portal/datasets/fmr.html. If your session cannot reach HUD, ask the owner to download the file and attach it.
+2. Run `python3 tools/convert_hud.py <file>`. It checks the number of rows, the states and the range of the rents.
+3. If the script stops at a column name, HUD changed its layout. Compare the header row with the names in the script.
+4. Change the fiscal year in DATA_SOURCES.md and `freshness.json`.
 
-| JSON field | FY 2027 column |
-|---|---|
-| `state_code` | `stusps` |
-| `state` | `state` |
-| `hud_area_code`, `hud_area_name` | same names |
-| `county` | `countyname` |
-| `town_name` | `county_town_name` (blank = `null`) |
-| `metro`, `fips` | same names |
-| `pop2023` | `pop2024` |
-| `fmr_2br` | `fmr_2` |
-
-The FY 2027 file has 4,764 rows, the same number as FY 2026. States and counties are in the same order. Cache County, UT must show $1,265 and Clark County, NV $1,686.
-
-If you rename the JSON file or the population field, change `FILES` and `Engine.init` in `script.js`, both tests and the docs.
+If HUD revises a year after the first release, use the revised file.
 
 ### Puerto Rico prices
 

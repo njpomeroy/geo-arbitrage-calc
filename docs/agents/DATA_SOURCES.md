@@ -16,14 +16,13 @@ Where each data file came from, how sure we are, and where to get newer data. Fi
 | `housing_costs.json` | Insurance, maintenance | Insurance 2023 | NAIC, through a secondary site | Recorded |
 | `property_tax_by_county.json` | County tax rate and home value | 2023 | Tax Foundation | Named in the file |
 | `property_tax_statewide.json` | State tax rate and home value | Probably 2024 | PropertyShark 2026 report | Matched |
-| `hud_2br_rent_2026.json` | County 2-bedroom rent | FY 2026, original release | HUD Fair Market Rents | Matched |
+| `hud_2br_rent.json` | County 2-bedroom rent | FY 2027; population 2024 | HUD Fair Market Rents | Recorded |
 | `sales_tax_goods.json` | Combined sales tax rate | January 2026 | Tax Foundation | Matched |
 | `sales_tax_groceries.json` | Grocery tax rate | January 2026 | Tax Foundation, Facts and Figures 2026, table 31 | Recorded, except the NC local rate and PR |
 | `bordering.json` | Neighbor states | Not applicable | Written by hand | Not applicable |
 
 ## Newer data already available (checked 2026-12-30)
 
-- **HUD:** FY 2027 rents are in effect since October 1, 2026. The app still uses the original FY 2026 file. The FY 2027 file could not be brought into the agent session, so the owner must supply it.
 - **Tax Foundation:** sales tax rates for July 2026 exist. The app uses January 2026.
 - **BLS:** 2024 spending data exists. We could not open the 2024 table, so the app uses 2022.
 
@@ -74,10 +73,10 @@ Where each data file came from, how sure we are, and where to get newer data. Fi
 
 ### Rent
 
-- [HUD Fair Market Rents](https://www.huduser.gov/portal/datasets/fmr.html), county-level file. Direct links: [FY 2026 original](https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY26_FMRs.xlsx), [FY 2026 revised](https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY26_FMRs_revised.xlsx), [FY 2027](https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx).
-- FY 2027 took effect on [October 1, 2026](https://public-inspection.federalregister.gov/2026-17891.pdf). Some areas keep their FY 2026 rents while HUD reviews them; HUD lists them on the same page.
+- [HUD Fair Market Rents](https://www.huduser.gov/portal/datasets/fmr.html), county-level file. The app uses the [FY 2027 file](https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx), which the owner downloaded on 2026-12-30. Its keys match the file on HUD's site.
+- FY 2027 took effect on [October 1, 2026](https://public-inspection.federalregister.gov/2026-17891.pdf). Some areas keep their FY 2026 rents while HUD reviews them; HUD lists them on the same page. We use the FY 2027 value for these areas too.
 - These are 40th-percentile rents that include basic utilities, not median rents. See OPEN_ITEMS.md.
-- The file also supplies county population (`pop2023`), which the ranking filter uses.
+- The file also supplies county population (`pop`), which the ranking filter uses.
 
 ### Sales tax
 

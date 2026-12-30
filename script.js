@@ -55,8 +55,8 @@ const Engine = (() => {
     const add = (o, k, v, w) => { (o[k] = o[k] || [0, 0]); o[k][0] += v * w; o[k][1] += w; };
     raw.hud.forEach(r => {
       if (!r.fmr_2br) return;
-      const w = r.pop2023 || 1, pk = r.state_code + '|' + norm(r.county);
-      pop[pk] = (pop[pk] || 0) + (r.pop2023 || 0);
+      const w = r.pop || 1, pk = r.state_code + '|' + norm(r.county);
+      pop[pk] = (pop[pk] || 0) + (r.pop || 0);
       add(rent, r.state_code + '|' + norm(r.county), r.fmr_2br, w); add(rentSt, r.state_code, r.fmr_2br, w);
     });
     const avg = a => a ? Math.round(a[0] / a[1]) : null;
@@ -313,7 +313,7 @@ if (typeof document !== 'undefined') (() => {
 
   const FILES = { federal: 'federal_tax', stateTax: 'state_income_tax', prices: 'price_levels', housing: 'housing_costs',
     spending: 'spending_profile', salesGoods: 'sales_tax_goods', salesGroc: 'sales_tax_groceries',
-    propCounty: 'property_tax_by_county', propState: 'property_tax_statewide', hud: 'hud_2br_rent_2026' };
+    propCounty: 'property_tax_by_county', propState: 'property_tax_statewide', hud: 'hud_2br_rent' };
   const STREAM_LABEL = { ss: 'Social Security', pension: 'Pension', ira: 'IRA / 401(k)', ltcg: 'Long-term gains', other: 'Other taxable', roth: 'Roth' };
   const NUM = ['age', 'retireYear', 'endAge', 'singleYear', 'ssKeep', 'homeValue', 'rent', 'spend'];
   const SEL = ['status', 'holders', 'tenure'];

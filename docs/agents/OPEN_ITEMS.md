@@ -10,8 +10,7 @@ Known gaps, in order of effect. Delete an item when it is fixed, and add new one
   node -e "const s=require('./data/state_income_tax.json').states;for(const k in s)if((s[k].check||[]).length)console.log(k+': '+s[k].check.join('; '))"
   ```
 
-- **FY 2027 HUD rents are not installed.** The app uses FY 2026. The county file is ready to convert when the owner supplies it. See UPDATING.md.
-- **Other old data years.** Newer sales tax and BLS data exists. See DATA_SOURCES.md.
+- **Old data years.** Newer sales tax and BLS data exists. See DATA_SOURCES.md.
 - **Puerto Rico healthcare price (68.7).** We think that it covers medical visits and medicines, not insurance premiums. With 100 in its place, Puerto Rico falls many places in the ranking (from 21 to 34 with the 2024 BEA data).
 - **Puerto Rico prices** are for metro San Juan and are applied to all municipios. Its insurance is a US average.
 - **Renters may pay utilities twice.** HUD rents include basic utilities, and the spending profile also has a Utilities category. This affects the "typical lifestyle" comparison and the price index weights for renters. Not yet examined.
