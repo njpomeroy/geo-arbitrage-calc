@@ -11,7 +11,8 @@ Live site: https://www.latebutfire.com/geo-arbitrage-calc/
 | `index.html` | Page and styles |
 | `script.js` | Part 1: tax and cost engine. Part 2: page code |
 | `data/` | All tax rules, prices and costs (JSON) |
-| `tests/engine.test.js` | Hand-worked tax cases and range checks |
+| `tests/` | Tax engine tests, and a test that the docs are up to date |
+| `AGENTS.md`, `docs/agents/` | Map of the project for AI agents: data sources, schemas, engine, design |
 
 There is no build step and no back end.
 
@@ -24,7 +25,8 @@ The page loads its data over HTTP, so opening `index.html` directly does not wor
 
 ## Test
 
-Run `node tests/engine.test.js`. The last test line must say `failures: 0`.
+- `node tests/engine.test.js` must print `failures: 0`.
+- `node tests/docs.test.js` must print `docs match`.
 
 ## Deploy
 
@@ -32,7 +34,7 @@ Upload `index.html`, `script.js` and `data/` to the `geo-arbitrage-calc` folder 
 
 ## Update the data
 
-Edit the files in `data/`. The script does not change. Sources are in the `_source` fields where a file has them.
+Follow [docs/agents/UPDATING.md](docs/agents/UPDATING.md). Sources are in [docs/agents/DATA_SOURCES.md](docs/agents/DATA_SOURCES.md).
 
 - `state_income_tax.json`: each `check` list names rules that are not yet confirmed. The app shows them. Delete an item after you confirm it.
 - `price_levels.json`: BEA price levels, which already include sales tax. Puerto Rico uses the Cost of Living Index for metro San Juan.
