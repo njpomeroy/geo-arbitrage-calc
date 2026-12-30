@@ -8,9 +8,9 @@ Last full review: 2026-12-30.
 
 A static web page that answers one question: **after taxes and housing, how much money does a retiree have left each month to live on, at home and in other places?** It covers US counties, the 50 states, DC and Puerto Rico.
 
-- Live site: https://www.latebutfire.com/geo-arbitrage-calc/
+- Site: https://njpomeroy.github.io/geo-arbitrage-calc/ (GitHub Pages, from the `main` branch, root folder; works only while Pages is on). The earlier host, latebutfire.com on DreamHost, was cancelled in December 2026
 - Stack: HTML, CSS and plain JavaScript. No framework, build step, package manager, back end or API key.
-- A push to this repo does **not** update the live site. The owner uploads the files by hand.
+- While Pages is on, a push to `main` **updates the public site**. Run both tests first. Every file in this repo is then public, so do not add personal data or keys.
 
 ## Where things are
 
@@ -24,6 +24,7 @@ A static web page that answers one question: **after taxes and housing, how much
 | `tests/docs.test.js` | Fails when these docs no longer match the code or data |
 | `tools/convert_bea.py` | Converts the BEA download into `data/price_levels.json` |
 | `tools/convert_hud.py` | Converts the HUD Excel file into `data/hud_2br_rent.json` |
+| `.nojekyll` | Tells GitHub Pages to publish the files unchanged |
 | `docs/agents/` | The detail behind this map |
 | `docs/agents/freshness.json` | What data we have and when to look for newer data |
 

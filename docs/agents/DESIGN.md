@@ -60,7 +60,7 @@ Unconfirmed state rules stay open in "Line by line". Do not fold them away.
 
 ## Visual and technical choices
 
-- **Plain files.** The owner uploads them to shared hosting, so there is no build step. All CSS is in `index.html`. The earlier Tailwind CDN link was removed because it is not for production use.
+- **Plain files.** GitHub Pages serves them unchanged, so there is no build step. All CSS is in `index.html`. The earlier Tailwind CDN link was removed because it is not for production use.
 - **Relative data paths**, so the app works in any folder.
 - **Font:** Atkinson Hyperlegible Next, from Google Fonts, with a system fallback. It was designed for easy reading, which suits older users. Text is 17 px or close to it.
 - **Color:** white for questions, deep indigo for the month column and the answer. Blue is tax, orange is housing and green is money to live on, in every view.

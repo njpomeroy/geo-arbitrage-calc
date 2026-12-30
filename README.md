@@ -2,7 +2,7 @@
 
 Shows how much living money a retirement income leaves each month, after taxes and housing, in any US county or state and in Puerto Rico.
 
-Live site: https://www.latebutfire.com/geo-arbitrage-calc/
+Site: https://njpomeroy.github.io/geo-arbitrage-calc/ (GitHub Pages; works only while Pages is on for this repo)
 
 ## Files
 
@@ -31,7 +31,9 @@ The page loads its data over HTTP, so opening `index.html` directly does not wor
 
 ## Deploy
 
-Upload `index.html`, `script.js` and `data/` to the `geo-arbitrage-calc` folder on the web host.
+GitHub Pages publishes the `main` branch from the root folder. In the repo, open Settings, then Pages, and choose "Deploy from a branch", `main`, `/ (root)`. After that, each push updates the site.
+
+The site is public, even when the repo is private. This includes the docs and tests in this repo. A private repo needs a paid GitHub plan for Pages.
 
 ## Update the data
 
