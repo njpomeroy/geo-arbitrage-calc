@@ -441,7 +441,7 @@ if (typeof document !== 'undefined') (() => {
       const bad = problem(s);
       if (bad) { if (s !== view) { view = s; render(); } showProblem(bad); return; }
     }
-    showProblem(null);
+    showProblem(null); $('home').value = places[0]; $('addPlace').value = '';
     view = to; reached = Math.max(reached, Math.min(5, to)); if (to === 6) { done = true; reached = 5; focus = null; tab('split'); }
     if (record) try { history.pushState({ view }, ''); } catch { /* some frames block history */ }
     render(); scrollTo(0, 0);
@@ -474,7 +474,8 @@ if (typeof document !== 'undefined') (() => {
     $('planD').textContent = `Retired from ${d.retireYear}, planned to age ${d.endAge}` + (p.status === 'married' ? ', filing jointly the whole time.' : '.');
     $('incomeD').textContent = `${money(EXAMPLE.ss + EXAMPLE.ira + EXAMPLE.ltcg)} a year: ${money(EXAMPLE.ss)} Social Security, ${money(EXAMPLE.ira)} from an IRA and ${money(EXAMPLE.ltcg)} in long-term gains. This is only an example.`;
     document.querySelector('[data-mine=income]').classList.toggle('years', $('useYears').checked);
-    $('incomeSum').textContent = `Total: ${money(Engine.STREAMS.reduce((a, s) => a + p[s].amount, 0))} a year`;
+    const total = Engine.STREAMS.reduce((a, s) => a + p[s].amount, 0);
+    $('incomeSum').textContent = `Total: ${money(total)} a year, or ${money(total / 12)} a month`;
     $('spendD').textContent = `${money(r.typical)} per month in ${home.name}. National survey of households aged 65+ (BLS, 2022), adjusted to local prices.`;
     if (view === 5) {
       if (mode.places === 'd') places = [places[0], ...suggest(p, home)];
@@ -487,6 +488,8 @@ if (typeof document !== 'undefined') (() => {
     [tax, h, Math.max(0, r.left)].forEach((x, i) => { col[i].style.flexGrow = x / sum; });
     $('mIn').textContent = money(r.gross); $('mTax').textContent = '−' + money(tax); $('mHouse').textContent = '−' + money(h); $('mLeft').textContent = r.gross ? money(r.left) : '–';
     if (!r.gross) { col.forEach(c => { c.style.flexGrow = 0; }); $('mNote').textContent = 'Enter an income to see what is left.'; return; }
+    $('mNote').classList.toggle('short', !!r.gross && r.left < 0);
+    if (r.left < 0) { $('mNote').textContent = 'Taxes and housing cost more than this income. Check that each amount is per year, not per month.'; return; }
     const used = [['income', 'example income'], ['home', own ? 'typical home value' : 'typical rent'], ['plan', 'simple timeline']].filter(x => mode[x[0]] === 'd').map(x => x[1]);
     $('mNote').textContent = `In ${home.name}.` + (used.length ? ` Uses the ${used.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : ' Uses your own numbers.');
   }
@@ -684,32 +687,49 @@ if (typeof document !== 'undefined') (() => {
   });
 
   /* ---------- Place search ---------- */
+  const words = t => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' ').split(' ').filter(Boolean);
+  function matches(text) {                         // every word must be in the place name or the state name
+    const q = words(text), first = q.join(' ');
+    if (first.length < 2) return [];
+    return Engine.data.places.map(x => [x, words(x.id + ' ' + Engine.STATE_NAMES[x.st]).join(' ')])
+      .filter(([, t]) => q.every(w => (' ' + t).includes(' ' + w))).sort((a, b) => b[1].startsWith(first) - a[1].startsWith(first)).map(x => x[0]);
+  }
+  const NO_MATCH = 'No match. Type the county name, not the city.';
+  /* The list stays open and the text stays in the box when the box loses focus. A phone removes the focus when
+     its keyboard closes, often before the tap on the list arrives. A tap elsewhere or Tab closes the list. */
   function search(input, list, pick) {
     let items = [], at = -1;
     const close = () => { list.hidden = true; items = []; at = -1; input.setAttribute('aria-expanded', 'false'); };
     const draw = () => {
-      list.innerHTML = items.map((x, i) => `<li role="option" data-i="${i}" aria-selected="${i === at}">${esc(x.id)}</li>`).join('');
-      list.hidden = !items.length; input.setAttribute('aria-expanded', String(!!items.length));
+      list.innerHTML = items.map((x, i) => `<li role="option" data-i="${i}" aria-selected="${i === at}">${esc(x.id)}</li>`).join('') || `<li class="none">${NO_MATCH}</li>`;
+      list.hidden = false; input.setAttribute('aria-expanded', 'true');
     };
     input.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
-      if (q.length < 2) return close();
-      const m = Engine.data.places.filter(x => x.id.toLowerCase().includes(q));
-      m.sort((a, b) => b.id.toLowerCase().startsWith(q) - a.id.toLowerCase().startsWith(q));
-      items = m.slice(0, 40); at = -1; draw();
+      $('error').textContent = '';
+      if (input.value.trim().length < 2) return close();
+      items = matches(input.value).slice(0, 40); at = -1; draw();
+      if (matchMedia('(pointer: coarse)').matches) input.scrollIntoView({ block: 'start' });      // room for the list above the phone keyboard
     });
-    const choose = i => { const x = items[i]; close(); if (x) pick(x.id); };
+    const choose = i => { const x = items[i]; if (x) { close(); pick(x.id); } };
     input.addEventListener('keydown', e => {
+      if (e.key === 'Escape' || e.key === 'Tab') return close();
+      if (e.key === 'Enter' && input.value.trim() && input.value !== places[0]) { e.preventDefault(); return choose(Math.max(0, at)); }
       if (!items.length) return;
       if (e.key === 'ArrowDown') { at = Math.min(at + 1, items.length - 1); draw(); e.preventDefault(); }
       else if (e.key === 'ArrowUp') { at = Math.max(at - 1, 0); draw(); e.preventDefault(); }
-      else if (e.key === 'Enter') { choose(Math.max(0, at)); e.preventDefault(); }
-      else if (e.key === 'Escape') close();
       const el = list.children[at]; if (el) el.scrollIntoView({ block: 'nearest' });
     });
-    list.addEventListener('pointerdown', e => e.preventDefault());           // keep the focus, so that a phone can scroll the list
-    list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) choose(+li.dataset.i); });
-    input.addEventListener('blur', () => { close(); input.value = input === $('home') ? places[0] : ''; });
+    list.addEventListener('mousedown', e => e.preventDefault());
+    list.addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (li) choose(+li.dataset.i); });
+    document.addEventListener('pointerdown', e => { if (!input.parentElement.contains(e.target)) close(); });
+  }
+  // Text that is typed but not selected: use it when it can mean one place only. Returns a problem, or null.
+  function useTyped(id, pick) {
+    const text = $(id).value.trim();
+    if (!text || (id === 'home' && text === places[0])) return null;
+    const m = matches(text), exact = m.filter(x => words(x.id).join() === words(text).join()), one = exact[0] || (m.length === 1 && m[0]);
+    if (!one) return [m.length ? `Select a place from the list for "${text}".` : NO_MATCH, id];
+    return pick(one.id) || null;
   }
   // Returns a message for the user
   function addPlace(id) {
@@ -753,11 +773,17 @@ if (typeof document !== 'undefined') (() => {
       $('error').textContent = '';
       clearTimeout(timer); timer = setTimeout(render, 120);
     });
-    form.addEventListener('submit', e => { e.preventDefault(); clearTimeout(timer); go(done ? 6 : view + 1); });
+    const pickHome = id => { places = [id, ...places.slice(1).filter(x => x !== id)]; $('home').value = id; render(); };
+    const pickPlace = id => { $('addPlace').value = ''; const m = addPlace(id); if (m.includes('now on')) return null; $('error').textContent = m; return [m, 'addPlace']; };
+    form.addEventListener('submit', e => {
+      e.preventDefault(); clearTimeout(timer);
+      const bad = view === 1 ? useTyped('home', pickHome) : view === 5 && mode.places === 'm' ? useTyped('addPlace', pickPlace) : null;
+      if (bad) showProblem(bad); else go(done ? 6 : view + 1);
+    });
     $('back').addEventListener('click', () => go(view - 1));
     $('skip').addEventListener('click', () => go(6));
-    search($('home'), $('homeList'), id => { places = [id, ...places.slice(1).filter(x => x !== id)]; $('home').value = id; render(); });
-    search($('addPlace'), $('addList'), id => { $('addPlace').value = ''; const m = addPlace(id); $('error').textContent = m.includes('now on') ? '' : m; });
+    search($('home'), $('homeList'), pickHome);
+    search($('addPlace'), $('addList'), pickPlace);
     ['fLevel', 'fRegion', 'fPop', 'fNoTax', 'fPrice', 'fSearch'].forEach(i => $(i).addEventListener('input', () => { shown = 50; if (last) renderExplore(); }));
     $('more').addEventListener('click', () => { shown += 100; renderExplore(); });
     $('share').addEventListener('click', async () => {

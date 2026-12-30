@@ -44,6 +44,7 @@ The page has two views. `view` in `script.js` is 1 to 5 for a question, and 6 fo
 - Own money fields start empty, so that example money does not stay in by mistake.
 - The page always says which defaults are in use, in the questions and in the results. The income is called an example because it has no source.
 - The user can skip to the results at any time. "Change" in the results opens one question and then returns.
+- **Place search:** the list and the typed text stay when the box loses focus. An earlier version erased them, and on a phone the keyboard closes before the tap arrives, so nothing was added. The search accepts words in any order and full state names. It says so when nothing matches. "Continue" adds typed text if it can mean only one place.
 - **The month column** shows one month of income with tax and housing taken out. It changes with each answer. On a phone it is a thin bar at the top.
 - **Suggestions** are the counties with the most living money in the home state, in a neighboring state and in the country. The limit is 100,000 people, because a lower limit gave very small, very cheap counties. Every state has such a county. Puerto Rico is left out because its prices come from a different source.
 
