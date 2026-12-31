@@ -68,7 +68,7 @@ General rules:
 
 **`social_security` keys:** `taxed` (same as federal), `credit` with `fade_start` and `fade_rate` (Utah), `exempt_age`, `min_age`, `agi_max`, `agi_fade`, `max_share_above` (Connecticut), `step_fade` (Minnesota).
 
-Example (Colorado): `"retirement": [{"streams": ["pension","ira"], "caps": [[55,20000],[65,24000]], "reduce_by": "taxable_ss"}]`
+Example (Colorado): `"retirement": [{"streams": ["pension","ira","annuity"], "caps": [[55,20000],[65,24000]], "reduce_by": "taxable_ss"}]`
 
 ## price_levels.json
 
@@ -124,4 +124,4 @@ One row per county, or per town in New England. The engine reads `state_code`, `
 
 ## bordering.json
 
-`{ "UT": ["AZ", ...] }`. It drives the "Home state and neighbors" filter only.
+`{ "UT": ["AZ", ...] }`. It drives the "Home state and neighbors" filter and the suggested place in a neighboring state. Without it, both skip the neighbors.

@@ -25,7 +25,7 @@ An extra IRA dollar can make up to 85 cents of Social Security taxable, and can 
 
 ## Annuities
 
-`annuity` is a contract bought with after-tax money. The federal return taxes it like `other`. Nine places let it share the pension exclusion: CO, CT, GA, KY, LA, MI, NJ, RI and SC. In MI and SC this starts at 65. Everywhere else it is regular income. An annuity inside an IRA or an employer plan belongs in `ira` or `pension`.
+`annuity` is a contract bought with after-tax money. The federal return taxes it like `other`. Nine places let it share the pension exclusion: CO, CT, GA, KY, LA, MI, NJ, RI and SC. In MI and SC this starts at 65 (`min_age_for`). Everywhere else it is regular income. An annuity inside an IRA or an employer plan belongs in `ira` or `pension`.
 
 ## Exported functions
 
@@ -66,3 +66,6 @@ These are not in the JSON files:
 2. If you need a new key, add it to `stateTax` and to DATA_SCHEMAS.md.
 3. Work one case by hand and add it to `tests/engine.test.js`.
 4. Add anything unconfirmed to the state's `check` list.
+5. Change `pension_rule` and `annuity_rule` too, because the page shows them.
+
+To add an income source, see [PAGE.md](PAGE.md).

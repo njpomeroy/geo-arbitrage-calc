@@ -17,6 +17,10 @@ for (const [n, t] of [['DATA_SOURCES.md', sources], ['DATA_SCHEMAS.md', schemas]
 // Every engine export is documented
 Object.keys(E).forEach(k => need(engine.includes('`' + k), `ENGINE.md does not describe ${k}`));
 
+// Every function in the page code is in the page map
+const page = read(D + 'PAGE.md'), part2 = read('script.js').split('PART 2: PAGE')[1];
+[...part2.matchAll(/^  (?:async )?function (\w+)|^  const (\w+) = (?:\([^)]*\)|\w+) =>/gm)].map(m => m[1] || m[2]).forEach(f => need(page.includes('`' + f + '`'), `PAGE.md does not describe ${f}`));
+
 // Every key used in the state rules is documented
 const st = JSON.parse(read('data/state_income_tax.json')).states, keys = new Set();
 Object.values(st).forEach(s => {

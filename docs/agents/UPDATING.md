@@ -36,7 +36,7 @@ Also check for state rate cuts during the year. In 2026, several states made the
 5. Compare the state ranking before and after. The test prints it. Find the reason for each large move.
 6. Open the page in a browser and check the console.
 7. Update the docs and `index.html` where they name a year, then run `node tests/docs.test.js`.
-8. Commit. The owner then uploads the changed files.
+8. Commit and push to `main`. GitHub Pages then updates the public site.
 
 ## Recipes
 
@@ -74,4 +74,8 @@ Leave `add_sales_tax` as `true`. Update the quarter in `note`, in `_puerto_rico`
 
 1. Update the brackets, deductions and exemptions from the Tax Foundation table.
 2. For each state, confirm the retirement rules with the state revenue department.
-3. Delete the `check` items that you confirmed. Add new ones for what you could not confirm.
+3. Update the pension limits that rise each year: LA, ME, MD, MI and RI. For 2027, also check Georgia ($70,000 at 65+).
+4. Check if a purchased annuity still shares the pension exclusion in CO, CT, GA, KY, LA, MI, NJ, RI and SC, and if other states now allow it.
+5. Change `retirement`, `pension_rule`, `annuity_rule` and `rule_sources` together. The page shows the two texts, so they must agree with the rule.
+6. Change the "Checked" date above the state rules table in `index.html`, and the section in DATA_SOURCES.md.
+7. Delete the `check` items that you confirmed. Add new ones for what you could not confirm.
