@@ -23,6 +23,10 @@ Then, for each place:
 
 An extra IRA dollar can make up to 85 cents of Social Security taxable, and can push gains out of the 0% bracket. Calculate the whole return again for each scenario. Do not add up separate rates per source.
 
+## Annuities
+
+The owner asked to treat annuities as regular income. The full `annuity` amount is taxed like `other`, and no state pension exclusion applies. To give annuities an exclusion, add `annuity` to the `streams` list of a state rule, after a source confirms it.
+
 ## Exported functions
 
 | Name | Purpose |

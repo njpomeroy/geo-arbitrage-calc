@@ -36,7 +36,7 @@ The page has two views. `view` in `script.js` is 1 to 5 for a question, and 6 fo
 |---|---|---|
 | 1. Home | Median home value, or HUD 2-bedroom rent, for the place | Home value or rent |
 | 2. Household | Retired now, plan to age 90, joint filing the whole time | Retirement year, end age, income owner, loss of a spouse |
-| 3. Income | Example: $36,000 Social Security, $30,000 IRA, $10,000 gains | Amounts; more sources and start years open on request |
+| 3. Income | Example: $36,000 Social Security, $30,000 IRA, $10,000 gains | Social Security, IRA, Roth and long-term gains are always visible. Pension, annuities and other income open on request, and so do start years |
 | 4. Living costs | Typical household aged 65+ (BLS), at local prices | Monthly amount |
 | 5. Places | Three suggestions, see below | Any five counties or states |
 

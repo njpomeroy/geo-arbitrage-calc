@@ -213,10 +213,11 @@ footer{color:var(--mute);font-size:.94rem;margin-top:22px}
       <div class="stream cap" aria-hidden="true"><span></span><span>Per year</span><span>Starts in</span></div>
       <div class="stream"><label for="ss">Social Security<small>Combined, if you are married</small></label><div class="usd"><input id="ss" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="ssStart" type="number" inputmode="numeric" aria-label="Social Security start year"></div>
       <div class="stream"><label for="ira">IRA or 401(k)<small>Traditional withdrawals</small></label><div class="usd"><input id="ira" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="iraStart" type="number" inputmode="numeric" aria-label="IRA or 401(k) start year"></div>
-      <div class="stream"><label for="pension">Pension<small></small></label><div class="usd"><input id="pension" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="pensionStart" type="number" inputmode="numeric" aria-label="Pension start year"></div>
-      <details class="more" id="moreIncome"><summary>More sources: Roth, gains, wages, rental</summary>
       <div class="stream"><label for="roth">Roth<small>Not taxed</small></label><div class="usd"><input id="roth" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="rothStart" type="number" inputmode="numeric" aria-label="Roth start year"></div>
       <div class="stream"><label for="ltcg">Long-term gains<small>From a taxable account</small></label><div class="usd"><input id="ltcg" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="ltcgStart" type="number" inputmode="numeric" aria-label="Long-term gains start year"></div>
+      <details class="more" id="moreIncome"><summary>More sources: pension, annuities, wages, rental</summary>
+      <div class="stream"><label for="pension">Pension<small>From a former employer</small></label><div class="usd"><input id="pension" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="pensionStart" type="number" inputmode="numeric" aria-label="Pension start year"></div>
+      <div class="stream"><label for="annuity">Annuities<small>Taxed as regular income</small></label><div class="usd"><input id="annuity" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="annuityStart" type="number" inputmode="numeric" aria-label="Annuities start year"></div>
       <div class="stream"><label for="other">Wages, rental, other<small>Taxed as regular income</small></label><div class="usd"><input id="other" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="otherStart" type="number" inputmode="numeric" aria-label="Wages, rental, other start year"></div></details>
       <label class="check f"><input id="useYears" type="checkbox"><span>Some income starts in a later year</span></label>
       <p id="incomeSum" class="lab"></p>
@@ -308,6 +309,7 @@ footer{color:var(--mute);font-size:.94rem;margin-top:22px}
     <div class="method"><details class="fold"><summary>How the numbers are made</summary>
       <ul>
         <li><b>Federal tax:</b> 2026 brackets, standard and age 65+ deductions, the $6,000 senior deduction through 2028, and capital gains stacked on top of other income. The taxable part of Social Security follows the IRS worksheet, so an IRA withdrawal or a gain can make more of it taxable.</li>
+        <li><b>Annuities:</b> the full amount is taxed as regular income, federal and state. State pension exclusions are not applied, although some states may allow them. If part of your payment returns your own after-tax money, enter that part under Roth, because it is not taxed.</li>
         <li><b>State tax:</b> 2026 brackets and each state's own rules for Social Security, pensions, IRA/401(k) withdrawals and gains. Rules that are not confirmed are listed with each place.</li>
         <li><b>Owning:</b> property tax, homeowner insurance, and maintenance at 1% of home value per year. Mortgage payments and home equity are not included.</li>
         <li><b>Renting:</b> rent and renter's insurance.</li>

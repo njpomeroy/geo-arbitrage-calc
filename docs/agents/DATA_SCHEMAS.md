@@ -23,7 +23,7 @@ General rules:
 
 ## state_income_tax.json
 
-`states.<code>` holds one rule set. `rates: null` means no income tax. Income types are `ss`, `pension`, `ira`, `ltcg`, `other`, `roth`.
+`states.<code>` holds one rule set. `rates: null` means no income tax. Income types are `ss`, `ira`, `roth`, `ltcg`, `pension`, `annuity`, `other`. `annuity` is taxed like `other`.
 
 | Key | Meaning |
 |---|---|

@@ -1,7 +1,7 @@
 const E=require('../script.js'),fs=require('fs');const j=n=>JSON.parse(fs.readFileSync(__dirname+'/../data/'+n+'.json'));
 E.init({federal:j('federal_tax'),stateTax:j('state_income_tax'),prices:j('price_levels'),housing:j('housing_costs'),spending:j('spending_profile'),salesGoods:j('sales_tax_goods'),salesGroc:j('sales_tax_groceries'),propCounty:j('property_tax_by_county'),propState:j('property_tax_statewide'),hud:j('hud_2br_rent')});
 let bad=0;const ok=(n,a,b,t=1)=>{const p=Math.abs(a-b)<=t;if(!p)bad++;console.log(p?'ok  ':'FAIL',n,a.toFixed(2),b)};
-const I=o=>({ss:0,pension:0,ira:0,ltcg:0,other:0,roth:0,...o});
+const I=o=>({ss:0,pension:0,ira:0,ltcg:0,annuity:0,other:0,roth:0,...o});
 const f=(o,fl,age,n,y=2026)=>E.federalTax(I(o),fl,age,n,y);
 // hand-worked
 ok('SS only joint: 0',f({ss:30000},'married',67,2).tax,0);
@@ -31,6 +31,9 @@ ok('UT 100k',s('UT',{ira:100000},'married',67,2),4450-1303.54);
 ok('NY one holder: 60000-20000-16050=23950',s('NY',{ira:60000},'married',67,2,1),.039*17150+.044*6450+.0515*350);
 ok('NM SS exempt',s('NM',{ss:40000},'married',67,2),0);
 ok('CA 60k: 48920',s('CA',{ira:60000},'married',67,2),.01*22158+.02*(48920-22158)-306-306);
+// Annuities are regular income: same tax as "other" everywhere, and no pension exclusion
+for(const st of Object.keys(E.STATE_NAMES)){const t=k=>E.incomeTax(st,I({ss:30000,ltcg:5000,[k]:40000}),'married',67,2,2,2026).tax;ok('annuity = other '+st,t('annuity'),t('other'),.01)}
+ok('annuity gets no IL pension exclusion',+(s('IL',{annuity:60000},'married',67,2)>s('IL',{pension:60000},'married',67,2)),1,0);
 let n=0;for(const st of Object.keys(E.STATE_NAMES))for(const fl of['married','single'])for(const age of[58,67])for(const o of[{},{ss:30000},{ira:50000},{ss:40000,ira:40000,ltcg:20000,pension:20000,other:5000,roth:9000},{ltcg:400000,ira:300000}]){
  const F=E.incomeTax(st,I(o),fl,age,fl=='single'?1:2,2,2026),g=Object.values(o).reduce((a,b)=>a+b,0);n++;
  const sum=Object.values(F.state.by).reduce((a,b)=>a+b,0);

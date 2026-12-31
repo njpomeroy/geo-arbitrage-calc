@@ -21,7 +21,7 @@ const Engine = (() => {
     WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',PR:'Puerto Rico'
   };
   const ABBR = Object.fromEntries(Object.entries(STATE_NAMES).map(([a, n]) => [n, a]));
-  const STREAMS = ['ss', 'pension', 'ira', 'ltcg', 'other', 'roth'];
+  const STREAMS = ['ss', 'ira', 'roth', 'ltcg', 'pension', 'annuity', 'other'];
   const D = {};                       // parsed data
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const pctNum = s => (parseFloat(String(s).replace(/[^0-9.]/g, '')) || 0) / 100;
@@ -99,7 +99,7 @@ const Engine = (() => {
   /* ---------- Federal tax for one year ---------- */
   function federalTax(inc, filing, age, persons, year) {
     const F = D.fed, S = F.social_security;
-    const nonSS = inc.pension + inc.ira + inc.ltcg + inc.other;      // Roth is never counted
+    const nonSS = inc.pension + inc.ira + inc.ltcg + inc.annuity + inc.other;      // Roth is never counted
     // Taxable part of Social Security (IRS Pub. 915 worksheet)
     const prov = nonSS + inc.ss / 2, b1 = S.base[filing], b2 = S.second[filing];
     let taxSS = 0;
@@ -121,8 +121,8 @@ const Engine = (() => {
     const niit = F.niit.rate * Math.min(inc.ltcg, Math.max(0, agi - F.niit.threshold[filing]));
 
     // Share the ordinary tax among the streams in proportion to their taxable amounts
-    const base = { ss: taxSS, pension: inc.pension, ira: inc.ira, other: inc.other };
-    const sum = base.ss + base.pension + base.ira + base.other, by = { roth: 0, ltcg: gainTax + niit };
+    const base = { ss: taxSS, pension: inc.pension, ira: inc.ira, annuity: inc.annuity, other: inc.other };
+    const sum = base.ss + base.pension + base.ira + base.annuity + base.other, by = { roth: 0, ltcg: gainTax + niit };
     for (const k in base) by[k] = sum ? ordTax * base[k] / sum : 0;
     return { tax: ordTax + gainTax + niit, by, agi, taxSS, ded, filing };
   }
@@ -143,14 +143,14 @@ const Engine = (() => {
   }
 
   function stateTax(st, inc, fed, age, persons, holders) {
-    const R = D.st[st], f = fed.filing, by = { ss: 0, pension: 0, ira: 0, ltcg: 0, other: 0, roth: 0 };
+    const R = D.st[st], f = fed.filing, by = { ss: 0, pension: 0, ira: 0, ltcg: 0, annuity: 0, other: 0, roth: 0 };
     if (!R || !R.rates) {
       const g = R && R.capital_gains_only;
       if (g) by.ltcg = Math.max(0, inc.ltcg - g.exempt) * g.rate;
       return { tax: by.ltcg, by };
     }
     const old = age >= 65 ? persons : 0, who = Math.min(persons, holders);
-    const amt = { ss: stateSS(R.social_security, inc, fed, f, age), pension: inc.pension, ira: inc.ira, ltcg: inc.ltcg, other: inc.other };
+    const amt = { ss: stateSS(R.social_security, inc, fed, f, age), pension: inc.pension, ira: inc.ira, ltcg: inc.ltcg, annuity: inc.annuity, other: inc.other };
     if (R.gain_exclusion) amt.ltcg *= 1 - R.gain_exclusion;
     if (R.gain_flat_exclusion) amt.ltcg = Math.max(0, amt.ltcg - R.gain_flat_exclusion);
 
@@ -192,7 +192,7 @@ const Engine = (() => {
     if (R.federal_tax_deduction) ded += Math.min(fed.tax, R.federal_tax_deduction.cap ?? Infinity);
 
     // Tax
-    const ord = amt.ss + amt.pension + amt.ira + amt.other;
+    const ord = amt.ss + amt.pension + amt.ira + amt.annuity + amt.other;
     let ordTax, gainTax;
     if (R.gain_rates) {
       const ordTaxable = Math.max(0, ord - ded), g = Math.max(0, amt.ltcg - Math.max(0, ded - ord));
@@ -212,15 +212,15 @@ const Engine = (() => {
     const sr = R.social_security;
     if (sr && sr.credit) credit += Math.max(0, fed.taxSS * R.rates[f][0][1] - sr.fade_rate * Math.max(0, fed.agi - sr.fade_start[f]));
     // Puerto Rico: local credit for federal tax on the same income
-    if (R.puerto_rico && fed.agi > 0) credit += Math.min(ordTax, fed.tax * (inc.pension + inc.ira + inc.other) / fed.agi);
+    if (R.puerto_rico && fed.agi > 0) credit += Math.min(ordTax, fed.tax * (inc.pension + inc.ira + inc.annuity + inc.other) / fed.agi);
 
     const before = ordTax + gainTax, keep = before > 0 ? Math.max(0, before - credit) / before : 0;
     const local = (R.local_rate || 0) * Math.max(0, ord + amt.ltcg - ded);
-    for (const k of ['ss', 'pension', 'ira', 'other'])
+    for (const k of ['ss', 'pension', 'ira', 'annuity', 'other'])
       by[k] = ord ? (ordTax * keep) * amt[k] / ord : 0;
     by.ltcg = gainTax * keep;
     const tot = ord + amt.ltcg;
-    if (local) for (const k of ['ss', 'pension', 'ira', 'other', 'ltcg']) by[k] += local * amt[k] / tot;
+    if (local) for (const k of ['ss', 'pension', 'ira', 'annuity', 'other', 'ltcg']) by[k] += local * amt[k] / tot;
     return { tax: before * keep + local, by };
   }
 
@@ -314,7 +314,7 @@ if (typeof document !== 'undefined') (() => {
   const FILES = { federal: 'federal_tax', stateTax: 'state_income_tax', prices: 'price_levels', housing: 'housing_costs',
     spending: 'spending_profile', salesGoods: 'sales_tax_goods', salesGroc: 'sales_tax_groceries',
     propCounty: 'property_tax_by_county', propState: 'property_tax_statewide', hud: 'hud_2br_rent' };
-  const STREAM_LABEL = { ss: 'Social Security', pension: 'Pension', ira: 'IRA / 401(k)', ltcg: 'Long-term gains', other: 'Other taxable', roth: 'Roth' };
+  const STREAM_LABEL = { ss: 'Social Security', pension: 'Pension', ira: 'IRA / 401(k)', ltcg: 'Long-term gains', annuity: 'Annuities', other: 'Other taxable', roth: 'Roth' };
   const NUM = ['age', 'retireYear', 'endAge', 'singleYear', 'ssKeep', 'homeValue', 'rent', 'spend'];
   const SEL = ['holders'], RADIO = ['status', 'tenure'];
   const LINE = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17'];
@@ -407,7 +407,7 @@ if (typeof document !== 'undefined') (() => {
     if (q.has('scale')) $('scaleHousing').checked = q.get('scale') === '1';
     Object.keys(GROUPS).forEach(g => { if (mode[g] === 'm') keep(g); });
     $('useYears').checked = STARTS.some(s => val(s) !== now);
-    $('moreIncome').open = ['roth', 'ltcg', 'other'].some(s => val(s)); $('widowBox').open = !!val('singleYear');
+    $('moreIncome').open = ['pension', 'annuity', 'other'].some(s => val(s)); $('widowBox').open = !!val('singleYear');
     const step = Math.min(5, Math.max(0, parseInt(q.get('step'), 10) || 0));
     view = step || 6; done = !step || q.get('done') === '1'; reached = done ? 5 : Math.max(view, Math.min(5, +q.get('reached') || 1));
     return true;

@@ -16,6 +16,7 @@ Known gaps, in order of effect. Delete an item when it is fixed, and add new one
 - **Renters may pay utilities twice.** HUD rents include basic utilities, and the spending profile also has a Utilities category. This affects the "typical lifestyle" comparison and the price index weights for renters. Not yet examined.
 - **State and county property tax files** come from different sources and years.
 - **Two grocery tax rates** are not confirmed: the 2% local rate in North Carolina and the 1% municipal rate in Puerto Rico. The Puerto Rico rate also affects its price index.
+- **Annuities get no state pension exclusion.** Some states may allow one, so state tax on annuities can be too high there. Not yet checked by state.
 
 ## Not modeled
 
