@@ -16,7 +16,10 @@ Known gaps, in order of effect. Delete an item when it is fixed, and add new one
 - **Renters may pay utilities twice.** HUD rents include basic utilities, and the spending profile also has a Utilities category. This affects the "typical lifestyle" comparison and the price index weights for renters. Not yet examined.
 - **State and county property tax files** come from different sources and years.
 - **Two grocery tax rates** are not confirmed: the 2% local rate in North Carolina and the 1% municipal rate in Puerto Rico. The Puerto Rico rate also affects its price index.
-- **Annuities get no state pension exclusion.** Some states may allow one, so state tax on annuities can be too high there. Not yet checked by state.
+- **Purchased annuities in AL, KY, MI, RI and PR.** The state documents do not fully settle the rule. AL and PR are treated as taxed; KY, MI and RI share the pension exclusion. Each has a `check` entry.
+- **2026 limits for ME, MI and RI** come from secondary sources, not from the state.
+- **Government pensions are not modeled.** Many states exempt them. The app treats every pension as private.
+- **The 3.8% federal investment tax** also applies to purchased annuities at high income. The engine applies it only to gains.
 
 ## Not modeled
 

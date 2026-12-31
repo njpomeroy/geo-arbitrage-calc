@@ -23,7 +23,7 @@ General rules:
 
 ## state_income_tax.json
 
-`states.<code>` holds one rule set. `rates: null` means no income tax. Income types are `ss`, `ira`, `roth`, `ltcg`, `pension`, `annuity`, `other`. `annuity` is taxed like `other`.
+`states.<code>` holds one rule set. `rates: null` means no income tax. Income types are `ss`, `ira`, `roth`, `ltcg`, `pension`, `annuity`, `other`. `annuity` is a contract bought with the person's own after-tax money. It is taxed like `other`, except where `retirement` lists it.
 
 | Key | Meaning |
 |---|---|
@@ -37,7 +37,9 @@ General rules:
 | `aged_credit` | Extra credit per person aged 65+ |
 | `age_deduction` | Virginia type: `per_person`, `min_age`, `dollar_fade` |
 | `federal_tax_deduction` | Federal tax is deductible, up to `cap` (`null` = no limit) |
-| `retirement` | List of pension/IRA exclusions; see below |
+| `retirement` | List of pension, IRA and annuity exclusions; see below |
+| `pension_rule`, `annuity_rule` | Text for the page: the rule for a private pension and for a purchased annuity. Every place has both. Keep them in step with `retirement` |
+| `rule_sources` | Links for those two rules |
 | `social_security` | How the state taxes Social Security; see below. No key = exempt |
 | `gain_exclusion` | Share of long-term gains that is not taxed (0 to 1) |
 | `gain_flat_exclusion` | Dollar amount of gains that is not taxed |
@@ -56,6 +58,7 @@ General rules:
 |---|---|
 | `streams` | Income types that qualify, in the order they use the cap |
 | `caps` | List of `[minimum age, dollars per person]`. `null` = no limit. The highest age that applies wins |
+| `min_age_for` | Minimum age for one income type, for example `{"annuity": 65}`. Below it, that type does not share the cap |
 | `household_cap` | Limit for the household, by filing status |
 | `reduce_by` | `ss` or `taxable_ss`: subtract that amount from the cap |
 | `agi_max` | No exclusion above this income |

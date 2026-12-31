@@ -31,9 +31,20 @@ ok('UT 100k',s('UT',{ira:100000},'married',67,2),4450-1303.54);
 ok('NY one holder: 60000-20000-16050=23950',s('NY',{ira:60000},'married',67,2,1),.039*17150+.044*6450+.0515*350);
 ok('NM SS exempt',s('NM',{ss:40000},'married',67,2),0);
 ok('CA 60k: 48920',s('CA',{ira:60000},'married',67,2),.01*22158+.02*(48920-22158)-306-306);
-// Annuities are regular income: same tax as "other" everywhere, and no pension exclusion
-for(const st of Object.keys(E.STATE_NAMES)){const t=k=>E.incomeTax(st,I({ss:30000,ltcg:5000,[k]:40000}),'married',67,2,2,2026).tax;ok('annuity = other '+st,t('annuity'),t('other'),.01)}
-ok('annuity gets no IL pension exclusion',+(s('IL',{annuity:60000},'married',67,2)>s('IL',{pension:60000},'married',67,2)),1,0);
+// Purchased annuities: these places let them share the pension exclusion; everywhere else they are regular income
+const SHARE=['CO','CT','GA','KY','LA','MI','NJ','RI','SC'];
+for(const st of Object.keys(E.STATE_NAMES)){const t=k=>E.incomeTax(st,I({ss:20000,[k]:30000}),'single',68,1,1,2026).state.tax,a=t('annuity'),b=t('other');
+  if(SHARE.includes(st))ok('annuity below other '+st,+(a<b||b===0),1,0);else ok('annuity = other '+st,a,b,.01)}
+ok('KY annuity 31,110 all excluded',s('KY',{annuity:31110},'single',60,1),0);
+ok('GA annuity 100k joint excluded',s('GA',{annuity:100000},'married',67,2),0);
+ok('MI annuity 60k at 67',s('MI',{annuity:60000},'single',67,1),0);
+ok('MI annuity at 60 = other',s('MI',{annuity:60000},'single',60,1),s('MI',{other:60000},'single',60,1),.01);
+ok('SC annuity at 60 = other',s('SC',{annuity:60000},'single',60,1),s('SC',{other:60000},'single',60,1),.01);
+ok('NY pension 20k + annuity 20k = other 20k in ordinary tax',+(s('NY',{annuity:20000},'single',67,1)>s('NY',{pension:20000},'single',67,1)),1,0);
+// DE at 67: 20,000 gains - 12,500 exclusion - 3,250 - 2,500 = 1,750, below the 2,000 bracket
+ok('DE gains share the exclusion',s('DE',{ltcg:20000},'single',67,1),0);
+// LA at 67: 12,324 of the pension is exempt, so 30,000 pension = 17,676 of other income
+ok('LA exemption',s('LA',{pension:30000},'single',67,1),s('LA',{other:17676},'single',67,1),1);
 let n=0;for(const st of Object.keys(E.STATE_NAMES))for(const fl of['married','single'])for(const age of[58,67])for(const o of[{},{ss:30000},{ira:50000},{ss:40000,ira:40000,ltcg:20000,pension:20000,other:5000,roth:9000},{ltcg:400000,ira:300000}]){
  const F=E.incomeTax(st,I(o),fl,age,fl=='single'?1:2,2,2026),g=Object.values(o).reduce((a,b)=>a+b,0);n++;
  const sum=Object.values(F.state.by).reduce((a,b)=>a+b,0);

@@ -26,6 +26,9 @@ Object.values(st).forEach(s => {
 });
 keys.forEach(k => need(schemas.includes('`' + k + '`'), `DATA_SCHEMAS.md does not describe the state key ${k}`));
 
+// Every state shows a pension rule and an annuity rule, with a source
+Object.entries(st).forEach(([k, s]) => need(s.pension_rule && s.annuity_rule && (!s.rates || (s.rule_sources || []).length), `state_income_tax.json: ${k} has no pension rule, annuity rule or source`));
+
 // Tax year, price year and the count of unconfirmed states agree with the docs
 const checks = Object.values(st).filter(s => (s.check || []).length).length;
 need(open.includes(`${checks} of ${Object.keys(st).length} places`), `OPEN_ITEMS.md: the count of places with unconfirmed rules is now ${checks} of ${Object.keys(st).length}`);

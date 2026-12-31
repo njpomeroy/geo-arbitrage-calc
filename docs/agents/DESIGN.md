@@ -43,6 +43,7 @@ The page has two views. `view` in `script.js` is 1 to 5 for a question, and 6 fo
 - Each question has two options: use the default, or enter your own. `mode` holds the choice per group, and `mine` keeps typed values if the user switches back and forth.
 - Own money fields start empty, so that example money does not stay in by mistake.
 - The page always says which defaults are in use, in the questions and in the results. The income is called an example because it has no source.
+- **Every money box says "per year" or "per month"** inside the box. Income is per year, because tax is. Rent, living costs and all results are per month. The total shows both.
 - The user can skip to the results at any time. "Change" in the results opens one question and then returns.
 - **Place search:** the list and the typed text stay when the box loses focus. An earlier version erased them, and on a phone the keyboard closes before the tap arrives, so nothing was added. The search accepts words in any order and full state names. It says so when nothing matches. "Continue" adds typed text if it can mean only one place.
 - **The month column** shows one month of income with tax and housing taken out. It changes with each answer. On a phone it is a thin bar at the top.

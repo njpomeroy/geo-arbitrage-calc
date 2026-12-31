@@ -169,7 +169,7 @@ const Engine = (() => {
       if (x.dollar_fade) room -= Math.max(0, fed.agi - fed.taxSS - x.dollar_fade[f]);
       room = Math.max(0, room);
       // A tier percentage limits the share of income that is excluded; the cap limits the dollars
-      x.streams.forEach(s => { const cut = Math.min(amt[s] * k, room); amt[s] -= cut; room -= cut; });
+      x.streams.filter(s => age >= ((x.min_age_for || {})[s] || 0)).forEach(s => { const cut = Math.min(amt[s] * k, room); amt[s] -= cut; room -= cut; });
     });
 
     // Deductions and exemptions
@@ -592,12 +592,12 @@ if (typeof document !== 'undefined') (() => {
     }).join('');
 
     const R = Engine.data.st[st], notes = R.notes || [], check = R.check || [], priceNote = Engine.data.price[st].note;
-    $('rules').innerHTML = `<p>${notes.map(esc).join(' ')}</p>${priceNote ? `<p class="warn"><b>Different price source.</b> ${esc(priceNote)}</p>` : ''}${check.length ? `<p class="warn"><b>Not yet confirmed against a state source:</b> ${check.map(esc).join('; ')}.</p>` : ''}`;
+    $('rules').innerHTML = `<p><b>Private pension:</b> ${esc(R.pension_rule)}</p><p><b>Purchased annuity:</b> ${esc(R.annuity_rule)}</p>${R.rates ? `<p>${notes.map(esc).join(' ')}</p>` : ''}${priceNote ? `<p class="warn"><b>Different price source.</b> ${esc(priceNote)}</p>` : ''}${check.length ? `<p class="warn"><b>Not yet confirmed against a state source:</b> ${check.map(esc).join('; ')}.</p>` : ''}`;
 
     // What changes the number most
     const tests = [
-      ['Take $10,000 more from the IRA', q => { q.ira.amount += 10000; }], ['Take $10,000 more from Roth', q => { q.roth.amount += 10000; }],
-      ['Realize $10,000 more in gains', q => { q.ltcg.amount += 10000; }],
+      ['Take $10,000 more a year from the IRA', q => { q.ira.amount += 10000; }], ['Take $10,000 more a year from Roth', q => { q.roth.amount += 10000; }],
+      ['Realize $10,000 more a year in gains', q => { q.ltcg.amount += 10000; }],
       p.tenure === 'owner' ? ['Buy a home that costs 25% less', q => { q.homeValue *= .75; }] : ['Find rent that is 25% lower', q => { q.rent *= .75; }],
       [p.tenure === 'owner' ? 'Rent instead of own' : 'Own instead of rent', q => { q.tenure = p.tenure === 'owner' ? 'renter' : 'owner'; }]];
     if (p.status === 'married') tests.push(['File as single from the start', q => { q.status = 'single'; }]);
@@ -754,6 +754,9 @@ if (typeof document !== 'undefined') (() => {
       const b = await load('bordering').catch(() => ({})); if (!Array.isArray(b)) BORDER = b;
     } catch (e) { $('loading').textContent = e.message; $('loading').className = 'warn'; console.error(e); return; }
     $('loading').hidden = true;
+    const link = (u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}</a>`;
+    $('ruleTable').innerHTML = Object.entries(Engine.data.st).sort((a, b) => Engine.STATE_NAMES[a[0]].localeCompare(Engine.STATE_NAMES[b[0]])).map(([k, s]) =>
+      `<tr><th>${Engine.STATE_NAMES[k]}</th><td>${esc(s.pension_rule)}</td><td>${esc(s.annuity_rule)}</td><td>${(s.rule_sources || []).map(link).join(' ')}</td></tr>`).join('');
     if (!fromHash()) applyDefaults();
     if (view === 6) for (let s = 1; s < 6; s++) if (problem(s)) { view = s; done = false; break; }
     $('home').value = places[0];

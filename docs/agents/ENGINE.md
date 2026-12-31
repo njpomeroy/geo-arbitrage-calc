@@ -25,7 +25,7 @@ An extra IRA dollar can make up to 85 cents of Social Security taxable, and can 
 
 ## Annuities
 
-The owner asked to treat annuities as regular income. The full `annuity` amount is taxed like `other`, and no state pension exclusion applies. To give annuities an exclusion, add `annuity` to the `streams` list of a state rule, after a source confirms it.
+`annuity` is a contract bought with after-tax money. The federal return taxes it like `other`. Nine places let it share the pension exclusion: CO, CT, GA, KY, LA, MI, NJ, RI and SC. In MI and SC this starts at 65. Everywhere else it is regular income. An annuity inside an IRA or an employer plan belongs in `ira` or `pension`.
 
 ## Exported functions
 

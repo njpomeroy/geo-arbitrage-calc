@@ -4,58 +4,75 @@
   "Kiplinger, How All 50 States Tax Retirees",
   "Connecticut OLR report 2026-R-0106 (Social Security)",
   "2026 mid-year rate cuts in AR, GA, SC, UT, WV: Tax Foundation, NTU, Paylocity",
-  "Puerto Rico: Deloitte and PwC 2026"
+  "Puerto Rico: Deloitte and PwC 2026",
+  "Pension and annuity rules by state, checked 2026-12-30: see rule_sources in each state"
  ],
- "_how_to_edit": "rates = [income threshold, rate]. \"check\" lists items that were NOT confirmed against a source; the app shows them to the user. Delete an item after you confirm it.",
+ "_how_to_edit": "rates = [income threshold, rate]. \"check\" lists items that were NOT confirmed against a source; the app shows them to the user. Delete an item after you confirm it. pension_rule and annuity_rule are the text that the page shows; keep them in step with \"retirement\".",
  "tax_year": 2026,
  "states": {
   "AK": {
    "rates": null,
    "notes": [
     "No state income tax."
-   ]
+   ],
+   "pension_rule": "No state income tax.",
+   "annuity_rule": "No state income tax."
   },
   "FL": {
    "rates": null,
    "notes": [
     "No state income tax."
-   ]
+   ],
+   "pension_rule": "No state income tax.",
+   "annuity_rule": "No state income tax."
   },
   "NV": {
    "rates": null,
    "notes": [
     "No state income tax."
-   ]
+   ],
+   "pension_rule": "No state income tax.",
+   "annuity_rule": "No state income tax."
   },
   "NH": {
    "rates": null,
    "notes": [
     "No state income tax."
-   ]
+   ],
+   "pension_rule": "No state income tax.",
+   "annuity_rule": "No state income tax."
   },
   "SD": {
    "rates": null,
    "notes": [
     "No state income tax."
-   ]
+   ],
+   "pension_rule": "No state income tax.",
+   "annuity_rule": "No state income tax."
   },
   "TN": {
    "rates": null,
    "notes": [
     "No state income tax."
-   ]
+   ],
+   "pension_rule": "No state income tax.",
+   "annuity_rule": "No state income tax."
   },
   "TX": {
    "rates": null,
    "notes": [
     "No state income tax."
-   ]
+   ],
+   "pension_rule": "No state income tax.",
+   "annuity_rule": "No state income tax."
   },
   "WY": {
    "rates": null,
    "notes": [
     "No state income tax."
-   ]
+   ],
+   "pension_rule": "No state income tax.",
+   "annuity_rule": "No state income tax."
   },
   "WA": {
    "rates": null,
@@ -65,7 +82,9 @@
    },
    "notes": [
     "No income tax. A 7% tax applies to long-term gains above $278,000."
-   ]
+   ],
+   "pension_rule": "No state income tax.",
+   "annuity_rule": "No state income tax."
   },
   "AL": {
    "rates": {
@@ -153,10 +172,17 @@
    ],
    "check": [
     "Deduction for federal tax paid",
-    "Standard deduction phase-out"
+    "Standard deduction phase-out",
+    "Whether purchased annuities get the age 65+ exemption"
    ],
    "notes": [
-    "Private defined-benefit pensions are exempt. IRA/401(k): first $12,000 per person is exempt at 65+."
+    "IRA/401(k): first $12,000 per person is exempt at 65+."
+   ],
+   "pension_rule": "Exempt if it is a defined-benefit plan.",
+   "annuity_rule": "Taxed as regular income. The $12,000 exemption at 65+ may apply; not confirmed.",
+   "rule_sources": [
+    "https://law.justia.com/codes/alabama/2022/title-40/chapter-18/article-1/section-40-18-19/",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "AZ": {
@@ -193,7 +219,13 @@
     "25% exclusion for long-term gains on newer assets"
    ],
    "notes": [
-    "Private pensions and IRA/401(k) are taxed."
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed. Only government pensions get a subtraction.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "AR": {
@@ -249,8 +281,11 @@
    "check": [
     "50% exclusion for long-term gains"
    ],
-   "notes": [
-    "First $6,000 per person of pension/IRA income is exempt from 59½ (modeled at 60)."
+   "pension_rule": "First $6,000 per person is exempt, shared with IRA income.",
+   "annuity_rule": "Taxed as regular income. The exemption covers employer plans and IRAs.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "CA": {
@@ -357,7 +392,14 @@
     "Age 65+ credit"
    ],
    "notes": [
-    "No retirement income exclusion. Gains are taxed as ordinary income."
+    "Gains are taxed as ordinary income.",
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "CO": {
@@ -392,7 +434,8 @@
     {
      "streams": [
       "pension",
-      "ira"
+      "ira",
+      "annuity"
      ],
      "caps": [
       [
@@ -419,7 +462,13 @@
     "Interaction between the Social Security and pension subtractions"
    ],
    "notes": [
-    "Social Security is exempt at 65+. Pension/IRA subtraction: $24,000 per person at 65+."
+    "Social Security is exempt at 65+."
+   ],
+   "pension_rule": "Subtraction of $20,000 per person at 55-64 and $24,000 at 65+, shared with Social Security.",
+   "annuity_rule": "Shares the pension subtraction, once the contract is fully matured.",
+   "rule_sources": [
+    "https://www.law.cornell.edu/regulations/colorado/39-22-104(4-parens-f)",
+    "https://tax.colorado.gov/sites/tax/files/documents/ITT_Social_Security_Pensions_and_Annuities_Jan_2025.pdf"
    ]
   },
   "CT": {
@@ -507,7 +556,8 @@
     {
      "streams": [
       "pension",
-      "ira"
+      "ira",
+      "annuity"
      ],
      "caps": [
       [
@@ -535,12 +585,18 @@
     "max_share_above": 0.25
    },
    "check": [
-    "Pension/IRA phase-out range",
     "Personal exemption phase-out",
-    "Personal tax credit is not modeled, so tax can be overstated"
+    "Personal tax credit is not modeled, so tax can be overstated",
+    "The pension phase-out is a straight line here; the state uses steps"
    ],
    "notes": [
-    "Pension and IRA income is exempt below the income limits."
+    "IRA income follows the pension rule."
+   ],
+   "pension_rule": "Exempt below $75,000 single / $100,000 joint income. Fades out at $100,000 / $150,000.",
+   "annuity_rule": "Same rule as a pension.",
+   "rule_sources": [
+    "https://prdext2.cga.ct.gov/2025/rpt/pdf/2025-R-0152.pdf",
+    "https://test-cd.ct.gov/drs/individuals/individual-tax-page/whats-new"
    ]
   },
   "DE": {
@@ -615,21 +671,33 @@
     {
      "streams": [
       "pension",
-      "ira"
+      "ira",
+      "ltcg"
      ],
      "caps": [
+      [
+       0,
+       2000
+      ],
       [
        60,
        12500
       ]
-     ]
+     ],
+     "min_age_for": {
+      "ira": 60,
+      "ltcg": 60
+     }
     }
    ],
    "check": [
     "Age 65+ deduction"
    ],
-   "notes": [
-    "$12,500 per person exclusion at 60+."
+   "pension_rule": "$2,000 is exempt under 60. $12,500 per person at 60+, shared with IRA income and gains.",
+   "annuity_rule": "Taxed as regular income. It is not on the list of eligible retirement income.",
+   "rule_sources": [
+    "https://revenue.delaware.gov/personal-income-tax/",
+    "https://www.freetaxusa.com/answer/6632/What-retirement-income-is-eligible-for-the-Delaware-Pension-Exclusion/"
    ]
   },
   "DC": {
@@ -709,7 +777,13 @@
    },
    "federal_aged": true,
    "notes": [
-    "Pensions and IRA/401(k) are taxed."
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://myannuitystore.com/retirement-planning/states-that-dont-tax-retirement-income/"
    ]
   },
   "GA": {
@@ -744,7 +818,8 @@
      "streams": [
       "pension",
       "ira",
-      "ltcg"
+      "ltcg",
+      "annuity"
      ],
      "caps": [
       [
@@ -758,11 +833,10 @@
      ]
     }
    ],
-   "check": [
-    "Capital gains inside the exclusion"
-   ],
-   "notes": [
-    "Retirement exclusion: $65,000 per person at 65+."
+   "pension_rule": "Exclusion of $35,000 per person at 62-64 and $65,000 at 65+, shared with IRA income and gains.",
+   "annuity_rule": "Shares the retirement exclusion.",
+   "rule_sources": [
+    "https://dor.georgia.gov/retirement-income-exclusion"
    ]
   },
   "HI": {
@@ -900,7 +974,13 @@
     "7.25% maximum rate on gains"
    ],
    "notes": [
-    "Employer-funded pensions are exempt. IRA/401(k) is taxed."
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Exempt if the employer paid for it.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "ID": {
@@ -932,7 +1012,13 @@
    },
    "federal_aged": true,
    "notes": [
-    "Private pensions and IRA/401(k) are taxed."
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed. Only some government pensions get a deduction.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "IL": {
@@ -981,7 +1067,13 @@
     "Age 65+ exemption"
    ],
    "notes": [
-    "All retirement income is exempt."
+    "IRA/401(k) income is exempt."
+   ],
+   "pension_rule": "Exempt.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "IN": {
@@ -1018,7 +1110,14 @@
     "Age 65+ exemption"
    ],
    "notes": [
-    "Pensions and IRA/401(k) are taxed. Counties add their own income tax."
+    "Counties add their own income tax.",
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed, plus county tax.",
+   "annuity_rule": "Taxed as regular income. County tax also applies.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "IA": {
@@ -1064,7 +1163,13 @@
     }
    ],
    "notes": [
-    "All retirement income is exempt at 55+."
+    "IRA/401(k) income is exempt at 55+."
+   ],
+   "pension_rule": "Exempt at 55+.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "KS": {
@@ -1107,7 +1212,13 @@
     "Age 65+ deduction"
    ],
    "notes": [
-    "Private pensions and IRA/401(k) are taxed."
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed. Only government pensions are exempt.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "KY": {
@@ -1141,7 +1252,8 @@
     {
      "streams": [
       "pension",
-      "ira"
+      "ira",
+      "annuity"
      ],
      "caps": [
       [
@@ -1151,8 +1263,13 @@
      ]
     }
    ],
-   "notes": [
-    "Exclusion: $31,110 per person."
+   "pension_rule": "Exclusion of $31,110 per person, shared with IRA income.",
+   "annuity_rule": "Shares the $31,110 exclusion.",
+   "rule_sources": [
+    "https://apps.legislature.ky.gov/LAW/STATUTES/statute.aspx?id=53498"
+   ],
+   "check": [
+    "The law names annuity contracts, but the form speaks of a written retirement plan"
    ]
   },
   "LA": {
@@ -1186,18 +1303,22 @@
     {
      "streams": [
       "pension",
-      "ira"
+      "ira",
+      "annuity"
      ],
      "caps": [
       [
        65,
-       12000
+       12324
       ]
      ]
     }
    ],
-   "notes": [
-    "Exclusion: $12,000 per person at 65+."
+   "pension_rule": "Exemption of $12,324 per person at 65+, shared with IRA income.",
+   "annuity_rule": "Shares the $12,324 exemption at 65+.",
+   "rule_sources": [
+    "https://legis.la.gov/Legis/Law.aspx?d=102133",
+    "https://dam.ldr.la.gov/lawspolicies/NOI%20(Clean)%20LAC%20%2061.I.1311%20PDF.pdf"
    ]
   },
   "ME": {
@@ -1253,18 +1374,21 @@
      "caps": [
       [
        0,
-       48216
+       49824
       ]
      ],
      "reduce_by": "ss"
     }
    ],
    "check": [
-    "2026 pension deduction limit (2025 value used)",
-    "Age 65+ deduction"
+    "Age 65+ deduction",
+    "2026 pension deduction limit (from secondary sources)"
    ],
-   "notes": [
-    "Pension deduction: $48,216 per person, reduced by Social Security received."
+   "pension_rule": "Deduction of $49,824 per person, less Social Security received.",
+   "annuity_rule": "Taxed as regular income. The deduction covers employer plans and IRAs.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "MD": {
@@ -1388,7 +1512,13 @@
     "Age 65+ exemption"
    ],
    "notes": [
-    "Pension exclusion: $40,600 per person at 65+, reduced by Social Security. IRAs do not qualify. Counties add their own income tax."
+    "IRAs do not qualify for the pension exclusion."
+   ],
+   "pension_rule": "Exclusion of $40,600 per person at 65+, less Social Security. County tax also applies.",
+   "annuity_rule": "Taxed as regular income. County tax also applies.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "MA": {
@@ -1431,7 +1561,13 @@
     "Age 65+ exemption"
    ],
    "notes": [
-    "Private pensions and IRA/401(k) are taxed."
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed. Only government pensions are exempt.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "MI": {
@@ -1465,7 +1601,8 @@
     {
      "streams": [
       "pension",
-      "ira"
+      "ira",
+      "annuity"
      ],
      "caps": [
       [
@@ -1474,16 +1611,23 @@
       ]
      ],
      "household_cap": {
-      "single": 65897,
-      "married": 131794
+      "single": 67610,
+      "married": 135220
+     },
+     "min_age_for": {
+      "annuity": 65
      }
     }
    ],
    "check": [
-    "2026 retirement deduction limit (2025 value used)"
+    "2026 deduction limit (from secondary sources)",
+    "Which purchased annuities qualify"
    ],
-   "notes": [
-    "Most pension and IRA income is exempt from 2026."
+   "pension_rule": "Deduction of $67,610 single / $135,220 joint, shared with IRA income.",
+   "annuity_rule": "Shares the deduction at 65+ if it pays for life.",
+   "rule_sources": [
+    "https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-1",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "MN": {
@@ -1553,7 +1697,13 @@
     "Age 65+ deduction"
    ],
    "notes": [
-    "Pensions and IRA/401(k) are taxed."
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed. Only some public pensions get a subtraction.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "MS": {
@@ -1602,7 +1752,13 @@
     "Age 65+ exemption"
    ],
    "notes": [
-    "Qualified retirement income is exempt."
+    "IRA/401(k) income is exempt."
+   ],
+   "pension_rule": "Exempt.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "MO": {
@@ -1705,7 +1861,13 @@
     "Deduction for federal tax paid is not modeled"
    ],
    "notes": [
-    "Capital gains and Social Security are exempt. Private retirement exclusion is limited to lower incomes."
+    "Capital gains and Social Security are exempt."
+   ],
+   "pension_rule": "Up to $6,000 per person is exempt at lower incomes.",
+   "annuity_rule": "Taxed as regular income. State law counts only annuities from a pension plan.",
+   "rule_sources": [
+    "https://revisor.mo.gov/main/OneSection.aspx?section=143.124",
+    "https://dor.mo.gov/faq/taxation/individual/pension.html"
    ]
   },
   "MT": {
@@ -1774,7 +1936,14 @@
     "Reduced rates on long-term gains (3% and 4.1%)"
    ],
    "notes": [
-    "Social Security is taxed the same as on the federal return. $5,500 per person subtraction at 65+."
+    "Social Security is taxed the same as on the federal return. $5,500 per person subtraction at 65+.",
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed. A general subtraction applies at 65+.",
+   "annuity_rule": "Taxed as regular income. A general subtraction applies at 65+.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "NE": {
@@ -1825,7 +1994,13 @@
     "Age 65+ deduction"
    ],
    "notes": [
-    "Pensions and IRA/401(k) are taxed."
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "NJ": {
@@ -1912,7 +2087,8 @@
     {
      "streams": [
       "pension",
-      "ira"
+      "ira",
+      "annuity"
      ],
      "caps": [
       [
@@ -1960,8 +2136,10 @@
     "Reduced exclusion between $100,000 and $150,000",
     "Age 65+ exemption"
    ],
-   "notes": [
-    "Exclusion up to $75,000 single / $100,000 joint at 62+. It ends when income is above $150,000."
+   "pension_rule": "Exclusion of $75,000 single / $100,000 joint at 62+, shared with IRA income. Smaller above $100,000 income, none above $150,000.",
+   "annuity_rule": "Shares the pension exclusion.",
+   "rule_sources": [
+    "https://www.nj.gov/treasury/taxation/njit7.shtml"
    ]
   },
   "NM": {
@@ -2054,7 +2232,14 @@
     "Small capital gains deduction is not modeled"
    ],
    "notes": [
-    "Social Security is exempt below $100,000 single / $150,000 joint."
+    "Social Security is exempt below $100,000 single / $150,000 joint.",
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed. A general exemption applies at 65+ at lower incomes.",
+   "annuity_rule": "Taxed as regular income. A general exemption applies at 65+ at lower incomes.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "NY": {
@@ -2165,8 +2350,11 @@
    "check": [
     "New York City income tax is not modeled"
    ],
-   "notes": [
-    "Exclusion: $20,000 per person from 59½ (modeled at 60)."
+   "pension_rule": "First $20,000 per person is exempt from 59½, shared with IRA income.",
+   "annuity_rule": "Taxed as regular income. The form excludes annuities bought with your own funds.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "NC": {
@@ -2197,7 +2385,13 @@
     "married": 0
    },
    "notes": [
-    "Private pensions and IRA/401(k) are taxed."
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed. Only some government pensions are exempt.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "ND": {
@@ -2241,7 +2435,14 @@
     "40% exclusion for long-term gains"
    ],
    "notes": [
-    "Most middle-income retirees owe nothing because the first bracket is 0%."
+    "Most middle-income retirees owe nothing because the first bracket is 0%.",
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed, but the first bracket is 0%.",
+   "annuity_rule": "Taxed as regular income, but the first bracket is 0%.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "OH": {
@@ -2275,7 +2476,14 @@
     "Retirement and senior credits (small) are not modeled"
    ],
    "notes": [
-    "Income up to $26,050 is not taxed. Local taxes usually do not apply to retirement income."
+    "Income up to $26,050 is not taxed.",
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed above $26,050 income. A small credit is not modeled.",
+   "annuity_rule": "Taxed as regular income above $26,050.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "OK": {
@@ -2335,8 +2543,11 @@
      ]
     }
    ],
-   "notes": [
-    "Exclusion: $10,000 per person."
+   "pension_rule": "First $10,000 per person is exempt, shared with IRA income.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "OR": {
@@ -2399,7 +2610,13 @@
     "Age 65+ deduction"
    ],
    "notes": [
-    "Private pensions and IRA/401(k) are taxed."
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "PA": {
@@ -2444,7 +2661,14 @@
     }
    ],
    "notes": [
-    "Retirement income is exempt from 59½ (modeled at 60). Gains and wages are taxed."
+    "Gains and wages are taxed.",
+    "IRA/401(k) income is exempt from 59½ (modeled at 60)."
+   ],
+   "pension_rule": "Exempt after retirement age.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "RI": {
@@ -2493,7 +2717,8 @@
    "retirement": [
     {
      "streams": [
-      "pension"
+      "pension",
+      "annuity"
      ],
      "caps": [
       [
@@ -2502,24 +2727,31 @@
       ]
      ],
      "agi_max": {
-      "single": 107000,
-      "married": 133750
+      "single": 110500,
+      "married": 138100
      }
     }
    ],
    "social_security": {
     "agi_max": {
-     "single": 107000,
-     "married": 133750
+     "single": 110500,
+     "married": 138100
     },
     "min_age": 67
    },
    "check": [
-    "2026 income limits (2025 values used)",
-    "401(k) withdrawals can qualify but IRAs do not; the app treats both as taxed"
+    "401(k) withdrawals can qualify but IRAs do not; the app treats both as taxed",
+    "2026 income limits (from a secondary source)",
+    "Treatment of annuities bought with after-tax money"
    ],
    "notes": [
-    "Pension exclusion: $50,000 per person at full retirement age, below the income limits."
+    "IRA income is taxed."
+   ],
+   "pension_rule": "Exclusion of $50,000 per person at 67+, if income is below $110,500 single / $138,100 joint.",
+   "annuity_rule": "Shares the pension exclusion.",
+   "rule_sources": [
+    "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-02/PUB_2026-01_Retirement_Income_Guide.pdf",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "SC": {
@@ -2576,7 +2808,8 @@
     {
      "streams": [
       "pension",
-      "ira"
+      "ira",
+      "annuity"
      ],
      "caps": [
       [
@@ -2587,15 +2820,25 @@
        65,
        15000
       ]
-     ]
+     ],
+     "min_age_for": {
+      "annuity": 65
+     }
     }
    ],
    "check": [
     "Lower bracket limit ($30,000), and the deduction and its phase-out under H.4216",
-    "44% exclusion for long-term gains"
+    "44% exclusion for long-term gains",
+    "How the retirement and age deductions combine under the 2026 law"
    ],
    "notes": [
-    "Exclusion: up to $15,000 per person at 65+. The 2026 law cut the top rate to 5.21%."
+    "The 2026 law cut the top rate to 5.21%."
+   ],
+   "pension_rule": "Deduction of $3,000 per person under 65 and up to $15,000 at 65+.",
+   "annuity_rule": "No deduction under 65. At 65+ it shares the $15,000, which includes the general age deduction.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://myannuitystore.com/retirement-planning/states-that-dont-tax-retirement-income/"
    ]
   },
   "UT": {
@@ -2645,7 +2888,14 @@
     "Income level where the taxpayer credit starts to fade (2025 value used)"
    ],
    "notes": [
-    "A credit removes tax on Social Security below $54,000 single / $90,000 joint. Pensions and IRA/401(k) are taxed."
+    "A credit removes tax on Social Security below $54,000 single / $90,000 joint.",
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "VT": {
@@ -2718,7 +2968,14 @@
     "Age 65+ deduction"
    ],
    "notes": [
-    "Social Security exemption fades out at $55,000–$65,000 single / $70,000–$80,000 joint."
+    "Social Security exemption fades out at $55,000–$65,000 single / $70,000–$80,000 joint.",
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed. Only some government pensions get an exemption.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "VA": {
@@ -2785,7 +3042,14 @@
     "Extra age 65+ exemption"
    ],
    "notes": [
-    "Age deduction: $12,000 per person at 65+, reduced at higher incomes."
+    "Age deduction: $12,000 per person at 65+, reduced at higher incomes.",
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed. A general age deduction of $12,000 applies at 65+ at lower incomes.",
+   "annuity_rule": "Taxed as regular income. The general age deduction applies.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://myannuitystore.com/retirement-planning/states-that-dont-tax-retirement-income/"
    ]
   },
   "WV": {
@@ -2853,7 +3117,14 @@
     "$8,000 age 65+ modification"
    ],
    "notes": [
-    "Social Security is fully exempt from 2026."
+    "Social Security is fully exempt from 2026.",
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "Taxed. Only government pensions get an exemption.",
+   "annuity_rule": "Taxed as regular income.",
+   "rule_sources": [
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes",
+    "https://lifeannuities.us/guides/state-taxes-on-annuities/"
    ]
   },
   "WI": {
@@ -2941,8 +3212,11 @@
     "Standard deduction phase-out",
     "30% exclusion for long-term gains"
    ],
-   "notes": [
-    "Exclusion: $24,000 per person at 67+."
+   "pension_rule": "Subtraction of $24,000 per person at 67+, shared with IRA income.",
+   "annuity_rule": "Taxed as regular income. The subtraction covers qualified plans only.",
+   "rule_sources": [
+    "https://revenue.wi.gov/Pages/FAQS/pcs-retired.aspx",
+    "https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes"
    ]
   },
   "PR": {
@@ -3037,13 +3311,21 @@
     }
    ],
    "check": [
-    "Pension exclusion amounts",
     "Credit for federal tax paid (simplified)",
     "Act 60 benefits are not modeled",
-    "Homeowner and renter's insurance (US averages used)"
+    "Homeowner and renter's insurance (US averages used)",
+    "Treatment of purchased annuities"
    ],
    "notes": [
-    "Social Security is exempt locally. Gains earned as a resident: 15% local tax, no federal tax. Other US-source income stays taxable federally, with a local credit."
+    "Social Security is exempt locally.",
+    "Gains earned as a resident: 15% local tax, no federal tax.",
+    "Other US-source income stays taxable federally, with a local credit.",
+    "IRA/401(k) income is taxed."
+   ],
+   "pension_rule": "First $11,000 per person is exempt, or $15,000 at 60+.",
+   "annuity_rule": "Taxed as regular income in this app; not confirmed.",
+   "rule_sources": [
+    "https://hacienda.pr.gov/node/6407"
    ]
   }
  }

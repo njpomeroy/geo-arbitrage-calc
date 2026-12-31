@@ -47,6 +47,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:20px;hei
 .f{margin-bottom:18px;position:relative}.f>label:first-child,.lab{font-weight:600;margin-bottom:5px;display:block}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}
 .usd{position:relative}.usd::before{content:"$";position:absolute;left:14px;top:12px;color:var(--mute)}.usd input{padding-left:30px!important}
+.usd[data-per]::after{content:attr(data-per);position:absolute;right:13px;top:12px;color:var(--mute);pointer-events:none;font-size:.92rem;line-height:1.6}.usd[data-per] input{padding-right:88px;-moz-appearance:textfield;appearance:textfield}.usd input::-webkit-inner-spin-button{display:none}
 .seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #a9a6bf;border-radius:10px;overflow:hidden;padding:0;margin:0}
 .seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
 .seg span{display:grid;place-items:center;min-height:46px;font-weight:600}.seg input:checked+span{background:var(--accent);color:#fff}.seg input:focus-visible+span{outline:3px solid #8f86ff;outline-offset:-4px}
@@ -59,9 +60,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:20px;hei
 .more{margin-bottom:18px}.more>summary{font-weight:600;color:var(--accent);padding:8px 0}
 summary{cursor:pointer}
 .help{background:var(--soft);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.95rem}
-.stream{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;margin-bottom:10px}
-.stream>input{display:none}.years .stream{grid-template-columns:minmax(0,1fr) 130px 92px}.years .stream>input{display:block}
-.cap{display:none!important}.years .cap{display:grid!important;margin-bottom:4px;font-size:.9rem;color:var(--mute)}
+.stream{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;align-items:center;margin-bottom:10px}
+.stream>input{display:none}.years .stream{grid-template-columns:minmax(0,1fr) 180px 92px}.years .stream>input{display:block}
+.cap{margin-bottom:4px;font-size:.92rem;font-weight:600}.cap span:last-child{display:none}.years .cap span:last-child{display:block}
 .stream label small{display:block;color:var(--mute);font-size:.88rem;line-height:1.3}
 .list{position:absolute;z-index:20;left:0;right:0;margin:4px 0 0;padding:5px;list-style:none;background:#fff;border:1.5px solid #a9a6bf;border-radius:10px;max-height:250px;overflow:auto;box-shadow:0 10px 28px #17153b2b}
 .list li{padding:9px 11px;border-radius:6px;cursor:pointer}.list li:hover,.list li[aria-selected=true]{background:#e4e2fb}
@@ -113,7 +114,7 @@ summary{cursor:pointer}
 table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
 th,td{padding:8px;text-align:right;border-bottom:1px solid #e8e7f1}th:first-child,tbody th{text-align:left;font-weight:400}thead th{color:var(--mute);font-weight:600;vertical-align:bottom}
 .total>*{font-weight:700!important;border-top:2px solid var(--ink);border-bottom:0}.scroll{overflow:auto;max-height:640px}.scroll thead th{position:sticky;top:0;background:#fff}
-#next td:last-child{text-align:left}
+#next td:last-child,.rules th,.rules td{text-align:left}.rules td,.rules tbody th{vertical-align:top}.rules td{min-width:130px}.rules td:last-child{min-width:50px}
 .lever{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(80px,1fr) 72px;gap:10px;align-items:center;font-size:.95rem;margin:9px 0}.lever b{text-align:right}
 .axis{position:relative;height:18px;background:linear-gradient(#8f8b9e,#8f8b9e) 50%/1px 100% no-repeat}.axis i{position:absolute;top:0;bottom:0}.axis .pos{left:50%;background:#2a78d6;border-radius:0 5px 5px 0}.axis .neg{right:50%;background:#d03b3b;border-radius:5px 0 0 5px}
 .fold{border-top:1px solid var(--line)}.fold:last-of-type{border-bottom:1px solid var(--line)}.fold>summary{padding:15px 0;font-weight:600}.fold[open]{padding-bottom:18px}
@@ -144,7 +145,7 @@ footer{color:var(--mute);font-size:.94rem;margin-top:22px}
 @media(max-width:560px){
 #nav{display:grid;gap:5px;margin-bottom:22px}#nav button{padding:0;height:18px;overflow:hidden;text-indent:200%;white-space:nowrap}#navText{display:block;color:var(--mute);font-size:.95rem;margin-bottom:6px}.name{display:none}
 .acts .btn,.acts .go{padding-inline:18px}.acts .link{margin:0;flex-basis:100%;text-align:left;padding:2px 0}
-.stream{grid-template-columns:minmax(0,1fr) 128px}.years .stream{grid-template-columns:minmax(0,1fr) 104px 74px;gap:6px}.years .stream input{padding-inline:8px}.years .usd input{padding-left:24px!important}.years .usd::before{left:9px}
+.stream{grid-template-columns:minmax(0,1fr) 172px}.years .stream{grid-template-columns:minmax(0,1fr) 104px 74px;gap:6px}.years .usd::after{display:none}.years .usd input{padding-right:8px}.years .stream input{padding-inline:8px}.years .usd input{padding-left:24px!important}.years .usd::before{left:9px}
 .mine{margin-left:4px;padding-left:14px}
 .tabs{display:grid;grid-template-columns:repeat(4,auto);gap:0}.tabs button{padding:10px 4px;font-size:.93rem;line-height:1.2}
 .bar-row{grid-template-columns:1fr;gap:3px}.bar-name{text-align:left}svg text{font-size:19px}}
@@ -172,7 +173,7 @@ footer{color:var(--mute);font-size:.94rem;margin-top:22px}
       <label class="opt"><input type="radio" name="m-home" value="m"><span><b>Enter my own</b><span>If you know your home value or rent, this is more accurate.</span></span></label></fieldset>
     <div class="mine" data-mine="home" hidden>
       <div class="f" id="ownerBox"><label for="homeValue">Home value</label><div class="usd"><input id="homeValue" type="number" inputmode="numeric" min="0" step="5000"></div></div>
-      <div class="f" id="renterBox" hidden><label for="rent">Rent per month</label><div class="usd"><input id="rent" type="number" inputmode="numeric" min="0" step="50"></div></div>
+      <div class="f" id="renterBox" hidden><label for="rent">Rent per month</label><div class="usd" data-per="per month"><input id="rent" type="number" inputmode="numeric" min="0" step="50"></div></div>
     </div>
   </section>
 
@@ -206,19 +207,19 @@ footer{color:var(--mute);font-size:.94rem;margin-top:22px}
   <section class="step" data-step="3" hidden>
     <h2 tabindex="-1">What income will you have each year?</h2>
     <p class="lead">Use yearly amounts, before tax. Each source is taxed in its own way, so the split matters as much as the total.</p>
-    <fieldset class="pick"><legend>Yearly income</legend>
+    <fieldset class="pick"><legend>Income per year</legend>
       <label class="opt"><input type="radio" name="m-income" value="d" checked><span><b>Use an example income</b><span id="incomeD"></span></span></label>
-      <label class="opt"><input type="radio" name="m-income" value="m"><span><b>Enter my income</b><span>Leave a source empty if you do not have it.</span></span></label></fieldset>
+      <label class="opt"><input type="radio" name="m-income" value="m"><span><b>Enter my income per year</b><span>If you know a monthly amount, multiply it by 12. Leave a source empty if you do not have it.</span></span></label></fieldset>
     <div class="mine" data-mine="income" hidden>
-      <div class="stream cap" aria-hidden="true"><span></span><span>Per year</span><span>Starts in</span></div>
-      <div class="stream"><label for="ss">Social Security<small>Combined, if you are married</small></label><div class="usd"><input id="ss" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="ssStart" type="number" inputmode="numeric" aria-label="Social Security start year"></div>
-      <div class="stream"><label for="ira">IRA or 401(k)<small>Traditional withdrawals</small></label><div class="usd"><input id="ira" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="iraStart" type="number" inputmode="numeric" aria-label="IRA or 401(k) start year"></div>
-      <div class="stream"><label for="roth">Roth<small>Not taxed</small></label><div class="usd"><input id="roth" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="rothStart" type="number" inputmode="numeric" aria-label="Roth start year"></div>
-      <div class="stream"><label for="ltcg">Long-term gains<small>From a taxable account</small></label><div class="usd"><input id="ltcg" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="ltcgStart" type="number" inputmode="numeric" aria-label="Long-term gains start year"></div>
+      <div class="stream cap"><span></span><span id="perYear">Dollars per year</span><span>Starts in</span></div>
+      <div class="stream"><label for="ss">Social Security<small>Combined, if you are married</small></label><div class="usd" data-per="per year"><input id="ss" aria-describedby="perYear" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="ssStart" type="number" inputmode="numeric" aria-label="Social Security start year"></div>
+      <div class="stream"><label for="ira">IRA or 401(k)<small>Traditional withdrawals, and annuities inside them</small></label><div class="usd" data-per="per year"><input id="ira" aria-describedby="perYear" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="iraStart" type="number" inputmode="numeric" aria-label="IRA or 401(k) start year"></div>
+      <div class="stream"><label for="roth">Roth<small>Not taxed</small></label><div class="usd" data-per="per year"><input id="roth" aria-describedby="perYear" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="rothStart" type="number" inputmode="numeric" aria-label="Roth start year"></div>
+      <div class="stream"><label for="ltcg">Long-term gains<small>From a taxable account</small></label><div class="usd" data-per="per year"><input id="ltcg" aria-describedby="perYear" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="ltcgStart" type="number" inputmode="numeric" aria-label="Long-term gains start year"></div>
       <details class="more" id="moreIncome"><summary>More sources: pension, annuities, wages, rental</summary>
-      <div class="stream"><label for="pension">Pension<small>From a former employer</small></label><div class="usd"><input id="pension" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="pensionStart" type="number" inputmode="numeric" aria-label="Pension start year"></div>
-      <div class="stream"><label for="annuity">Annuities<small>Taxed as regular income</small></label><div class="usd"><input id="annuity" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="annuityStart" type="number" inputmode="numeric" aria-label="Annuities start year"></div>
-      <div class="stream"><label for="other">Wages, rental, other<small>Taxed as regular income</small></label><div class="usd"><input id="other" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="otherStart" type="number" inputmode="numeric" aria-label="Wages, rental, other start year"></div></details>
+      <div class="stream"><label for="pension">Pension<small>From a private employer</small></label><div class="usd" data-per="per year"><input id="pension" aria-describedby="perYear" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="pensionStart" type="number" inputmode="numeric" aria-label="Pension start year"></div>
+      <div class="stream"><label for="annuity">Annuities<small>Bought with your own after-tax money</small></label><div class="usd" data-per="per year"><input id="annuity" aria-describedby="perYear" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="annuityStart" type="number" inputmode="numeric" aria-label="Annuities start year"></div>
+      <div class="stream"><label for="other">Wages, rental, other<small>Taxed as regular income</small></label><div class="usd" data-per="per year"><input id="other" aria-describedby="perYear" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div><input id="otherStart" type="number" inputmode="numeric" aria-label="Wages, rental, other start year"></div></details>
       <label class="check f"><input id="useYears" type="checkbox"><span>Some income starts in a later year</span></label>
       <p id="incomeSum" class="lab"></p>
     </div>
@@ -231,7 +232,7 @@ footer{color:var(--mute);font-size:.94rem;margin-top:22px}
       <label class="opt"><input type="radio" name="m-spend" value="d" checked><span><b>Use a typical household</b><span id="spendD"></span></span></label>
       <label class="opt"><input type="radio" name="m-spend" value="m"><span><b>Enter my own</b><span>A look at last month’s card and bank statements helps.</span></span></label></fieldset>
     <div class="mine" data-mine="spend" hidden>
-      <div class="f"><label for="spend">Living costs per month</label><div class="usd"><input id="spend" type="number" inputmode="numeric" min="0" step="100"></div></div>
+      <div class="f"><label for="spend">Living costs per month</label><div class="usd" data-per="per month"><input id="spend" type="number" inputmode="numeric" min="0" step="100"></div></div>
     </div>
   </section>
 
@@ -278,10 +279,10 @@ footer{color:var(--mute);font-size:.94rem;margin-top:22px}
       <h2 id="detailTitle"></h2><p class="sub">Average per month over your retirement, in 2026 dollars.</p>
       <div class="cols"><div class="scroll" id="streams"></div><div id="ledger"></div></div>
       <div style="margin:22px 0"><h3>State tax rules used</h3><div id="rules"></div></div>
-      <details class="fold" open><summary>What would change this number most?</summary><div id="levers" style="max-width:680px"></div></details>
-      <details class="fold"><summary>What does the next $1,000 cost in income tax?</summary><p class="sub">For the year <span id="nextYear"></span></p>
+      <details class="fold" open><summary>What would change this number most, per month?</summary><div id="levers" style="max-width:680px"></div></details>
+      <details class="fold"><summary>What does the next $1,000 a year cost in income tax?</summary><p class="sub">For the year <span id="nextYear"></span></p>
         <div class="scroll"><table><thead><tr><th>Take it from</th><th>Tax</th><th>You keep</th><th style="text-align:left">Why</th></tr></thead><tbody id="next"></tbody></table></div></details>
-      <details class="fold"><summary>Year-by-year table</summary><div class="scroll"><table><thead><tr><th>Year</th><th>Age</th><th>Filing</th><th>Income</th><th>Federal</th><th>State</th><th>Housing</th><th>Left</th><th>Sales tax in it</th></tr></thead><tbody id="yearBody"></tbody></table></div></details>
+      <details class="fold"><summary>Year-by-year table, in dollars per year</summary><div class="scroll"><table><thead><tr><th>Year</th><th>Age</th><th>Filing</th><th>Income</th><th>Federal</th><th>State</th><th>Housing</th><th>Left</th><th>Sales tax in it</th></tr></thead><tbody id="yearBody"></tbody></table></div></details>
     </section>
 
     <section role="tabpanel" id="p-time" aria-labelledby="t-time" hidden><h2>Living money over time</h2><p class="sub">Per month, adjusted to home prices so the lines compare directly. The scale does not start at zero.</p><div id="timeline"></div></section>
@@ -309,7 +310,8 @@ footer{color:var(--mute);font-size:.94rem;margin-top:22px}
     <div class="method"><details class="fold"><summary>How the numbers are made</summary>
       <ul>
         <li><b>Federal tax:</b> 2026 brackets, standard and age 65+ deductions, the $6,000 senior deduction through 2028, and capital gains stacked on top of other income. The taxable part of Social Security follows the IRS worksheet, so an IRA withdrawal or a gain can make more of it taxable.</li>
-        <li><b>Annuities:</b> the full amount is taxed as regular income, federal and state. State pension exclusions are not applied, although some states may allow them. If part of your payment returns your own after-tax money, enter that part under Roth, because it is not taxed.</li>
+        <li><b>Annuities:</b> the Annuities box is for a contract that you bought with your own after-tax money. Enter the taxable part of the payment there, and the part that returns your own money under Roth, because it is not taxed. The federal return taxes it as regular income. Some states let it share their pension exclusion; see the table below. Put an annuity that is inside an IRA or 401(k) in the IRA box, and one from an employer plan in the Pension box.</li>
+        <li><b>Pensions:</b> the rules are for private employers. Many states exempt government and military pensions, and the app does not model that.</li>
         <li><b>State tax:</b> 2026 brackets and each state's own rules for Social Security, pensions, IRA/401(k) withdrawals and gains. Rules that are not confirmed are listed with each place.</li>
         <li><b>Owning:</b> property tax, homeowner insurance, and maintenance at 1% of home value per year. Mortgage payments and home equity are not included.</li>
         <li><b>Renting:</b> rent and renter's insurance.</li>
@@ -317,7 +319,9 @@ footer{color:var(--mute);font-size:.94rem;margin-top:22px}
         <li><b>Defaults:</b> your home value or rent is the typical amount for your county. Living costs are for a typical household aged 65+ (BLS, 2022). The income is only an example, not an average. Suggested places have the most living money among counties with 100,000 people or more, in your state, in a neighboring state and nationwide. They do not consider jobs, safety, climate or healthcare.</li>
         <li><b>Not included:</b> Medicare premium surcharges, payroll tax on wages, local wage taxes, estate tax and future inflation. Both spouses are treated as the same age.</li>
       </ul>
-    </details></div>
+    </details>
+    <details class="fold"><summary>Pension and annuity tax rules in every state</summary><p class="sub">Private pensions, and annuities bought with your own after-tax money. Checked December 30, 2026. The app uses these rules.</p>
+      <div class="scroll"><table class="rules"><thead><tr><th>State</th><th>Private pension</th><th>Purchased annuity</th><th>Sources</th></tr></thead><tbody id="ruleTable"></tbody></table></div></details></div>
     <footer>Estimates for planning only. Talk to a tax professional before you move.</footer>
   </div></main>
 </div>

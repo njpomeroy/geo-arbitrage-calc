@@ -21,6 +21,15 @@ Where each data file came from, how sure we are, and where to get newer data. Fi
 | `sales_tax_groceries.json` | Grocery tax rate | January 2026 | Tax Foundation, Facts and Figures 2026, table 31 | Recorded, except the NC local rate and PR |
 | `bordering.json` | Neighbor states | Not applicable | Written by hand | Not applicable |
 
+## Pension and annuity rules (checked 2026-12-30)
+
+Each state's links are in `rule_sources` in `state_income_tax.json`.
+
+- **State documents** were used for CO, CT, DE, GA, KY, LA, MI, MO, NJ, RI, WI and PR.
+- **Secondary tables** were used for the other states: [pensions, with the state form for each](https://www.crowdfundedwealth.com/articles/states-that-dont-tax-pensions-2026-pension-income-exclusion-by-state-statutes) (2025 forms) and [annuities](https://lifeannuities.us/guides/state-taxes-on-annuities/) (2026). A [third table](https://myannuitystore.com/retirement-planning/states-that-dont-tax-retirement-income/) was compared with them.
+- **Changed on this date:** LA $12,324, ME $49,824, MI $67,610 / $135,220, RI income limits $110,500 / $138,100. DE gains now share the exclusion, and DE has $2,000 for pensions under 60.
+- **Known change for 2027:** Georgia's exclusion at 65+ goes to $70,000 (H.B. 463), according to the pension table.
+
 ## Newer data already available (checked 2026-12-30)
 
 - **Tax Foundation:** sales tax rates for July 2026 exist. The app uses January 2026.
